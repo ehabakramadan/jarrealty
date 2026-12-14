@@ -9,6 +9,10 @@ import {
   FileText,
   Calculator,
   FileSpreadsheet,
+  Pencil,
+  Trash2,
+  MessageCircle,
+  Save,
 } from 'lucide-react';
 import { CurrencyCode, JAR_PROJECTS, JarProject, JarUnit, formatMoney } from '../data/jarProjects';
 import {
@@ -486,11 +490,14 @@ export const JarCrmOffersView: React.FC<{
     }
   });
   const [query, setQuery] = useState('');
+  const [stageFilter, setStageFilter] = useState<'ALL' | CrmCustomer['stage']>('ALL');
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [nationality, setNationality] = useState('Egyptian');
   const [stage, setStage] = useState<CrmCustomer['stage']>('New');
+  const [customerProjectId, setCustomerProjectId] = useState<string>(project.id);
   const [budgetEGP, setBudgetEGP] = useState(10_000_000);
   const [notes, setNotes] = useState('');
 
@@ -502,44 +509,119 @@ export const JarCrmOffersView: React.FC<{
     }
   }, [customers]);
 
-  const handleAdd = (e: React.FormEvent) => {
+  const resetForm = () => {
+    setEditingId(null);
+    setName('');
+    setPhone('');
+    setEmail('');
+    setNationality('Egyptian');
+    setStage('New');
+    setCustomerProjectId(project.id);
+    setBudgetEGP(10_000_000);
+    setNotes('');
+  };
+
+  const startEdit = (c: CrmCustomer) => {
+    setEditingId(c.id);
+    setName(c.name);
+    setPhone(c.phone);
+    setEmail(c.email);
+    setNationality(c.nationality);
+    setStage(c.stage);
+    setCustomerProjectId(c.projectId);
+    setBudgetEGP(c.budgetEGP);
+    setNotes(c.notes);
+  };
+
+  const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
+    if (editingId) {
+      setCustomers((prev) =>
+        prev.map((c) =>
+          c.id === editingId
+            ? {
+                ...c,
+                name: name.trim(),
+                phone: phone.trim() || c.phone,
+                email: email.trim() || c.email,
+                nationality: nationality.trim() || 'Egyptian',
+                stage,
+                projectId: customerProjectId,
+                budgetEGP,
+                notes: notes.trim(),
+              }
+            : c
+        )
+      );
+      resetForm();
+      return;
+    }
+
     setCustomers((prev) => [
       {
-        id: `CRM-${String(prev.length + 1).padStart(3, '0')}`,
+        id: `CRM-${String(Date.now()).slice(-4)}`,
         name: name.trim(),
         phone: phone.trim() || '+20 100 000 0000',
         email: email.trim() || 'client@jarrealty.com',
-        nationality,
+        nationality: nationality.trim() || 'Egyptian',
         stage,
-        projectId: project.id,
+        projectId: customerProjectId || project.id,
         budgetEGP,
         notes: notes.trim() || `Interested in ${project.name}`,
       },
       ...prev,
     ]);
-    setName('');
-    setPhone('');
-    setEmail('');
-    setNotes('');
+    resetForm();
   };
 
-  const filtered = customers.filter(
-    (c) =>
-      c.name.toLowerCase().includes(query.toLowerCase()) ||
+  const handleDelete = (id: string) => {
+    setCustomers((prev) => prev.filter((c) => c.id !== id));
+    if (editingId === id) resetForm();
+  };
+
+  const handleStageChange = (id: string, nextStage: CrmCustomer['stage']) => {
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, stage: nextStage } : c)));
+  };
+
+  const filtered = customers.filter((c) => {
+    const matchesStage = stageFilter === 'ALL' || c.stage === stageFilter;
+    const q = query.toLowerCase();
+    const matchesQuery =
+      !q ||
+      c.name.toLowerCase().includes(q) ||
       c.phone.includes(query) ||
-      c.notes.toLowerCase().includes(query.toLowerCase())
-  );
+      c.email.toLowerCase().includes(q) ||
+      c.notes.toLowerCase().includes(q);
+    return matchesStage && matchesQuery;
+  });
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      {/* Add Customer Form */}
-      <form onSubmit={handleAdd} className="lg:col-span-4 rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-3">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
-          <Users className="w-3.5 h-3.5" /> Jar. REALTY Customer CRM
+      {/* Add / Edit Customer Form */}
+      <form
+        onSubmit={handleSave}
+        className={`lg:col-span-4 rounded-2xl bg-white border p-5 space-y-3 ${
+          editingId ? 'border-[#C17D47] ring-2 ring-[#C17D47]/20' : 'border-[#E7DEC8]'
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
+            <Users className="w-3.5 h-3.5" /> Jar. REALTY Customer CRM
+          </div>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="text-[11px] font-bold text-slate-500 hover:text-[#1B2A38] cursor-pointer"
+            >
+              Cancel Edit
+            </button>
+          )}
         </div>
-        <h2 className="text-xl font-bold text-[#1B2A38]">Add New Customer</h2>
+        <h2 className="text-xl font-bold text-[#1B2A38]">
+          {editingId ? 'Edit Customer Profile' : 'Add New Customer'}
+        </h2>
         <input
           type="text"
           required
@@ -571,6 +653,17 @@ export const JarCrmOffersView: React.FC<{
           onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-xl border border-[#DFD1BE] px-3 py-2 text-xs"
         />
+        <select
+          value={customerProjectId}
+          onChange={(e) => setCustomerProjectId(e.target.value)}
+          className="w-full rounded-xl border border-[#DFD1BE] px-3 py-2 text-xs font-bold"
+        >
+          {JAR_PROJECTS.map((p) => (
+            <option key={p.id} value={p.id}>
+              Project: {p.name} ({p.developer})
+            </option>
+          ))}
+        </select>
         <div className="grid grid-cols-2 gap-2">
           <select
             value={stage}
@@ -591,9 +684,9 @@ export const JarCrmOffersView: React.FC<{
             className="rounded-xl border border-[#DFD1BE] px-3 py-2 text-xs font-mono-num font-bold"
           />
         </div>
-        <input
-          type="text"
-          placeholder="Unit preference / notes..."
+        <textarea
+          rows={2}
+          placeholder="Unit preference / follow-up notes..."
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           className="w-full rounded-xl border border-[#DFD1BE] px-3 py-2 text-xs"
@@ -602,7 +695,8 @@ export const JarCrmOffersView: React.FC<{
           type="submit"
           className="w-full py-2.5 rounded-xl bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> Save Customer to CRM
+          {editingId ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+          <span>{editingId ? 'Save Customer Changes' : 'Save Customer to CRM'}</span>
         </button>
       </form>
 
@@ -616,7 +710,7 @@ export const JarCrmOffersView: React.FC<{
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
-              placeholder="Search customers..."
+              placeholder="Search name, phone, notes..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="pl-8 pr-3 py-1.5 rounded-xl border border-[#DFD1BE] text-xs"
@@ -624,30 +718,93 @@ export const JarCrmOffersView: React.FC<{
           </div>
         </div>
 
+        {/* Stage filter pills */}
+        <div className="flex flex-wrap gap-1.5">
+          {(['ALL', 'New', 'Contacted', 'Viewing', 'Offer Sent', 'Reserved'] as const).map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStageFilter(st)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border ${
+                stageFilter === st
+                  ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
+                  : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8]'
+              }`}
+            >
+              {st === 'ALL' ? `All (${customers.length})` : st}
+            </button>
+          ))}
+        </div>
+
         <div className="space-y-3">
           {filtered.map((c) => {
             const cProj = JAR_PROJECTS.find((p) => p.id === c.projectId) || project;
             const cUnit = cProj.id === project.id ? unit : cProj.units[0];
+            const waDigits = c.phone.replace(/[^0-9]/g, '');
+            const isEditing = editingId === c.id;
             return (
               <div
                 key={c.id}
-                className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className={`rounded-xl bg-[#FAF7F2] border p-4 space-y-3 ${
+                  isEditing ? 'border-[#C17D47] ring-2 ring-[#C17D47]/20' : 'border-[#E7DEC8]'
+                }`}
               >
-                <div className="space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <strong className="text-sm text-[#1B2A38]">{c.name}</strong>
-                    <span className="px-2 py-0.5 rounded-full bg-[#1B2A38] text-[#F5DEC9] text-[10px] font-bold">
-                      {c.stage}
-                    </span>
-                    <span className="text-[11px] text-slate-500">{c.nationality}</span>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <strong className="text-sm text-[#1B2A38]">{c.name}</strong>
+                      <select
+                        value={c.stage}
+                        onChange={(e) => handleStageChange(c.id, e.target.value as CrmCustomer['stage'])}
+                        className="px-2 py-0.5 rounded-full bg-[#1B2A38] text-[#F5DEC9] text-[10px] font-bold cursor-pointer"
+                      >
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Viewing">Viewing</option>
+                        <option value="Offer Sent">Offer Sent</option>
+                        <option value="Reserved">Reserved</option>
+                      </select>
+                      <span className="text-[11px] text-slate-500">{c.nationality} · {cProj.name}</span>
+                    </div>
+                    <div className="text-xs text-slate-600">
+                      {c.phone} · {c.email} · Budget:{' '}
+                      <strong className="font-mono-num text-[#C17D47]">{formatMoney(c.budgetEGP, currency)}</strong>
+                    </div>
+                    <div className="text-[11px] text-slate-500">{c.notes}</div>
                   </div>
-                  <div className="text-xs text-slate-600">
-                    {c.phone} · {c.email} · Budget:{' '}
-                    <strong className="font-mono-num text-[#C17D47]">{formatMoney(c.budgetEGP, currency)}</strong>
+
+                  {/* Edit / WhatsApp / Delete actions */}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => startEdit(c)}
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#1B2A38] hover:text-white border border-[#DFD1BE] text-[#1B2A38] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                    >
+                      <Pencil className="w-3 h-3" /> Edit
+                    </button>
+                    {waDigits && (
+                      <a
+                        href={`https://wa.me/${waDigits}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1"
+                      >
+                        <MessageCircle className="w-3 h-3" /> WhatsApp
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(c.id)}
+                      title="Delete customer"
+                      className="p-1.5 rounded-lg bg-white hover:bg-rose-50 border border-[#DFD1BE] text-slate-500 hover:text-rose-600 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
-                  <div className="text-[11px] text-slate-500">{c.notes}</div>
                 </div>
-                <div className="flex flex-wrap gap-1.5 shrink-0">
+
+                {/* Co-branded Document Actions */}
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E7DEC8]">
                   <button
                     type="button"
                     onClick={() =>
@@ -661,7 +818,7 @@ export const JarCrmOffersView: React.FC<{
                     }
                     className="px-2.5 py-1.5 rounded-lg bg-[#1B2A38] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <FileText className="w-3 h-3 text-[#E0A472]" /> Offer
+                    <FileText className="w-3 h-3 text-[#E0A472]" /> Co-Branded Offer
                   </button>
                   <button
                     type="button"
@@ -676,7 +833,7 @@ export const JarCrmOffersView: React.FC<{
                     }
                     className="px-2.5 py-1.5 rounded-lg bg-[#C17D47] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <Calculator className="w-3 h-3" /> Plan
+                    <Calculator className="w-3 h-3" /> Payment Plan
                   </button>
                   <button
                     type="button"
@@ -691,7 +848,7 @@ export const JarCrmOffersView: React.FC<{
                     }
                     className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DFD1BE] text-[#1B2A38] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <FileSpreadsheet className="w-3 h-3 text-[#C17D47]" /> Sheet
+                    <FileSpreadsheet className="w-3 h-3 text-[#C17D47]" /> Unit Data Sheet
                   </button>
                 </div>
               </div>

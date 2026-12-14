@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Sparkles,
   Copy,
@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Facebook,
   Smartphone,
+  Sun,
 } from 'lucide-react';
 import { CurrencyCode, JarProject, JarUnit, formatMoney } from '../data/jarProjects';
 
@@ -23,6 +24,7 @@ interface JarSocialStudioProps {
 }
 
 type Channel = 'instagram' | 'facebook' | 'story' | 'reel' | 'whatsapp' | 'linkedin';
+type CardDesign = 'split' | 'glass' | 'gallery' | 'sunlit';
 type TemplateKey =
   | 'lagoon_lifestyle'
   | 'investor_roi'
@@ -40,13 +42,87 @@ const READY_TEMPLATES: Array<{ id: TemplateKey; label: string; hook: string }> =
   { id: 'launch_teaser', label: 'New Phase Release', hook: 'Priority unit allocation now open through Jar. REALTY.' },
 ];
 
+const CARD_DESIGNS: Array<{ id: CardDesign; label: string; note: string }> = [
+  { id: 'split', label: 'Clean Split', note: '100% clear photo top + ivory card' },
+  { id: 'glass', label: 'Floating Glass', note: 'Full-bleed photo + bright glass pill' },
+  { id: 'gallery', label: 'Gallery Frame', note: 'Editorial ivory frame + crisp photo' },
+  { id: 'sunlit', label: 'Sunlit Minimal', note: 'Full-bleed photo + light bottom strip' },
+];
+
+const VERANDA_PHOTOS: Array<{ label: string; src: string }> = [
+  { label: 'Lagoon Pool', src: '/assets/veranda/gallery/pool-1.jpg' },
+  { label: 'Sahl Hasheesh Bay', src: '/assets/veranda/gallery/bay.jpg' },
+  { label: 'Aerial Lagoons', src: '/assets/veranda/gallery/aerial-1.jpg' },
+  { label: 'Pergola Courtyard', src: '/assets/veranda/gallery/pergola.jpg' },
+  { label: 'Coastal Arch', src: '/assets/veranda/gallery/arch-1.jpg' },
+  { label: 'Red Sea Horizon', src: '/assets/veranda/gallery/sea-1.jpg' },
+];
+
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dw: number,
+  dh: number
+) {
+  const ir = img.naturalWidth / Math.max(1, img.naturalHeight);
+  const dr = dw / Math.max(1, dh);
+  let sx = 0;
+  let sy = 0;
+  let sw = img.naturalWidth;
+  let sh = img.naturalHeight;
+  if (ir > dr) {
+    sw = img.naturalHeight * dr;
+    sx = (img.naturalWidth - sw) / 2;
+  } else {
+    sh = img.naturalWidth / dr;
+    sy = (img.naturalHeight - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+}
+
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
 export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit, currency }) => {
   const [channel, setChannel] = useState<Channel>('instagram');
   const [template, setTemplate] = useState<TemplateKey>('lagoon_lifestyle');
   const [variation, setVariation] = useState<number>(0);
   const [copied, setCopied] = useState(false);
-  const [cardTheme, setCardTheme] = useState<'ivory' | 'obsidian' | 'copper'>('obsidian');
+  const [cardDesign, setCardDesign] = useState<CardDesign>('split');
   const [cardRatio, setCardRatio] = useState<'square' | 'story'>('square');
+
+  const photoChoices =
+    project.id === 'veranda-sahl-hasheesh'
+      ? VERANDA_PHOTOS
+      : [{ label: `${project.name} Hero`, src: project.heroImage }];
+
+  const [selectedPhoto, setSelectedPhoto] = useState<string>(photoChoices[0].src);
+
+  useEffect(() => {
+    setSelectedPhoto(
+      project.id === 'veranda-sahl-hasheesh' ? VERANDA_PHOTOS[0].src : project.heroImage
+    );
+  }, [project.id, project.heroImage]);
 
   const price = formatMoney(unit.priceEGP, currency);
   const dp = formatMoney(Math.round(unit.priceEGP * (unit.downPaymentPct / 100)), currency);
@@ -62,90 +138,266 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const bg = cardTheme === 'ivory' ? '#FAF7F2' : cardTheme === 'copper' ? '#8F5B30' : '#16222E';
-    const fg = cardTheme === 'ivory' ? '#1B2A38' : '#FFFFFF';
-    const muted = cardTheme === 'ivory' ? '#526575' : '#CBD5E1';
-    const accent = cardTheme === 'copper' ? '#FAF7F2' : '#C17D47';
+    const renderWithImage = (img: HTMLImageElement | null) => {
+      // Base warm ivory background
+      ctx.fillStyle = '#FAF7F2';
+      ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = cardTheme === 'ivory' ? '#DFD1BE' : 'rgba(193,125,71,0.45)';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(42, 42, W - 84, H - 84);
+      if (cardDesign === 'split') {
+        const imgH = isStory ? Math.round(H * 0.6) : Math.round(H * 0.58);
+        if (img) drawCoverImage(ctx, img, 0, 0, W, imgH);
 
-    // Top-left Jar. REALTY
-    ctx.fillStyle = fg;
-    ctx.font = 'bold 58px -apple-system, sans-serif';
-    ctx.fillText('Jar', 88, 138);
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(190, 130, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = muted;
-    ctx.font = '600 22px -apple-system, sans-serif';
-    ctx.fillText('R E A L T Y', 212, 136);
-    ctx.fillStyle = accent;
-    ctx.font = '500 22px -apple-system, sans-serif';
-    ctx.fillText('Communities, curated.', 88, 174);
+        // Crisp top-left ivory pill
+        drawRoundedRect(ctx, 44, 44, 320, 56, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.94)';
+        ctx.fill();
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 22px -apple-system, sans-serif';
+        ctx.fillText(activeTpl.label.toUpperCase(), 70, 80);
 
-    // Top-right Developer
-    ctx.textAlign = 'right';
-    ctx.fillStyle = fg;
-    ctx.font = 'bold 28px -apple-system, sans-serif';
-    ctx.fillText(project.developer.toUpperCase(), W - 88, 132);
-    ctx.fillStyle = accent;
-    ctx.font = '600 22px -apple-system, sans-serif';
-    ctx.fillText(project.region.toUpperCase(), W - 88, 168);
-    ctx.textAlign = 'left';
+        // Crisp top-right unit badge
+        drawRoundedRect(ctx, W - 240, 44, 196, 56, 28);
+        ctx.fillStyle = 'rgba(27,42,56,0.92)';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F5DEC9';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText(unit.unitNo, W - 142, 80);
+        ctx.textAlign = 'left';
 
-    ctx.fillStyle = accent;
-    ctx.fillRect(88, 212, W - 176, 3);
+        // Copper divider line
+        ctx.fillStyle = '#C17D47';
+        ctx.fillRect(0, imgH, W, 6);
 
-    const midY = isStory ? 620 : 340;
-    ctx.fillStyle = accent;
-    ctx.font = 'bold 26px -apple-system, sans-serif';
-    ctx.fillText(activeTpl.label.toUpperCase(), 88, midY - 64);
+        // Clean bright ivory lower panel
+        const py = imgH + 64;
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 54px -apple-system, sans-serif';
+        ctx.fillText(project.name, 56, py);
 
-    ctx.fillStyle = fg;
-    ctx.font = 'bold 68px -apple-system, sans-serif';
-    ctx.fillText(project.name, 88, midY);
-    ctx.fillStyle = muted;
-    ctx.font = '500 32px -apple-system, sans-serif';
-    ctx.fillText(`${unit.unitNo} · ${unit.unitType} · ${unit.buaSqm} m²`, 88, midY + 58);
-    ctx.fillText(`${project.location} · ${unit.view}`, 88, midY + 106);
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 28px -apple-system, sans-serif';
+        ctx.fillText(`${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}`, 56, py + 46);
 
-    const boxY = isStory ? 920 : 515;
-    ctx.fillStyle = cardTheme === 'ivory' ? '#FFFFFF' : 'rgba(255,255,255,0.08)';
-    ctx.fillRect(88, boxY, W - 176, 220);
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(88, boxY, W - 176, 220);
+        // Price pill on right
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#C17D47';
+        ctx.font = 'bold 20px -apple-system, sans-serif';
+        ctx.fillText('TOTAL UNIT PRICE', W - 56, py - 10);
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 52px monospace';
+        ctx.fillText(price, W - 56, py + 48);
+        ctx.textAlign = 'left';
 
-    ctx.fillStyle = accent;
-    ctx.font = 'bold 24px -apple-system, sans-serif';
-    ctx.fillText('TOTAL UNIT PRICE', 128, boxY + 62);
-    ctx.fillStyle = fg;
-    ctx.font = 'bold 74px monospace';
-    ctx.fillText(price, 128, boxY + 150);
+        // Terms strip
+        const ty = py + 108;
+        drawRoundedRect(ctx, 56, ty, W - 112, 86, 18);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#E5D9C3';
+        ctx.lineWidth = 2;
+        ctx.stroke();
 
-    ctx.fillStyle = muted;
-    ctx.font = '600 30px -apple-system, sans-serif';
-    ctx.fillText(`${unit.downPaymentPct}% Down (${dp}) · ${unit.installmentYears} Yrs`, 88, boxY + 290);
-    ctx.fillText(`Delivery: ${unit.delivery} · Status: ${unit.status}`, 88, boxY + 340);
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 26px -apple-system, sans-serif';
+        ctx.fillText(
+          `${unit.downPaymentPct}% Down (${dp})   ·   ${unit.installmentYears} Years   ·   Delivery ${unit.delivery}`,
+          86,
+          ty + 52
+        );
 
-    ctx.fillStyle = accent;
-    ctx.fillRect(88, H - 155, W - 176, 2);
-    ctx.fillStyle = muted;
-    ctx.font = '600 22px -apple-system, sans-serif';
-    ctx.fillText('jar-sos.web.app · DM for Payment Plan & Floor Plan', 88, H - 104);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = accent;
-    ctx.fillText('POWERED BY SOS', W - 88, H - 104);
+        // Footer co-brand bar
+        const fy = H - 62;
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 42px -apple-system, sans-serif';
+        ctx.fillText('Jar', 56, fy);
+        ctx.fillStyle = '#C17D47';
+        ctx.beginPath();
+        ctx.arc(128, fy - 6, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText('R E A L T Y   ·   Communities, curated.', 144, fy - 2);
 
-    const a = document.createElement('a');
-    a.href = canvas.toDataURL('image/png');
-    a.download = `Jar_Realty_${unit.unitNo}_${isStory ? 'Story_9x16' : 'Square_1x1'}.png`;
-    a.click();
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 22px -apple-system, sans-serif';
+        ctx.fillText(`${project.developer.toUpperCase()}  ·  jar-sos.web.app`, W - 56, fy - 2);
+        ctx.textAlign = 'left';
+      } else if (cardDesign === 'glass') {
+        // 100% vivid full-bleed photo
+        if (img) drawCoverImage(ctx, img, 0, 0, W, H);
+
+        // Bright white frosted top header bar
+        drawRoundedRect(ctx, 40, 40, W - 80, 92, 22);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fill();
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 42px -apple-system, sans-serif';
+        ctx.fillText('Jar', 74, 100);
+        ctx.fillStyle = '#C17D47';
+        ctx.beginPath();
+        ctx.arc(146, 94, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText('R E A L T Y', 162, 98);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 24px -apple-system, sans-serif';
+        ctx.fillText(project.developer.toUpperCase(), W - 74, 86);
+        ctx.fillStyle = '#C17D47';
+        ctx.font = 'bold 18px -apple-system, sans-serif';
+        ctx.fillText(activeTpl.label.toUpperCase(), W - 74, 114);
+        ctx.textAlign = 'left';
+
+        // Compact floating frosted-white bottom card
+        const cardH = isStory ? 380 : 310;
+        const cardY = H - cardH - 44;
+        drawRoundedRect(ctx, 40, cardY, W - 80, cardH, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.93)';
+        ctx.fill();
+
+        ctx.fillStyle = '#C17D47';
+        ctx.font = 'bold 22px -apple-system, sans-serif';
+        ctx.fillText(`${unit.unitNo}  ·  ${project.location.toUpperCase()}`, 80, cardY + 56);
+
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 56px -apple-system, sans-serif';
+        ctx.fillText(project.name, 80, cardY + 122);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 28px -apple-system, sans-serif';
+        ctx.fillText(`${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}`, 80, cardY + 168);
+
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 54px monospace';
+        ctx.fillText(price, 80, cardY + 246);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 24px -apple-system, sans-serif';
+        ctx.fillText(`${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs`, W - 80, cardY + 236);
+        ctx.fillStyle = '#C17D47';
+        ctx.font = 'bold 20px -apple-system, sans-serif';
+        ctx.fillText('jar-sos.web.app', W - 80, cardY + 272);
+        ctx.textAlign = 'left';
+      } else if (cardDesign === 'gallery') {
+        // Editorial ivory gallery frame
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top editorial masthead
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 46px -apple-system, sans-serif';
+        ctx.fillText('Jar', 56, 98);
+        ctx.fillStyle = '#C17D47';
+        ctx.beginPath();
+        ctx.arc(134, 92, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 20px -apple-system, sans-serif';
+        ctx.fillText('R E A L T Y', 152, 96);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 24px -apple-system, sans-serif';
+        ctx.fillText(`${project.developer.toUpperCase()} · ${unit.unitNo}`, W - 56, 94);
+        ctx.textAlign = 'left';
+
+        // Crisp framed photo (zero overlay)
+        const imgX = 56;
+        const imgY = 134;
+        const imgW = W - 112;
+        const imgH = isStory ? H - 560 : H - 450;
+        ctx.save();
+        drawRoundedRect(ctx, imgX, imgY, imgW, imgH, 24);
+        ctx.clip();
+        if (img) drawCoverImage(ctx, img, imgX, imgY, imgW, imgH);
+        ctx.restore();
+
+        // Clean gallery caption below
+        const cy = imgY + imgH + 74;
+        ctx.fillStyle = '#C17D47';
+        ctx.font = 'bold 22px -apple-system, sans-serif';
+        ctx.fillText(activeTpl.label.toUpperCase(), 56, cy - 26);
+
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 54px -apple-system, sans-serif';
+        ctx.fillText(project.name, 56, cy + 32);
+
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 26px -apple-system, sans-serif';
+        ctx.fillText(`${unit.unitType} · ${unit.buaSqm} m² · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs`, 56, cy + 80);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 54px monospace';
+        ctx.fillText(price, W - 56, cy + 32);
+        ctx.fillStyle = '#C17D47';
+        ctx.font = '600 22px -apple-system, sans-serif';
+        ctx.fillText('Communities, curated.', W - 56, cy + 80);
+        ctx.textAlign = 'left';
+      } else {
+        // Sunlit Minimal: full-bleed untouched top 72%, soft light-dark bottom feather only
+        if (img) drawCoverImage(ctx, img, 0, 0, W, H);
+        const grad = ctx.createLinearGradient(0, Math.round(H * 0.62), 0, H);
+        grad.addColorStop(0, 'rgba(27,42,56,0)');
+        grad.addColorStop(0.55, 'rgba(27,42,56,0.58)');
+        grad.addColorStop(1, 'rgba(27,42,56,0.86)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, Math.round(H * 0.62), W, H - Math.round(H * 0.62));
+
+        // Top floating white brand badge
+        drawRoundedRect(ctx, 44, 44, 300, 68, 34);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fill();
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 36px -apple-system, sans-serif';
+        ctx.fillText('Jar', 76, 90);
+        ctx.fillStyle = '#C17D47';
+        ctx.beginPath();
+        ctx.arc(138, 84, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#526575';
+        ctx.font = '600 17px -apple-system, sans-serif';
+        ctx.fillText('R E A L T Y', 154, 88);
+
+        // Bottom clean text
+        ctx.fillStyle = '#F5DEC9';
+        ctx.font = 'bold 24px -apple-system, sans-serif';
+        ctx.fillText(`${project.developer.toUpperCase()}  ·  ${unit.unitNo}`, 56, H - 230);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 62px -apple-system, sans-serif';
+        ctx.fillText(project.name, 56, H - 156);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '600 28px -apple-system, sans-serif';
+        ctx.fillText(`${unit.unitType} · ${unit.buaSqm} m² · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs`, 56, H - 104);
+
+        ctx.textAlign = 'right';
+        drawRoundedRect(ctx, W - 410, H - 210, 354, 92, 20);
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fill();
+        ctx.fillStyle = '#1B2A38';
+        ctx.font = 'bold 44px monospace';
+        ctx.fillText(price, W - 82, H - 148);
+        ctx.textAlign = 'left';
+      }
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `Jar_Realty_${unit.unitNo}_${cardDesign}_${isStory ? '9x16' : '1x1'}.png`;
+      a.click();
+    };
+
+    const img = new window.Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => renderWithImage(img);
+    img.onerror = () => renderWithImage(null);
+    img.src = selectedPhoto;
   };
 
   const hooks = [
@@ -160,7 +412,7 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
       return `🏡 ${activeHook}\n\nDiscover ${project.name} by ${project.developer} in ${project.location}.\n\n✨ Featured Residence (${unit.unitNo}):\n• ${unit.unitType} · ${unit.buaSqm} m² (${unit.view})\n• Total Price: ${price}\n• Payment Plan: ${unit.downPaymentPct}% Down (${dp}) over ${unit.installmentYears} Years\n• Delivery: ${unit.delivery}\n\n💬 Comment "DETAILS" or message Jar. REALTY on WhatsApp to receive the official co-branded unit dossier, floor plan, and payment schedule.\n\nJar. REALTY — Communities, curated.\n#JarRealty #${project.name.replace(/\s+/g, '')} #${project.developer.replace(/\s+/g, '')} #EgyptRealEstate`;
     }
     if (channel === 'story') {
-      return `📱 9:16 INSTAGRAM / FACEBOOK STORY SEQUENCE (${activeTpl.label})\n\n[SLIDE 1 — Aerial Photo]\nHeadline: ${project.name}\nSub: ${activeHook}\n\n[SLIDE 2 — Unit & Payment Card]\nUnit ${unit.unitNo} · ${unit.unitType} (${unit.buaSqm} m²)\n${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs\n\n[SLIDE 3 — Interactive Poll / CTA Sticker]\nSticker: "Want the full payment plan?" [YES — DM ME]\nFooter: Jar. REALTY — Communities, curated.`;
+      return `📱 9:16 INSTAGRAM / FACEBOOK STORY SEQUENCE (${activeTpl.label})\n\n[SLIDE 1 — Crisp Resort Photo]\nHeadline: ${project.name}\nSub: ${activeHook}\n\n[SLIDE 2 — Unit & Payment Card]\nUnit ${unit.unitNo} · ${unit.unitType} (${unit.buaSqm} m²)\n${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs\n\n[SLIDE 3 — Interactive Poll / CTA Sticker]\nSticker: "Want the full payment plan?" [YES — DM ME]\nFooter: Jar. REALTY — Communities, curated.`;
     }
     if (channel === 'whatsapp') {
       return `Hello — sharing a curated opportunity from *Jar. REALTY (Communities, curated.)*\n\n*${activeTpl.label}: ${project.name}* by ${project.developer}\n• Unit: *${unit.unitNo}* — ${unit.unitType} (${unit.buaSqm} m² · ${unit.view})\n• Price: *${price}*\n• Terms: *${unit.downPaymentPct}% Down (${dp})* over *${unit.installmentYears} years*\n• Delivery: ${unit.delivery}\n\nReply *PLAN* for the co-branded payment schedule & floor plan.`;
@@ -185,10 +437,10 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
             <span>Jar. REALTY · AI Social &amp; Campaign Studio</span>
           </div>
           <h2 className="text-2xl font-bold text-[#1B2A38] mt-2">
-            Instagram, Facebook, Stories, Reels, WhatsApp &amp; LinkedIn
+            Bright Photo-Forward Unit Cards &amp; Social Posts
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Ready-made templates + 1-click regenerate + 1080×1080 &amp; 9:16 PNG visual cards for <strong>{project.name}</strong> ({unit.unitNo}).
+            Zero dark image filters — 4 crisp photo-visible layouts for <strong>{project.name}</strong> ({unit.unitNo}) ready for Instagram, Facebook, Stories &amp; WhatsApp.
           </p>
         </div>
 
@@ -234,7 +486,11 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => setChannel(c.id)}
+                    onClick={() => {
+                      setChannel(c.id);
+                      if (c.id === 'story' || c.id === 'reel') setCardRatio('story');
+                      else setCardRatio('square');
+                    }}
                     className={`p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer ${
                       channel === c.id
                         ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
@@ -248,6 +504,54 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
               })}
             </div>
           </div>
+
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+              <Sun className="w-3.5 h-3.5 text-[#C17D47]" /> Bright Card Layout (Zero Dark Filter)
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {CARD_DESIGNS.map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => setCardDesign(d.id)}
+                  className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
+                    cardDesign === d.id
+                      ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
+                      : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8] hover:border-[#C17D47]'
+                  }`}
+                >
+                  <div className="text-xs font-bold">{d.label}</div>
+                  <div className={`text-[10px] mt-0.5 ${cardDesign === d.id ? 'text-[#F5DEC9]' : 'text-slate-500'}`}>
+                    {d.note}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {photoChoices.length > 1 && (
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Choose Unit / Resort Photo
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {photoChoices.map((p) => (
+                  <button
+                    key={p.src}
+                    type="button"
+                    onClick={() => setSelectedPhoto(p.src)}
+                    className={`rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${
+                      selectedPhoto === p.src ? 'border-[#C17D47] ring-2 ring-[#C17D47]/30' : 'border-transparent'
+                    }`}
+                    title={p.label}
+                  >
+                    <img src={p.src} alt={p.label} className="w-full h-12 object-cover" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
@@ -285,7 +589,7 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C17D47]">
-                <Image className="w-4 h-4" /> Visual Card Designer (WhatsApp / IG / FB)
+                <Image className="w-4 h-4" /> Photo-Visible Unit Card Preview
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {(['square', 'story'] as const).map((r) => (
@@ -295,25 +599,11 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
                     onClick={() => setCardRatio(r)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border ${
                       cardRatio === r
-                        ? 'bg-[#C17D47] text-white border-[#C17D47]'
-                        : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8]'
-                    }`}
-                  >
-                    {r === 'square' ? '1:1 Square' : '9:16 Story'}
-                  </button>
-                ))}
-                {(['obsidian', 'ivory', 'copper'] as const).map((th) => (
-                  <button
-                    key={th}
-                    type="button"
-                    onClick={() => setCardTheme(th)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize cursor-pointer border ${
-                      cardTheme === th
                         ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
                         : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8]'
                     }`}
                   >
-                    {th}
+                    {r === 'square' ? '1:1 Square' : '9:16 Story'}
                   </button>
                 ))}
                 <button
@@ -321,65 +611,164 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
                   onClick={downloadCardPng}
                   className="px-3 py-1.5 rounded-lg bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" /> Download PNG
+                  <Download className="w-3.5 h-3.5" /> Download HD PNG
                 </button>
               </div>
             </div>
 
             <div className="flex justify-center">
-              <div
-                className={`w-full ${
-                  cardRatio === 'story' ? 'max-w-[270px] aspect-[9/16]' : 'max-w-[350px] aspect-square'
-                } rounded-2xl p-6 flex flex-col justify-between border shadow-md transition-all ${
-                  cardTheme === 'ivory'
-                    ? 'bg-[#FAF7F2] text-[#1B2A38] border-[#DFD1BE]'
-                    : cardTheme === 'copper'
-                    ? 'bg-gradient-to-br from-[#9E6435] to-[#7B4B24] text-white border-[#E0A472]/40'
-                    : 'bg-gradient-to-br from-[#121C27] to-[#1B2A38] text-white border-[#C17D47]/40'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-current/15">
-                  <div>
-                    <div className="inline-flex items-baseline gap-1.5 leading-none">
-                      <span className="text-xl font-bold tracking-tight">
+              {/* DESIGN 1: CLEAN SPLIT (100% Clear Photo Top + Crisp Ivory Bottom) */}
+              {cardDesign === 'split' && (
+                <div
+                  className={`w-full ${
+                    cardRatio === 'story' ? 'max-w-[280px] aspect-[9/16]' : 'max-w-[380px] aspect-square'
+                  } rounded-2xl overflow-hidden flex flex-col border border-[#DFD1BE] shadow-lg bg-[#FAF7F2]`}
+                >
+                  <div className="relative flex-[1.35] overflow-hidden">
+                    <img src={selectedPhoto} alt={project.name} className="w-full h-full object-cover" />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#1B2A38] text-[9.5px] font-bold uppercase tracking-wider shadow-xs">
+                      {activeTpl.label}
+                    </span>
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#1B2A38]/90 text-[#F5DEC9] text-[10px] font-mono-num font-bold">
+                      {unit.unitNo}
+                    </span>
+                  </div>
+                  <div className="h-[3px] bg-[#C17D47]" />
+                  <div className="p-4 flex-1 flex flex-col justify-between bg-[#FAF7F2] text-[#1B2A38]">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-base font-bold leading-tight">{project.name}</div>
+                        <div className="text-[10.5px] text-slate-600 mt-0.5">
+                          {unit.unitType} · {unit.buaSqm} m² · {unit.view}
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-[8.5px] font-bold uppercase tracking-wider text-[#C17D47]">Unit Price</div>
+                        <div className="font-mono-num text-sm font-bold text-[#1B2A38]">{price}</div>
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-white border border-[#E5D9C3] px-2.5 py-1.5 text-[10px] font-semibold text-[#1B2A38] flex items-center justify-between">
+                      <span>{unit.downPaymentPct}% Down ({dp})</span>
+                      <span>{unit.installmentYears} Yrs · {unit.delivery}</span>
+                    </div>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#E5D9C3] text-[9.5px]">
+                      <span className="font-bold">
+                        Jar<span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C17D47] mx-0.5" />
+                        <span className="font-semibold tracking-[0.2em] text-slate-500 text-[8px]">REALTY</span>
+                      </span>
+                      <span className="font-bold uppercase tracking-wider text-slate-500">{project.developer}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* DESIGN 2: FLOATING GLASS (100% Full-Bleed Crisp Photo + Bright Frosted Pill) */}
+              {cardDesign === 'glass' && (
+                <div
+                  className={`w-full ${
+                    cardRatio === 'story' ? 'max-w-[280px] aspect-[9/16]' : 'max-w-[380px] aspect-square'
+                  } rounded-2xl overflow-hidden relative border border-[#DFD1BE] shadow-lg`}
+                >
+                  <img src={selectedPhoto} alt={project.name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-x-3 top-3 rounded-xl bg-white/92 backdrop-blur-md px-3 py-2 flex items-center justify-between shadow-xs">
+                    <div className="inline-flex items-baseline gap-1 leading-none">
+                      <span className="text-sm font-bold text-[#1B2A38]">
                         Jar<span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C17D47] ml-0.5" />
                       </span>
-                      <span className="text-[8.5px] font-semibold tracking-[0.25em] uppercase opacity-75">REALTY</span>
+                      <span className="text-[7.5px] font-semibold tracking-[0.22em] text-slate-500 uppercase">REALTY</span>
                     </div>
-                    <div className="text-[9.5px] opacity-80 mt-0.5">Communities, curated.</div>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#1B2A38]">{project.developer}</span>
                   </div>
-                  <div className="text-right leading-tight">
-                    <div className="text-[10px] font-bold uppercase tracking-wider">{project.developer}</div>
-                    <div className="text-[9px] opacity-75 uppercase">{project.region}</div>
-                  </div>
-                </div>
 
-                <div className="space-y-2">
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#E0A472]">
-                    {activeTpl.label}
-                  </div>
-                  <div className="text-xl font-bold leading-tight">{project.name}</div>
-                  <div className="text-xs opacity-85">
-                    {unit.unitNo} · {unit.unitType} · {unit.buaSqm} m²
-                  </div>
-                  <div
-                    className={`rounded-xl p-3 border mt-2 ${
-                      cardTheme === 'ivory' ? 'bg-white border-[#E5D9C3]' : 'bg-white/10 border-white/20'
-                    }`}
-                  >
-                    <div className="text-[9.5px] font-bold uppercase tracking-widest opacity-75">Total Unit Price</div>
-                    <div className="font-mono-num text-xl font-bold mt-0.5">{price}</div>
-                  </div>
-                  <div className="text-[11px] opacity-85 pt-1">
-                    {unit.downPaymentPct}% Down ({dp}) · {unit.installmentYears} Yrs · {unit.delivery}
+                  <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/93 backdrop-blur-md p-3.5 shadow-md text-[#1B2A38]">
+                    <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-[#C17D47]">
+                      <span>{activeTpl.label}</span>
+                      <span className="font-mono-num text-[#1B2A38]">{unit.unitNo}</span>
+                    </div>
+                    <div className="text-base font-bold leading-tight mt-0.5">{project.name}</div>
+                    <div className="text-[10.5px] text-slate-600">
+                      {unit.unitType} · {unit.buaSqm} m² · {unit.view}
+                    </div>
+                    <div className="mt-2 pt-2 border-t border-[#E7DEC8] flex items-baseline justify-between">
+                      <span className="font-mono-num text-base font-bold text-[#1B2A38]">{price}</span>
+                      <span className="text-[10px] font-semibold text-slate-600">
+                        {unit.downPaymentPct}% Down · {unit.installmentYears} Yrs
+                      </span>
+                    </div>
                   </div>
                 </div>
+              )}
 
-                <div className="pt-2.5 border-t border-current/15 flex items-center justify-between text-[9.5px] opacity-80">
-                  <span>jar-sos.web.app</span>
-                  <span className="font-bold uppercase tracking-wider">Powered by SOS</span>
+              {/* DESIGN 3: GALLERY FRAME (Editorial Polaroid Border + 100% Untouched Photo) */}
+              {cardDesign === 'gallery' && (
+                <div
+                  className={`w-full ${
+                    cardRatio === 'story' ? 'max-w-[280px] aspect-[9/16]' : 'max-w-[380px] aspect-square'
+                  } rounded-2xl p-3.5 bg-[#FAF7F2] border border-[#DFD1BE] shadow-lg flex flex-col justify-between text-[#1B2A38]`}
+                >
+                  <div className="flex items-center justify-between pb-2">
+                    <div className="inline-flex items-baseline gap-1 leading-none">
+                      <span className="text-base font-bold">
+                        Jar<span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C17D47] ml-0.5" />
+                      </span>
+                      <span className="text-[8px] font-semibold tracking-[0.22em] text-slate-500 uppercase">REALTY</span>
+                    </div>
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-600">
+                      {project.developer} · {unit.unitNo}
+                    </span>
+                  </div>
+
+                  <div className="flex-1 rounded-xl overflow-hidden border border-[#E5D9C3]">
+                    <img src={selectedPhoto} alt={project.name} className="w-full h-full object-cover" />
+                  </div>
+
+                  <div className="pt-2.5 flex items-end justify-between gap-2">
+                    <div>
+                      <div className="text-[9px] font-bold uppercase tracking-widest text-[#C17D47]">{activeTpl.label}</div>
+                      <div className="text-base font-bold leading-tight">{project.name}</div>
+                      <div className="text-[10px] text-slate-600">
+                        {unit.unitType} · {unit.buaSqm} m² · {unit.downPaymentPct}% Down
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="font-mono-num text-sm font-bold text-[#1B2A38]">{price}</div>
+                      <div className="text-[9px] text-[#C17D47] font-semibold">Communities, curated.</div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {/* DESIGN 4: SUNLIT MINIMAL (Untouched Top 72% Photo + Soft Bottom Feather Only) */}
+              {cardDesign === 'sunlit' && (
+                <div
+                  className={`w-full ${
+                    cardRatio === 'story' ? 'max-w-[280px] aspect-[9/16]' : 'max-w-[380px] aspect-square'
+                  } rounded-2xl overflow-hidden relative border border-[#DFD1BE] shadow-lg`}
+                >
+                  <img src={selectedPhoto} alt={project.name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#1B2A38]/85 via-[#1B2A38]/45 to-transparent" />
+                  <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-white/92 backdrop-blur-xs shadow-xs inline-flex items-baseline gap-1 leading-none">
+                    <span className="text-sm font-bold text-[#1B2A38]">
+                      Jar<span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C17D47] ml-0.5" />
+                    </span>
+                    <span className="text-[7.5px] font-semibold tracking-[0.22em] text-slate-500 uppercase">REALTY</span>
+                  </div>
+                  <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2 text-white">
+                    <div>
+                      <div className="text-[9px] font-bold uppercase tracking-widest text-[#F5DEC9]">
+                        {project.developer} · {unit.unitNo}
+                      </div>
+                      <div className="text-lg font-bold leading-tight">{project.name}</div>
+                      <div className="text-[10.5px] text-slate-100">
+                        {unit.unitType} · {unit.buaSqm} m² · {unit.downPaymentPct}% Down
+                      </div>
+                    </div>
+                    <div className="px-2.5 py-1.5 rounded-xl bg-[#FAF7F2] text-[#1B2A38] font-mono-num text-xs font-bold shrink-0 shadow-xs">
+                      {price}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
