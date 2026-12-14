@@ -24,11 +24,12 @@ function baseCss(): string {
       display: flex; justify-content: space-between; align-items: flex-start;
       border-bottom: 2px solid #C17D47; padding-bottom: 10px; margin-bottom: 14px;
     }
-    .jar-mark { display: inline-flex; align-items: baseline; gap: 7px; }
-    .jar-j { font-size: 26px; font-weight: 700; letter-spacing: -0.035em; color: #1B2A38; line-height: 1; }
-    .jar-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #C17D47; margin-left: 1px; }
-    .jar-realty { font-size: 9.5px; font-weight: 700; letter-spacing: 0.28em; color: #526575; text-transform: uppercase; }
-    .jar-slogan { font-size: 8.5px; color: #8F5B30; font-weight: 600; margin-top: 3px; letter-spacing: 0.04em; }
+    .jar-mark { display: inline-flex; align-items: baseline; gap: 7px; line-height: 1; }
+    .jar-j { font-size: 24px; font-weight: 800; letter-spacing: 0.14em; color: #111C27; line-height: 1; }
+    .jar-realty { font-size: 21px; font-weight: 200; letter-spacing: 0.2em; color: #9E6435; text-transform: uppercase; line-height: 1; }
+    .jar-subrow { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+    .jar-bar { width: 26px; height: 2px; background: #C17D47; display: inline-block; }
+    .jar-slogan { font-size: 8.2px; color: #64748b; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
     .dev-right { text-align: right; }
     .dev-name { font-size: 13px; font-weight: 700; color: #1B2A38; letter-spacing: 0.06em; text-transform: uppercase; }
     .dev-proj { font-size: 9.5px; color: #C17D47; font-weight: 700; margin-top: 2px; }
@@ -49,19 +50,36 @@ function baseCss(): string {
   `;
 }
 
+function getDeveloperLogoUrl(project: JarProject): string | null {
+  const origin = window.location.origin;
+  if (project.id === 'veranda-sahl-hasheesh') return `${origin}/assets/veranda/selena-logo.png`;
+  if (project.id === 'marassi-north-coast') return `${origin}/assets/developers/emaar-misr.svg`;
+  if (project.id === 'o-west-orascom') return `${origin}/assets/developers/orascom-dev.svg`;
+  if (project.id === 'zed-east-ora') return `${origin}/assets/developers/ora-developers.svg`;
+  return null;
+}
+
 function coBrandedHeader(project: JarProject, docType: string, refNo: string): string {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const logoUrl = getDeveloperLogoUrl(project);
   return `
     <div class="lh">
       <div>
         <div class="jar-mark">
-          <span class="jar-j">Jar<span class="jar-dot"></span></span>
+          <span class="jar-j">JAR</span>
           <span class="jar-realty">REALTY</span>
         </div>
-        <div class="jar-slogan">Communities, curated. · Powered by SOS</div>
+        <div class="jar-subrow">
+          <span class="jar-bar"></span>
+          <span class="jar-slogan">Communities, curated. · Powered by SOS</span>
+        </div>
       </div>
       <div class="dev-right">
-        <div class="dev-name">${esc(project.developer)}</div>
+        ${
+          logoUrl
+            ? `<img src="${logoUrl}" alt="${esc(project.developer)}" style="height:28px;width:auto;display:inline-block;margin-bottom:3px;object-fit:contain;" />`
+            : `<div class="dev-name">${esc(project.developer)}</div>`
+        }
         <div class="dev-proj">${esc(project.name)} · ${esc(docType)}</div>
         <div class="doc-ref">Ref: ${esc(refNo)} · ${esc(today)}</div>
       </div>

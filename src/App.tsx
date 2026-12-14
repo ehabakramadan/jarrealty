@@ -108,25 +108,31 @@ export default function App() {
                 onClick={() => setNav('dashboard')}
                 className="text-left cursor-pointer shrink-0 py-0.5"
               >
-                <div className="inline-flex items-baseline gap-2.5 leading-none">
-                  <span className="text-3xl sm:text-4xl font-bold tracking-[-0.035em] inline-flex items-baseline">
-                    Jar
-                    <span className="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C17D47] ml-0.5 mb-0.5" />
+                <div className="inline-flex items-baseline gap-2 leading-none">
+                  <span
+                    className={`text-2xl sm:text-[28px] font-extrabold tracking-[0.14em] ${
+                      isDark ? 'text-white' : 'text-[#111C27]'
+                    }`}
+                  >
+                    JAR
                   </span>
                   <span
-                    className={`text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase ${
-                      isDark ? 'text-slate-300' : 'text-[#526575]'
+                    className={`text-xl sm:text-2xl font-extralight tracking-[0.2em] ${
+                      isDark ? 'text-[#E0A472]' : 'text-[#9E6435]'
                     }`}
                   >
                     REALTY
                   </span>
                 </div>
-                <div
-                  className={`text-[11px] sm:text-xs font-medium tracking-wide mt-1 ${
-                    isDark ? 'text-[#E0A472]' : 'text-[#8F5B30]'
-                  }`}
-                >
-                  Communities, curated.
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="w-7 h-[2px] bg-[#C17D47] inline-block" />
+                  <span
+                    className={`text-[9.5px] font-semibold tracking-[0.2em] uppercase ${
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    }`}
+                  >
+                    Communities, curated.
+                  </span>
                 </div>
               </button>
 
