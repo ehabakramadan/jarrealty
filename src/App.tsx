@@ -402,7 +402,6 @@ export default function App() {
               <h2 className="text-xl font-bold text-[#1B2A38]">
                 {project.name} — Live Inventory ({project.units.length} of {totalUnitsAll} Portfolio Units)
               </h2>
-              <span className="text-xs text-slate-500">Co-Branded Header: JAR REALTY (Left) · {project.developer} (Right)</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
