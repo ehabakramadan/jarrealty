@@ -152,7 +152,7 @@ export const JarResaleHubView: React.FC<{ currency: CurrencyCode }> = ({ currenc
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
-            <Repeat className="w-3.5 h-3.5" /> Jar. REALTY Secondary Market Desk
+            <Repeat className="w-3.5 h-3.5" /> JAR REALTY Secondary Market Desk
           </div>
           <h2 className="text-2xl font-bold text-[#1B2A38] mt-1">Curated Resale Hub (Below Developer Price)</h2>
         </div>

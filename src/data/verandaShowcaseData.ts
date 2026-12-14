@@ -62,50 +62,271 @@ export const VERANDA_GALLERY = [
   { id: 'g12', title: 'Evening Resort Illumination', category: 'Architecture', src: '/assets/veranda/gallery/evening.jpg' },
 ];
 
-export const VERANDA_FULL_SPECS = {
+export interface VerandaSpecItem {
+  en: string;
+  ar: string;
+}
+
+export interface VerandaSpecSection {
+  number: number;
+  titleEn: string;
+  titleAr: string;
+  items: VerandaSpecItem[];
+}
+
+export interface VerandaSpecHighlight {
+  kicker: string;
+  title: string;
+  subtitle: string;
+}
+
+export interface VerandaSpecVariant {
+  title: string;
+  titleAr: string;
+  subtitleEn: string;
+  subtitleAr: string;
+  badgeTop: string;
+  badgeSub: string;
+  highlights: VerandaSpecHighlight[];
+  sections: VerandaSpecSection[];
+  noteEn: string;
+}
+
+export const VERANDA_FULL_SPECS: Record<'apartments' | 'villas', VerandaSpecVariant> = {
   apartments: {
-    title: 'Veranda Apartments & Penthouses — Turnkey Finishing Specifications',
+    title: 'Veranda Apartments & Penthouses — Finishing Specifications',
+    titleAr: 'مواصفات التشطيب — شقق وبنتهاوس فيراندا سهل حشيش',
+    subtitleEn: 'Apartments & Penthouses · Turnkey Delivery Schedule',
+    subtitleAr: 'جدول مواصفات تشطيب الشقق والبنتهاوس · تسليم كامل',
+    badgeTop: 'VERANDA PHASE 2',
+    badgeSub: 'Apartments & Penthouses',
+    highlights: [
+      {
+        kicker: 'FLOORING & WALLS',
+        title: '1st-Grade Ceramic',
+        subtitle: 'Plastic Paint Finish',
+      },
+      {
+        kicker: 'KITCHEN & WOODWORK',
+        title: 'Modern Finishing',
+        subtitle: 'Outlets & Plumbing Prep',
+      },
+      {
+        kicker: 'BATHROOMS',
+        title: 'Marble & Tempered',
+        subtitle: 'Full Sanitary Fixtures',
+      },
+      {
+        kicker: 'MEP & ROOF',
+        title: 'Pre-Wired & Pergola',
+        subtitle: 'A/C Provisions & Grill',
+      },
+    ],
     sections: [
       {
-        heading: '1. Rooms & Living Area',
-        bullets: [
-          'Walls finished with premium washable plastic paint.',
-          'Floors finished with first-grade ceramic / porcelain tiles.',
-          'Complete electrical wiring, conduits, outlets, and concealed A/C copper provisions.',
+        number: 1,
+        titleEn: 'Rooms & Living Area',
+        titleAr: 'الغرف والمعيشة',
+        items: [
+          {
+            en: 'Walls shall be finished with plastic paint.',
+            ar: 'يتم تشطيب الجدران بدهان بلاستيك.',
+          },
+          {
+            en: 'Floors shall be finished with first-grade ceramic tiles.',
+            ar: 'يتم تشطيب الأرضيات ببلاط سيراميك درجة أولى.',
+          },
+          {
+            en: 'All electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ جميع الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Necessary provisions for air-conditioning connections shall be provided.',
+            ar: 'يتم توفير التمديدات اللازمة لتوصيلات أجهزة التكييف.',
+          },
         ],
       },
       {
-        heading: '2. Kitchen & Bathrooms',
-        bullets: [
-          'Full plumbing outlets with control valves and first-grade sanitary fixtures.',
-          'Fixed tempered glass (Securit) shower enclosure and natural marble vanity countertop.',
+        number: 2,
+        titleEn: 'Kitchen',
+        titleAr: 'المطبخ',
+        items: [
+          {
+            en: 'Electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Plumbing works shall be executed, including outlets with valves.',
+            ar: 'يتم تنفيذ الأعمال الصحية بما في ذلك المخارج المزودة بصمامات تحكم.',
+          },
         ],
       },
       {
-        heading: '3. Private Rooftop Terrace (Penthouses)',
-        bullets: [
-          'Ceramic outdoor flooring, shaded timber pergola, built-in BBQ grill, basin plumbing & lighting outlets.',
+        number: 3,
+        titleEn: 'Bathroom',
+        titleAr: 'الحمام',
+        items: [
+          {
+            en: 'Walls and floors shall be finished with first-grade ceramic tiles.',
+            ar: 'يتم تشطيب الجدران والأرضيات ببلاط سيراميك درجة أولى.',
+          },
+          {
+            en: 'Electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Plumbing works shall be executed, including outlets with valves; all required sanitary fixtures shall be supplied and installed.',
+            ar: 'يتم تنفيذ الأعمال الصحية بما في ذلك المخارج المزودة بصمامات تحكم، مع توريد وتركيب جميع الأدوات الصحية اللازمة.',
+          },
+          {
+            en: 'Ceiling shall be finished with gypsum board and plastic paint.',
+            ar: 'يتم تشطيب السقف بألواح جبس بورد مع دهان بلاستيك.',
+          },
+          {
+            en: 'A fixed tempered glass shower partition shall be provided.',
+            ar: 'يتم تركيب فاصل ثابت من الزجاج المقوى (سيكوريت) لمنطقة الدُش.',
+          },
+          {
+            en: 'A marble countertop shall be supplied and installed.',
+            ar: 'يتم توريد وتركيب سطح رخامي للكونتر.',
+          },
+        ],
+      },
+      {
+        number: 4,
+        titleEn: 'Roof (Penthouse Units)',
+        titleAr: 'السطح (لوحدات البنتهاوس)',
+        items: [
+          { en: 'Floors: Ceramic tiles.', ar: 'الأرضيات: سيراميك.' },
+          { en: 'Walls: Plastic paint.', ar: 'الحوائط: دهانات.' },
+          { en: 'Built-in grill.', ar: 'شواية مبنية.' },
+          { en: 'Water supply and drainage for the basin.', ar: 'تغذية وصرف لزوم الحوض.' },
+          { en: 'Electrical outlets.', ar: 'مخارج كهرباء.' },
+          { en: 'Wooden pergola.', ar: 'برجولة خشبية.' },
         ],
       },
     ],
+    noteEn:
+      "All finishing materials and fixtures conform to Selena Development's approved engineering standards for Veranda Sahl Hasheesh. Roof specifications apply exclusively to penthouse units with private roof terraces.",
   },
   villas: {
-    title: 'Sophia Standalone Coastal Villas — Turnkey Finishing Specifications',
+    title: 'Sophia Standalone Coastal Villas — Finishing Specifications',
+    titleAr: 'مواصفات تشطيب فيلا صوفيا — فيراندا سهل حشيش',
+    subtitleEn: 'Standalone Coastal Villas · Turnkey Delivery Schedule',
+    subtitleAr: 'جدول مواصفات تشطيب الفيلات المستقلة · تسليم كامل',
+    badgeTop: 'SOPHIA VILLAS',
+    badgeSub: 'Signature Standalone Villas',
+    highlights: [
+      {
+        kicker: 'LIVING & BEDROOMS',
+        title: 'Marble & HDF',
+        subtitle: 'Plastic Paint Walls',
+      },
+      {
+        kicker: 'KITCHEN & A/C',
+        title: 'Cabinets & A/Cs',
+        subtitle: 'Marble Counter & Units',
+      },
+      {
+        kicker: 'BATHROOMS',
+        title: '1st-Grade Ceramic',
+        subtitle: 'Tempered Glass & Fixtures',
+      },
+      {
+        kicker: 'PRIVATE ROOF',
+        title: 'Pergola & Grill',
+        subtitle: 'Ceramic, Basin & Power',
+      },
+    ],
     sections: [
       {
-        heading: '1. Living, Bedrooms & Climate Control',
-        bullets: [
-          'Natural marble flooring in reception & kitchen; HDF wood flooring in all bedrooms.',
-          'Full supply & installation of split A/C units sized for all rooms and living salons.',
+        number: 1,
+        titleEn: 'Rooms & Living Area',
+        titleAr: 'الغرف والمعيشة',
+        items: [
+          {
+            en: 'Walls shall be finished with plastic paint.',
+            ar: 'يتم تشطيب الجدران بدهان بلاستيك.',
+          },
+          {
+            en: 'Living area and kitchen floors shall be finished with marble.',
+            ar: 'يتم تشطيب أرضيات منطقة المعيشة والمطبخ بالرخام.',
+          },
+          {
+            en: 'Bedroom floors shall be finished with HDF.',
+            ar: 'يتم تشطيب أرضيات غرف النوم بـ HDF.',
+          },
+          {
+            en: 'All electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ جميع الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Supply and installation of air-conditioning units with capacities suitable for the room sizes and the living area.',
+            ar: 'يتم توريد وتركيب أجهزة تكييف بقدرات مناسبة لمساحات الغرف ومنطقة المعيشة.',
+          },
         ],
       },
       {
-        heading: '2. Fitted Kitchen, Bathrooms & Roof',
-        bullets: [
-          'Complete fitted kitchen cabinetry with marble countertop and full hardware.',
-          'Private rooftop terrace with timber pergola, built-in grill, water supply & power.',
+        number: 2,
+        titleEn: 'Kitchen',
+        titleAr: 'المطبخ',
+        items: [
+          {
+            en: 'Electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Plumbing works shall be executed, including outlets with valves.',
+            ar: 'يتم تنفيذ الأعمال الصحية بما في ذلك المخارج المزودة بصمامات تحكم.',
+          },
+          {
+            en: 'Kitchen cabinets shall be supplied, delivered, and installed complete with all necessary hardware, hinges, accessories, and marble countertop.',
+            ar: 'يتم توريد ونقل وتركيب خزائن المطبخ كاملة بما في ذلك كافة الإكسسوارات والمفصلات واللوازم الضرورية والسطح الرخامي.',
+          },
+        ],
+      },
+      {
+        number: 3,
+        titleEn: 'Bathroom',
+        titleAr: 'الحمام',
+        items: [
+          {
+            en: 'Walls and floors shall be finished with first-grade ceramic tiles.',
+            ar: 'يتم تشطيب الجدران والأرضيات ببلاط سيراميك درجة أولى.',
+          },
+          {
+            en: 'Electrical works shall be executed, including wiring, conduits, and outlets.',
+            ar: 'يتم تنفيذ الأعمال الكهربائية بما في ذلك الأسلاك، المواسير، والمخارج.',
+          },
+          {
+            en: 'Plumbing works shall be executed, including outlets with valves; all required sanitary fixtures shall be supplied and installed.',
+            ar: 'يتم تنفيذ الأعمال الصحية بما في ذلك المخارج المزودة بصمامات تحكم، مع توريد وتركيب جميع الأدوات الصحية اللازمة.',
+          },
+          {
+            en: 'Ceiling shall be finished with gypsum board and plastic paint.',
+            ar: 'يتم تشطيب السقف بألواح جبس بورد مع دهان بلاستيك.',
+          },
+          {
+            en: 'A fixed tempered glass shower partition shall be provided.',
+            ar: 'يتم تركيب فاصل ثابت من الزجاج المقوى (سيكوريت) لمنطقة الدُش.',
+          },
+        ],
+      },
+      {
+        number: 4,
+        titleEn: 'Roof',
+        titleAr: 'السطح',
+        items: [
+          { en: 'Floors: Ceramic tiles.', ar: 'الأرضيات: سيراميك.' },
+          { en: 'Walls: Plastic paint.', ar: 'الحوائط: دهانات.' },
+          { en: 'Built-in grill.', ar: 'شواية مبنية.' },
+          { en: 'Water supply and drainage for the basin.', ar: 'تغذية وصرف لزوم الحوض.' },
+          { en: 'Electrical outlets.', ar: 'مخارج كهرباء.' },
+          { en: 'Wooden pergola.', ar: 'برجولة خشبية.' },
         ],
       },
     ],
+    noteEn:
+      "All finishing materials, cabinetry, marble surfaces, and air-conditioning units conform to Selena Development's approved luxury engineering standards for Sophia Villas at Veranda Sahl Hasheesh.",
   },
 };

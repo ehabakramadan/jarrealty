@@ -186,12 +186,12 @@ export const JarVisualShowcase: React.FC<{
           </div>
 
           {isVeranda ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {filteredFloors.map((fp) => (
                 <div key={fp.id} className="rounded-2xl bg-[#FAF7F2] border border-[#E7DEC8] overflow-hidden flex flex-col">
                   <div
                     onClick={() => setZoom({ title: fp.title, src: fp.src })}
-                    className="bg-white p-2 h-52 flex items-center justify-center cursor-zoom-in"
+                    className="bg-white p-3 h-72 sm:h-80 flex items-center justify-center cursor-zoom-in"
                   >
                     <img src={fp.src} alt={fp.title} className="max-h-full max-w-full object-contain" />
                   </div>
@@ -200,21 +200,21 @@ export const JarVisualShowcase: React.FC<{
                       <div className="text-[10px] font-bold uppercase tracking-wider text-[#C17D47]">
                         {fp.model} · {fp.level}
                       </div>
-                      <div className="text-xs font-bold text-[#1B2A38] mt-0.5">{fp.title}</div>
+                      <div className="text-sm font-bold text-[#1B2A38] mt-0.5">{fp.title}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setZoom({ title: fp.title, src: fp.src })}
                       className="p-2 rounded-lg bg-white border border-[#E7DEC8] cursor-pointer shrink-0"
                     >
-                      <ZoomIn className="w-3.5 h-3.5 text-[#1B2A38]" />
+                      <ZoomIn className="w-4 h-4 text-[#1B2A38]" />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.floorPlanTypes.map((fp) => (
                 <div key={fp.title} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 space-y-1.5">
                   <div className="font-bold text-[#1B2A38]">{fp.title}</div>
@@ -261,33 +261,33 @@ export const JarVisualShowcase: React.FC<{
           </div>
 
           {isVeranda ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {filteredUnits.map((u) => (
-                <div key={u.id} className="rounded-2xl bg-[#FAF7F2] border border-[#E7DEC8] overflow-hidden">
+                <div key={u.id} className="rounded-2xl bg-[#FAF7F2] border border-[#E7DEC8] overflow-hidden flex flex-col">
                   <div
                     onClick={() => setZoom({ title: `${u.model} — ${u.badge}`, src: u.src })}
-                    className="bg-white p-2 h-48 flex items-center justify-center cursor-zoom-in"
+                    className="bg-white p-3 h-72 sm:h-80 flex items-center justify-center cursor-zoom-in"
                   >
                     <img src={u.src} alt={u.badge} className="max-h-full max-w-full object-contain" />
                   </div>
-                  <div className="p-3 flex items-center justify-between">
+                  <div className="p-3.5 flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[10px] font-bold uppercase text-[#C17D47]">{u.model}</div>
-                      <div className="text-xs font-bold text-[#1B2A38]">{u.badge}</div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#C17D47]">{u.model}</div>
+                      <div className="text-sm font-bold text-[#1B2A38] mt-0.5">{u.badge}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setZoom({ title: `${u.model} — ${u.badge}`, src: u.src })}
-                      className="p-1.5 rounded-lg bg-white border border-[#E7DEC8] cursor-pointer"
+                      className="p-2 rounded-lg bg-white border border-[#E7DEC8] cursor-pointer shrink-0"
                     >
-                      <ZoomIn className="w-3.5 h-3.5 text-[#1B2A38]" />
+                      <ZoomIn className="w-4 h-4 text-[#1B2A38]" />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.floorPlanTypes.map((fp) => (
                 <div key={fp.title} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 space-y-1.5">
                   <div className="font-bold text-[#1B2A38]">{fp.title}</div>
@@ -405,23 +405,88 @@ export const JarVisualShowcase: React.FC<{
           </div>
 
           {isVeranda ? (
-            <div className="space-y-4">
-              <div className="text-sm font-bold text-[#1B2A38]">
-                {VERANDA_FULL_SPECS[specTab].title}
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {VERANDA_FULL_SPECS[specTab].sections.map((sec) => (
-                  <div key={sec.heading} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#C17D47]">{sec.heading}</div>
-                    <ul className="list-disc pl-4 space-y-1.5 text-xs text-[#1B2A38]">
-                      {sec.bullets.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
+            (() => {
+              const spec = VERANDA_FULL_SPECS[specTab];
+              return (
+                <div className="space-y-5">
+                  {/* Bilingual Title Banner matching SOS.ai */}
+                  <div className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-widest text-[#C17D47]">
+                        {spec.badgeTop} · {spec.badgeSub}
+                      </div>
+                      <div className="text-base sm:text-lg font-bold text-[#1B2A38] mt-0.5">{spec.title}</div>
+                      <div className="text-xs text-slate-600 mt-0.5">{spec.subtitleEn}</div>
+                    </div>
+                    <div dir="rtl" className="text-right">
+                      <div className="text-sm sm:text-base font-bold text-[#1B2A38]">{spec.titleAr}</div>
+                      <div className="text-xs text-slate-600 mt-0.5">{spec.subtitleAr}</div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
+
+                  {/* 4 Highlight Summary Cards matching SOS.ai */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    {spec.highlights.map((h) => (
+                      <div
+                        key={h.kicker}
+                        className="rounded-xl bg-white border border-[#E7DEC8] p-3.5 shadow-2xs"
+                      >
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#C17D47]">
+                          {h.kicker}
+                        </div>
+                        <div className="text-sm font-bold text-[#1B2A38] mt-1">{h.title}</div>
+                        <div className="text-[11px] text-slate-500 mt-0.5">{h.subtitle}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Numbered Bilingual English + Arabic Specification Sections */}
+                  <div className="space-y-4">
+                    {spec.sections.map((sec) => (
+                      <div
+                        key={sec.number}
+                        className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] overflow-hidden"
+                      >
+                        <div className="px-4 py-2.5 bg-[#1B2A38] text-white flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-2">
+                            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C17D47] text-[11px] font-bold text-white">
+                              {sec.number}
+                            </span>
+                            <span className="text-xs sm:text-sm font-bold tracking-wide uppercase">
+                              {sec.titleEn}
+                            </span>
+                          </div>
+                          <span dir="rtl" className="text-xs sm:text-sm font-bold text-[#F5DEC9]">
+                            {sec.titleAr}
+                          </span>
+                        </div>
+                        <div className="divide-y divide-[#E7DEC8]/70 bg-white">
+                          {sec.items.map((item, idx) => (
+                            <div
+                              key={idx}
+                              className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 px-4 py-2.5 text-xs text-[#1B2A38]"
+                            >
+                              <div className="flex items-start gap-2 leading-relaxed">
+                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#C17D47] shrink-0" />
+                                <span>{item.en}</span>
+                              </div>
+                              <div dir="rtl" className="text-right leading-relaxed text-slate-700 font-medium">
+                                {item.ar}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Official Engineering Note */}
+                  <div className="rounded-xl bg-[#FAF7F2] border-l-4 border-[#C17D47] px-4 py-3 text-xs text-slate-600 leading-relaxed">
+                    {spec.noteEn}
+                  </div>
+                </div>
+              );
+            })()
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.finishingSpecs.map((spec) => (
@@ -607,7 +672,7 @@ export const JarCrmOffersView: React.FC<{
       >
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
-            <Users className="w-3.5 h-3.5" /> Jar. REALTY Customer CRM
+            <Users className="w-3.5 h-3.5" /> JAR REALTY Customer CRM
           </div>
           {editingId && (
             <button

@@ -38,8 +38,8 @@ const READY_TEMPLATES: Array<{ id: TemplateKey; label: string; hook: string }> =
   { id: 'investor_roi', label: 'Investor ROI Highlight', hook: 'High-yield Red Sea & coastal income backed by strong capital growth.' },
   { id: 'payment_plan', label: 'Flexible Payment Plan', hook: 'Own in Egypt’s premier gated communities with low down payment.' },
   { id: 'resale_deal', label: 'Below-Market Resale', hook: 'Exclusive secondary-market opportunity priced below developer list.' },
-  { id: 'weekend_tour', label: 'Private Site Visit', hook: 'Book a curated private tour with Jar. REALTY this weekend.' },
-  { id: 'launch_teaser', label: 'New Phase Release', hook: 'Priority unit allocation now open through Jar. REALTY.' },
+  { id: 'weekend_tour', label: 'Private Site Visit', hook: 'Book a curated private tour with JAR REALTY this weekend.' },
+  { id: 'launch_teaser', label: 'New Phase Release', hook: 'Priority unit allocation now open through JAR REALTY.' },
 ];
 
 const CARD_DESIGNS: Array<{ id: CardDesign; label: string; note: string }> = [
@@ -206,18 +206,19 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           ty + 52
         );
 
-        // Footer co-brand bar
+        // Footer co-brand bar (Split-Weight Monolith JAR REALTY)
         const fy = H - 62;
-        ctx.fillStyle = '#1B2A38';
-        ctx.font = 'bold 42px -apple-system, sans-serif';
-        ctx.fillText('Jar', 56, fy);
+        ctx.fillStyle = '#111C27';
+        ctx.font = '800 38px -apple-system, sans-serif';
+        ctx.fillText('JAR', 56, fy);
+        ctx.fillStyle = '#9E6435';
+        ctx.font = '200 32px -apple-system, sans-serif';
+        ctx.fillText('REALTY', 142, fy);
         ctx.fillStyle = '#C17D47';
-        ctx.beginPath();
-        ctx.arc(128, fy - 6, 5.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(56, fy + 12, 34, 3);
         ctx.fillStyle = '#526575';
-        ctx.font = '600 18px -apple-system, sans-serif';
-        ctx.fillText('R E A L T Y   ·   Communities, curated.', 144, fy - 2);
+        ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText('COMMUNITIES, CURATED.', 102, fy + 18);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#1B2A38';
@@ -228,20 +229,21 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
         // 100% vivid full-bleed photo
         if (img) drawCoverImage(ctx, img, 0, 0, W, H);
 
-        // Bright white frosted top header bar
+        // Bright white frosted top header bar (Split-Weight Monolith JAR REALTY)
         drawRoundedRect(ctx, 40, 40, W - 80, 92, 22);
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
         ctx.fill();
-        ctx.fillStyle = '#1B2A38';
-        ctx.font = 'bold 42px -apple-system, sans-serif';
-        ctx.fillText('Jar', 74, 100);
+        ctx.fillStyle = '#111C27';
+        ctx.font = '800 38px -apple-system, sans-serif';
+        ctx.fillText('JAR', 74, 96);
+        ctx.fillStyle = '#9E6435';
+        ctx.font = '200 32px -apple-system, sans-serif';
+        ctx.fillText('REALTY', 160, 96);
         ctx.fillStyle = '#C17D47';
-        ctx.beginPath();
-        ctx.arc(146, 94, 5.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(74, 108, 30, 3);
         ctx.fillStyle = '#526575';
-        ctx.font = '600 18px -apple-system, sans-serif';
-        ctx.fillText('R E A L T Y', 162, 98);
+        ctx.font = '600 13px -apple-system, sans-serif';
+        ctx.fillText('COMMUNITIES, CURATED.', 114, 114);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#1B2A38';
@@ -288,17 +290,18 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
         ctx.fillStyle = '#FAF7F2';
         ctx.fillRect(0, 0, W, H);
 
-        // Top editorial masthead
-        ctx.fillStyle = '#1B2A38';
-        ctx.font = 'bold 46px -apple-system, sans-serif';
-        ctx.fillText('Jar', 56, 98);
+        // Top editorial masthead (Split-Weight Monolith JAR REALTY)
+        ctx.fillStyle = '#111C27';
+        ctx.font = '800 42px -apple-system, sans-serif';
+        ctx.fillText('JAR', 56, 94);
+        ctx.fillStyle = '#9E6435';
+        ctx.font = '200 36px -apple-system, sans-serif';
+        ctx.fillText('REALTY', 150, 94);
         ctx.fillStyle = '#C17D47';
-        ctx.beginPath();
-        ctx.arc(134, 92, 6, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(56, 106, 34, 3);
         ctx.fillStyle = '#526575';
-        ctx.font = '600 20px -apple-system, sans-serif';
-        ctx.fillText('R E A L T Y', 152, 96);
+        ctx.font = '600 14px -apple-system, sans-serif';
+        ctx.fillText('COMMUNITIES, CURATED.', 102, 112);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#1B2A38';
@@ -349,20 +352,16 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
         ctx.fillStyle = grad;
         ctx.fillRect(0, Math.round(H * 0.62), W, H - Math.round(H * 0.62));
 
-        // Top floating white brand badge
-        drawRoundedRect(ctx, 44, 44, 300, 68, 34);
+        // Top floating white brand badge (Split-Weight Monolith JAR REALTY)
+        drawRoundedRect(ctx, 44, 44, 310, 68, 34);
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
         ctx.fill();
-        ctx.fillStyle = '#1B2A38';
-        ctx.font = 'bold 36px -apple-system, sans-serif';
-        ctx.fillText('Jar', 76, 90);
-        ctx.fillStyle = '#C17D47';
-        ctx.beginPath();
-        ctx.arc(138, 84, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#526575';
-        ctx.font = '600 17px -apple-system, sans-serif';
-        ctx.fillText('R E A L T Y', 154, 88);
+        ctx.fillStyle = '#111C27';
+        ctx.font = '800 34px -apple-system, sans-serif';
+        ctx.fillText('JAR', 76, 89);
+        ctx.fillStyle = '#9E6435';
+        ctx.font = '200 28px -apple-system, sans-serif';
+        ctx.fillText('REALTY', 156, 89);
 
         // Bottom clean text
         ctx.fillStyle = '#F5DEC9';
@@ -402,28 +401,28 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
 
   const hooks = [
     activeTpl.hook,
-    `Hand-picked by Jar. REALTY: ${project.name} by ${project.developer}.`,
+    `Hand-picked by JAR REALTY: ${project.name} by ${project.developer}.`,
     `Don't just buy square meters—step into ${project.name}'s community.`,
   ];
   const activeHook = hooks[variation % hooks.length];
 
   const generateCopy = (): string => {
     if (channel === 'facebook') {
-      return `🏡 ${activeHook}\n\nDiscover ${project.name} by ${project.developer} in ${project.location}.\n\n✨ Featured Residence (${unit.unitNo}):\n• ${unit.unitType} · ${unit.buaSqm} m² (${unit.view})\n• Total Price: ${price}\n• Payment Plan: ${unit.downPaymentPct}% Down (${dp}) over ${unit.installmentYears} Years\n• Delivery: ${unit.delivery}\n\n💬 Comment "DETAILS" or message Jar. REALTY on WhatsApp to receive the official co-branded unit dossier, floor plan, and payment schedule.\n\nJar. REALTY — Communities, curated.\n#JarRealty #${project.name.replace(/\s+/g, '')} #${project.developer.replace(/\s+/g, '')} #EgyptRealEstate`;
+      return `🏡 ${activeHook}\n\nDiscover ${project.name} by ${project.developer} in ${project.location}.\n\n✨ Featured Residence (${unit.unitNo}):\n• ${unit.unitType} · ${unit.buaSqm} m² (${unit.view})\n• Total Price: ${price}\n• Payment Plan: ${unit.downPaymentPct}% Down (${dp}) over ${unit.installmentYears} Years\n• Delivery: ${unit.delivery}\n\n💬 Comment "DETAILS" or message JAR REALTY on WhatsApp to receive the official co-branded unit dossier, floor plan, and payment schedule.\n\nJAR REALTY — Communities, curated.\n#JarRealty #${project.name.replace(/\s+/g, '')} #${project.developer.replace(/\s+/g, '')} #EgyptRealEstate`;
     }
     if (channel === 'story') {
-      return `📱 9:16 INSTAGRAM / FACEBOOK STORY SEQUENCE (${activeTpl.label})\n\n[SLIDE 1 — Crisp Resort Photo]\nHeadline: ${project.name}\nSub: ${activeHook}\n\n[SLIDE 2 — Unit & Payment Card]\nUnit ${unit.unitNo} · ${unit.unitType} (${unit.buaSqm} m²)\n${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs\n\n[SLIDE 3 — Interactive Poll / CTA Sticker]\nSticker: "Want the full payment plan?" [YES — DM ME]\nFooter: Jar. REALTY — Communities, curated.`;
+      return `📱 9:16 INSTAGRAM / FACEBOOK STORY SEQUENCE (${activeTpl.label})\n\n[SLIDE 1 — Crisp Resort Photo]\nHeadline: ${project.name}\nSub: ${activeHook}\n\n[SLIDE 2 — Unit & Payment Card]\nUnit ${unit.unitNo} · ${unit.unitType} (${unit.buaSqm} m²)\n${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Yrs\n\n[SLIDE 3 — Interactive Poll / CTA Sticker]\nSticker: "Want the full payment plan?" [YES — DM ME]\nFooter: JAR REALTY — Communities, curated.`;
     }
     if (channel === 'whatsapp') {
-      return `Hello — sharing a curated opportunity from *Jar. REALTY (Communities, curated.)*\n\n*${activeTpl.label}: ${project.name}* by ${project.developer}\n• Unit: *${unit.unitNo}* — ${unit.unitType} (${unit.buaSqm} m² · ${unit.view})\n• Price: *${price}*\n• Terms: *${unit.downPaymentPct}% Down (${dp})* over *${unit.installmentYears} years*\n• Delivery: ${unit.delivery}\n\nReply *PLAN* for the co-branded payment schedule & floor plan.`;
+      return `Hello — sharing a curated opportunity from *JAR REALTY (Communities, curated.)*\n\n*${activeTpl.label}: ${project.name}* by ${project.developer}\n• Unit: *${unit.unitNo}* — ${unit.unitType} (${unit.buaSqm} m² · ${unit.view})\n• Price: *${price}*\n• Terms: *${unit.downPaymentPct}% Down (${dp})* over *${unit.installmentYears} years*\n• Delivery: ${unit.delivery}\n\nReply *PLAN* for the co-branded payment schedule & floor plan.`;
     }
     if (channel === 'linkedin') {
-      return `${activeTpl.label} | ${project.name} by ${project.developer}\n\n${activeHook}\n\nFeatured Residence (${unit.unitNo}):\n→ ${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}\n→ ${price} · ${unit.downPaymentPct}% down over ${unit.installmentYears} years\n→ ${project.location}\n\nConnect with Jar. REALTY for the co-branded dossier, master plan, and ROI study.\n\n#JarRealty #CommunitiesCurated #RealEstateAdvisory`;
+      return `${activeTpl.label} | ${project.name} by ${project.developer}\n\n${activeHook}\n\nFeatured Residence (${unit.unitNo}):\n→ ${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}\n→ ${price} · ${unit.downPaymentPct}% down over ${unit.installmentYears} years\n→ ${project.location}\n\nConnect with JAR REALTY for the co-branded dossier, master plan, and ROI study.\n\n#JarRealty #CommunitiesCurated #RealEstateAdvisory`;
     }
     if (channel === 'reel') {
-      return `🎬 15-SECOND REEL / FB REEL SCRIPT — ${project.name}\n\n[0:00–0:03 HOOK]\nVisual: Aerial drone glide over ${project.name}\nVO: "${activeHook}"\n\n[0:03–0:10 SHOWCASE]\nVisual: Poolside + ${unit.unitType} balcony panorama\nText: ${unit.unitNo} · ${unit.buaSqm} m² · ${price} (${unit.downPaymentPct}% Down)\n\n[0:10–0:15 CTA]\nEnd Card: Jar. REALTY — Communities, curated.\nVO: "DM '${unit.unitNo}' for the live co-branded payment plan."`;
+      return `🎬 15-SECOND REEL / FB REEL SCRIPT — ${project.name}\n\n[0:00–0:03 HOOK]\nVisual: Aerial drone glide over ${project.name}\nVO: "${activeHook}"\n\n[0:03–0:10 SHOWCASE]\nVisual: Poolside + ${unit.unitType} balcony panorama\nText: ${unit.unitNo} · ${unit.buaSqm} m² · ${price} (${unit.downPaymentPct}% Down)\n\n[0:10–0:15 CTA]\nEnd Card: JAR REALTY — Communities, curated.\nVO: "DM '${unit.unitNo}' for the live co-branded payment plan."`;
     }
-    return `✨ ${activeHook}\n\n📍 ${project.name} by ${project.developer} (${project.location})\n🏡 Unit ${unit.unitNo}: ${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}\n💎 ${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Years\n\nDM "${unit.unitNo}" for the co-branded Jar. REALTY proposal & floor plan.\n\nJar. REALTY — Communities, curated.\n#JarRealty #CommunitiesCurated #${project.name.replace(/\s+/g, '')}`;
+    return `✨ ${activeHook}\n\n📍 ${project.name} by ${project.developer} (${project.location})\n🏡 Unit ${unit.unitNo}: ${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}\n💎 ${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Years\n\nDM "${unit.unitNo}" for the co-branded JAR REALTY proposal & floor plan.\n\nJAR REALTY — Communities, curated.\n#JarRealty #CommunitiesCurated #${project.name.replace(/\s+/g, '')}`;
   };
 
   const output = generateCopy();
@@ -434,7 +433,7 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B2A38] text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-[#E0A472]" />
-            <span>Jar. REALTY · AI Social &amp; Campaign Studio</span>
+            <span>JAR REALTY · AI Social &amp; Campaign Studio</span>
           </div>
           <h2 className="text-2xl font-bold text-[#1B2A38] mt-2">
             Bright Photo-Forward Unit Cards &amp; Social Posts

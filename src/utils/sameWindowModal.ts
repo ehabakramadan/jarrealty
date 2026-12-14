@@ -27,7 +27,7 @@ export function openHtmlInSameWindow(title: string, html: string) {
 
   header.innerHTML = `
     <div style="min-width:0;">
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E0A472;">Jar. REALTY · Co-Branded Document Viewer</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E0A472;">JAR REALTY · Co-Branded Document Viewer</div>
       <div style="font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(title)}</div>
     </div>
   `;

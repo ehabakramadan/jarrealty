@@ -1,4 +1,5 @@
 import { CurrencyCode, JarProject, JarUnit, formatMoney } from '../data/jarProjects';
+import { VERANDA_FULL_SPECS } from '../data/verandaShowcaseData';
 import { openHtmlInSameWindow } from './sameWindowModal';
 
 const esc = (s: unknown) =>
@@ -164,7 +165,7 @@ export function openJarUnitDocument(params: {
       </div>
 
       <div class="foot">
-        <span><strong>Jar. REALTY</strong> · Communities, curated. · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span><strong>JAR REALTY</strong> · Communities, curated. · Authorized Brokerage Partner for ${esc(project.developer)}</span>
         <span class="mono">${esc(docType)} · Delivery ${esc(unit.delivery)}</span>
       </div>
     </section>
@@ -260,7 +261,7 @@ export function openJarResaleDossier(params: {
             </tr>
             <tr>
               <td><strong>4. Secondary Brokerage Advisory Fee (2.5%)</strong></td>
-              <td>Jar. REALTY</td>
+              <td>JAR REALTY</td>
               <td>On Contract Assignment</td>
               <td class="r mono">${esc(formatMoney(buyerBrokerageEGP, currency))}</td>
             </tr>
@@ -284,14 +285,14 @@ export function openJarResaleDossier(params: {
           <div class="field">
             <div class="lbl">Advisory Note</div>
             <div style="margin-top:4px;font-size:9.2px;color:#334155;">
-              This is a <strong>Secondary Market (Resale)</strong> transaction facilitated by <strong>Jar. REALTY</strong>. All remaining installments after transfer are paid directly to <strong>${esc(project.developer)}</strong> under the original contract terms.
+              This is a <strong>Secondary Market (Resale)</strong> transaction facilitated by <strong>JAR REALTY</strong>. All remaining installments after transfer are paid directly to <strong>${esc(project.developer)}</strong> under the original contract terms.
             </div>
           </div>
         </div>
       </div>
 
       <div class="foot">
-        <span><strong>Jar. REALTY</strong> · Communities, curated. · Secondary Market Resale Advisory</span>
+        <span><strong>JAR REALTY</strong> · Communities, curated. · Secondary Market Resale Advisory</span>
         <span class="mono">RESALE DOSSIER · ${esc(unitNo)}</span>
       </div>
     </section>
@@ -303,26 +304,72 @@ export function openJarResaleDossier(params: {
 export function openJarSpecsSheet(project: JarProject, variant: 'apartments' | 'villas' = 'apartments') {
   const refNo = `JAR-SPEC-${project.id.slice(0, 6).toUpperCase()}-${new Date().getFullYear()}`;
   const isVeranda = project.id === 'veranda-sahl-hasheesh';
-  const sectionsHtml = isVeranda
-    ? variant === 'villas'
-      ? `
-        <div class="sec">1. Sophia Standalone Villas — Living, Bedrooms &amp; Climate Control</div>
-        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Natural marble flooring in reception &amp; kitchen; HDF wood flooring in all bedrooms.</li><li>Full supply &amp; installation of split A/C units sized for all rooms and living salons.</li></ul></div>
-        <div class="sec">2. Fitted Kitchen, Bathrooms &amp; Private Rooftop</div>
-        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Complete fitted kitchen cabinetry with marble countertop and full hardware.</li><li>Private rooftop terrace with timber pergola, built-in BBQ grill, water supply &amp; power.</li></ul></div>`
-      : `
-        <div class="sec">1. Apartments &amp; Penthouses — Rooms &amp; Living Area</div>
-        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Walls finished with premium washable plastic paint.</li><li>Floors finished with first-grade ceramic / porcelain tiles.</li><li>Complete electrical wiring, conduits, outlets, and concealed A/C copper provisions.</li></ul></div>
-        <div class="sec">2. Kitchen &amp; Bathrooms</div>
-        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Full plumbing outlets with control valves and first-grade sanitary fixtures.</li><li>Fixed tempered glass (Securit) shower enclosure and natural marble vanity countertop.</li></ul></div>
-        <div class="sec">3. Private Rooftop Terrace (Penthouses)</div>
-        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Ceramic outdoor flooring, shaded timber pergola, built-in BBQ grill, basin plumbing &amp; lighting outlets.</li></ul></div>`
-    : project.finishingSpecs
-        .map(
-          (s) =>
-            `<div class="sec">${esc(s.category)}</div><div class="field" style="font-size:10px;">${esc(s.detail)}</div>`
-        )
-        .join('');
+  let sectionsHtml = '';
+
+  if (isVeranda) {
+    const spec = VERANDA_FULL_SPECS[variant];
+    const highlightsHtml = `
+      <div class="grid-4" style="margin-bottom:10px;">
+        ${spec.highlights
+          .map(
+            (h) => `
+          <div class="field">
+            <div class="lbl" style="color:#C17D47;">${esc(h.kicker)}</div>
+            <div class="val">${esc(h.title)}</div>
+            <div style="font-size:8.2px;color:#64748b;margin-top:1px;">${esc(h.subtitle)}</div>
+          </div>`
+          )
+          .join('')}
+      </div>`;
+
+    const secHtml = spec.sections
+      .map(
+        (sec) => `
+        <div class="sec" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>${sec.number}. ${esc(sec.titleEn)}</span>
+          <span dir="rtl" style="font-weight:700;letter-spacing:0;">${esc(sec.titleAr)}</span>
+        </div>
+        <table>
+          <tbody>
+            ${sec.items
+              .map(
+                (item) => `
+              <tr>
+                <td style="width:52%;vertical-align:top;">• ${esc(item.en)}</td>
+                <td dir="rtl" style="width:48%;text-align:right;vertical-align:top;color:#334155;">${esc(item.ar)}</td>
+              </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`
+      )
+      .join('');
+
+    sectionsHtml = `
+      <div class="field" style="background:#FAF7F2;border-color:#DFD1BE;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div class="lbl" style="color:#C17D47;">${esc(spec.badgeTop)} · ${esc(spec.badgeSub)}</div>
+          <div class="val" style="font-size:12px;">${esc(spec.title)}</div>
+          <div style="font-size:8.5px;color:#64748b;margin-top:2px;">${esc(spec.subtitleEn)}</div>
+        </div>
+        <div dir="rtl" style="text-align:right;">
+          <div class="val" style="font-size:11.5px;">${esc(spec.titleAr)}</div>
+          <div style="font-size:8.5px;color:#64748b;margin-top:2px;">${esc(spec.subtitleAr)}</div>
+        </div>
+      </div>
+      ${highlightsHtml}
+      ${secHtml}
+      <div class="field" style="margin-top:10px;border-left:3px solid #C17D47;background:#FAF7F2;font-size:8.8px;color:#475569;">
+        ${esc(spec.noteEn)}
+      </div>`;
+  } else {
+    sectionsHtml = project.finishingSpecs
+      .map(
+        (s) =>
+          `<div class="sec">${esc(s.category)}</div><div class="field" style="font-size:10px;">${esc(s.detail)}</div>`
+      )
+      .join('');
+  }
 
   const html = `<!doctype html><html><head><meta charset="utf-8" /><title>Finishing Specifications — ${esc(project.name)}</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -333,7 +380,7 @@ export function openJarSpecsSheet(project: JarProject, variant: 'apartments' | '
         ${sectionsHtml}
       </div>
       <div class="foot">
-        <span><strong>Jar. REALTY</strong> · Communities, curated. · Official Specifications Dossier</span>
+        <span><strong>JAR REALTY</strong> · Communities, curated. · Official Specifications Dossier</span>
         <span class="mono">${esc(project.name)}</span>
       </div>
     </section></body></html>`;

@@ -91,7 +91,7 @@ export default function App() {
         isDark ? 'jar-dark bg-[#0F1822] text-slate-100' : 'bg-[#FAF7F2] text-[#1B2A38]'
       }`}
     >
-      {/* Header: Jar. REALTY Lockup + Multi-Project Switcher */}
+      {/* Header: JAR REALTY Lockup + Multi-Project Switcher */}
       <header
         className={`sticky top-0 z-40 border-b shadow-xs transition-colors ${
           isDark
@@ -101,7 +101,7 @@ export default function App() {
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
           <div className="min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-            {/* Final Locked Jar. REALTY Wordmark */}
+            {/* Final Locked JAR REALTY Wordmark */}
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
@@ -389,7 +389,7 @@ export default function App() {
               <h2 className="text-xl font-bold text-[#1B2A38]">
                 {project.name} — Live Inventory ({project.units.length} of {totalUnitsAll} Portfolio Units)
               </h2>
-              <span className="text-xs text-slate-500">Co-Branded Header: Jar. REALTY (Left) · {project.developer} (Right)</span>
+              <span className="text-xs text-slate-500">Co-Branded Header: JAR REALTY (Left) · {project.developer} (Right)</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
@@ -462,7 +462,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#E7DEC8] py-4 px-6 text-center text-xs text-slate-500">
-        <strong className="text-[#1B2A38]">Jar. REALTY</strong> — Communities, curated. · Multi-Project Brokerage SOS
+        <strong className="text-[#1B2A38]">JAR REALTY</strong> — Communities, curated. · Multi-Project Brokerage SOS
       </footer>
     </div>
   );
