@@ -13,6 +13,10 @@ import {
   Moon,
   ArrowUpRight,
   Sparkles,
+  UserPlus,
+  Repeat,
+  TrendingUp,
+  BarChart3,
 } from 'lucide-react';
 import {
   CurrencyCode,
@@ -23,8 +27,25 @@ import {
 } from './data/jarProjects';
 import { openJarUnitDocument } from './utils/jarDocuments';
 import { JarSocialStudio } from './components/JarSocialStudio';
+import {
+  JarBenchmarkView,
+  JarLeadCaptureView,
+  JarResaleHubView,
+  JarRoiView,
+} from './components/JarBrokerageTools';
 
-type NavId = 'dashboard' | 'inventory' | 'masterplan' | 'floorplans' | 'unitplans' | 'specs' | 'studio';
+type NavId =
+  | 'dashboard'
+  | 'inventory'
+  | 'masterplan'
+  | 'floorplans'
+  | 'unitplans'
+  | 'specs'
+  | 'leads'
+  | 'studio'
+  | 'resale'
+  | 'roi'
+  | 'benchmark';
 
 const NAV_ITEMS: Array<{ id: NavId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'dashboard', label: 'Command', icon: LayoutDashboard },
@@ -33,7 +54,11 @@ const NAV_ITEMS: Array<{ id: NavId; label: string; icon: React.ComponentType<{ c
   { id: 'floorplans', label: 'Floor Plans', icon: Layers },
   { id: 'unitplans', label: 'Unit Plans', icon: LayoutGrid },
   { id: 'specs', label: 'Finishing Specs', icon: ShieldCheck },
+  { id: 'leads', label: 'Lead Capture & AI', icon: UserPlus },
   { id: 'studio', label: 'AI Social Studio', icon: Sparkles },
+  { id: 'resale', label: 'Resale Hub', icon: Repeat },
+  { id: 'roi', label: 'ROI & Yield', icon: TrendingUp },
+  { id: 'benchmark', label: 'Market Benchmark', icon: BarChart3 },
 ];
 
 export default function App() {
@@ -480,9 +505,17 @@ export default function App() {
             )}
           </div>
         )}
+        {nav === 'leads' && (
+          <JarLeadCaptureView project={project} unit={selectedUnit} currency={currency} />
+        )}
         {nav === 'studio' && (
           <JarSocialStudio project={project} unit={selectedUnit} currency={currency} />
         )}
+        {nav === 'resale' && <JarResaleHubView currency={currency} />}
+        {nav === 'roi' && (
+          <JarRoiView project={project} unit={selectedUnit} currency={currency} />
+        )}
+        {nav === 'benchmark' && <JarBenchmarkView currency={currency} />}
       </main>
 
       <footer className="border-t border-[#E7DEC8] py-4 px-6 text-center text-xs text-slate-500">
