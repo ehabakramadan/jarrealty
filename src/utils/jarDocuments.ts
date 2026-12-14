@@ -51,7 +51,6 @@ function baseCss(): string {
 
 function coBrandedHeader(project: JarProject, docType: string, refNo: string): string {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  const isVeranda = project.id === 'veranda-sahl-hasheesh';
   return `
     <div class="lh">
       <div>
@@ -62,11 +61,7 @@ function coBrandedHeader(project: JarProject, docType: string, refNo: string): s
         <div class="jar-slogan">Communities, curated. · Powered by SOS</div>
       </div>
       <div class="dev-right">
-        ${
-          isVeranda
-            ? `<img src="${window.location.origin}/assets/veranda/selena-logo.png" alt="Selena Development" style="height:26px;width:auto;display:inline-block;margin-bottom:3px;" />`
-            : `<div class="dev-name">${esc(project.developer)}</div>`
-        }
+        <div class="dev-name">${esc(project.developer)}</div>
         <div class="dev-proj">${esc(project.name)} · ${esc(docType)}</div>
         <div class="doc-ref">Ref: ${esc(refNo)} · ${esc(today)}</div>
       </div>
