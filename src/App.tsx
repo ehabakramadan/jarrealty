@@ -256,10 +256,27 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setNav('inventory')}
-                    className="px-4 py-2.5 rounded-xl bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm bg-[#C17D47] hover:bg-[#a96937] text-white"
                   >
-                    <span>Browse Live Inventory</span>
+                    <span>Live Inventory</span>
                     <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openJarUnitDocument({
+                        project,
+                        unit: selectedUnit,
+                        currency,
+                        docType: 'Unit Proposal & Offer',
+                        clientName,
+                        downPaymentPct: dpPct,
+                        years,
+                      })
+                    }
+                    className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
+                  >
+                    Unit Proposal
                   </button>
                   <button
                     type="button"
@@ -274,97 +291,132 @@ export default function App() {
                         years,
                       })
                     }
-                    className="px-4 py-2.5 rounded-xl bg-white border border-[#DFD1BE] text-[#1B2A38] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
                   >
-                    <Calculator className="w-4 h-4 text-[#C17D47]" />
-                    <span>Co-Branded Payment Plan</span>
+                    Payment Schedule
                   </button>
                 </div>
               </div>
 
-              {/* Co-Branded Quick Offer Card */}
-              <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 min-w-[280px] max-w-sm space-y-3 shadow-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#C17D47]">
-                  <span>Active Unit · {selectedUnit.unitNo}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px]">
+              {/* Active Featured Unit Glass Card (Unified Sobha Realty Pattern) */}
+              <div
+                className={`backdrop-blur-md border rounded-2xl p-4 sm:p-5 min-w-[270px] max-w-sm shrink-0 ${
+                  isDark
+                    ? 'bg-white/10 border-white/15 text-white'
+                    : 'bg-white/90 border-[#E7DEC8] text-[#1B2A38] shadow-sm'
+                }`}
+              >
+                <div
+                  className={`flex items-center justify-between text-[11px] uppercase tracking-widest font-semibold ${
+                    isDark ? 'text-[#E8B886]' : 'text-[#9E6435]'
+                  }`}
+                >
+                  <span>Active Featured Unit</span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full border text-[10px] ${
+                      isDark
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    }`}
+                  >
                     {selectedUnit.status}
                   </span>
                 </div>
-                <div className="font-mono-num text-2xl font-bold text-[#1B2A38]">
-                  {formatMoney(selectedUnit.priceEGP, currency)}
+                <div className="mt-2 flex items-baseline justify-between gap-3">
+                  <span
+                    className={`font-mono-num text-xl font-bold whitespace-nowrap ${
+                      isDark ? 'text-white' : 'text-[#1B2A38]'
+                    }`}
+                  >
+                    {selectedUnit.unitNo}
+                  </span>
+                  <span
+                    className={`font-mono-num text-base font-bold whitespace-nowrap ${
+                      isDark ? 'text-[#E8B886]' : 'text-[#C17D47]'
+                    }`}
+                  >
+                    {formatMoney(selectedUnit.priceEGP, currency)}
+                  </span>
                 </div>
-                <div className="text-xs text-slate-600">
+                <div className={`mt-1 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                   {selectedUnit.building} · {selectedUnit.unitType} · {selectedUnit.buaSqm} m²
                 </div>
-                <input
-                  type="text"
-                  placeholder="Client name for co-branded proposal..."
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  className="w-full rounded-xl border border-[#DFD1BE] px-3 py-2 text-xs"
-                />
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openJarUnitDocument({
-                        project,
-                        unit: selectedUnit,
-                        currency,
-                        docType: 'Unit Proposal & Offer',
-                        clientName,
-                        downPaymentPct: dpPct,
-                        years,
-                      })
-                    }
-                    className="py-2 rounded-xl bg-[#1B2A38] text-white text-xs font-bold cursor-pointer"
-                  >
-                    Open Proposal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openJarUnitDocument({
-                        project,
-                        unit: selectedUnit,
-                        currency,
-                        docType: 'Unit Data Sheet',
-                        clientName,
-                        downPaymentPct: dpPct,
-                        years,
-                      })
-                    }
-                    className="py-2 rounded-xl bg-[#C17D47] text-white text-xs font-bold cursor-pointer"
-                  >
-                    Data Sheet
-                  </button>
+                <div
+                  className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] ${
+                    isDark ? 'border-white/10 text-slate-300' : 'border-[#EAE2D3] text-slate-600'
+                  }`}
+                >
+                  <span>
+                    Plan:{' '}
+                    <strong className={isDark ? 'text-white' : 'text-[#1B2A38]'}>
+                      {dpPct}% DP · {years} Yrs
+                    </strong>
+                  </span>
+                  <span>
+                    Delivery:{' '}
+                    <strong className={isDark ? 'text-white' : 'text-[#1B2A38]'}>
+                      {selectedUnit.delivery}
+                    </strong>
+                  </span>
                 </div>
               </div>
               </div>
             </section>
 
             {/* Active Developer Bio & Project Facts Strip */}
-            <section className="rounded-2xl bg-white border border-[#E7DEC8] p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <section
+              className={`rounded-2xl border p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors ${
+                isDark
+                  ? 'bg-[#162230] border-[#C17D47]/30 text-slate-100'
+                  : 'bg-white border-[#E7DEC8] text-[#1B2A38]'
+              }`}
+            >
               <div className="space-y-1.5 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
+                <div
+                  className={`flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest ${
+                    isDark ? 'text-[#E8B886]' : 'text-[#C17D47]'
+                  }`}
+                >
                   <span>About the Developer · {project.developer}</span>
-                  <span className="text-slate-300">•</span>
-                  <span className="text-slate-500 font-semibold normal-case tracking-normal">
+                  <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>•</span>
+                  <span
+                    className={`font-semibold normal-case tracking-normal ${
+                      isDark ? 'text-slate-300' : 'text-slate-500'
+                    }`}
+                  >
                     {project.developerFounded}
                   </span>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p
+                  className={`text-sm leading-relaxed ${
+                    isDark ? 'text-slate-100' : 'text-slate-700'
+                  }`}
+                >
                   {project.developerBio}
                 </p>
               </div>
-              <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-1.5 shrink-0 border-t lg:border-t-0 lg:border-l border-[#EFE8DA] pt-3 lg:pt-0 lg:pl-5">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div
+                className={`flex flex-wrap lg:flex-col items-start lg:items-end gap-1.5 shrink-0 border-t lg:border-t-0 lg:border-l pt-3 lg:pt-0 lg:pl-5 ${
+                  isDark ? 'border-white/15' : 'border-[#EFE8DA]'
+                }`}
+              >
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-widest ${
+                    isDark ? 'text-slate-400' : 'text-slate-400'
+                  }`}
+                >
                   Master Plan Footprint
                 </span>
-                <span className="font-mono-num text-sm font-bold text-[#1B2A38]">
+                <span
+                  className={`font-mono-num text-sm font-bold ${
+                    isDark ? 'text-white' : 'text-[#1B2A38]'
+                  }`}
+                >
                   {project.landArea}
                 </span>
-                <span className="text-xs text-slate-500">{project.location}</span>
+                <span className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
+                  {project.location}
+                </span>
               </div>
             </section>
 

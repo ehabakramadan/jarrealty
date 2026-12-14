@@ -22,8 +22,10 @@
   backdrop-filter: blur(12px);
 }
 .jar-dark main .text-\[\#1B2A38\] { color: #F8FAFC !important; }
+.jar-dark main .text-slate-700,
+.jar-dark main .text-slate-800 { color: #E2E8F0 !important; }
 .jar-dark main .text-slate-600,
-.jar-dark main .text-slate-500 { color: #94A3B8 !important; }
+.jar-dark main .text-slate-500 { color: #CBD5E1 !important; }
 .jar-dark main input,
 .jar-dark main select {
   background-color: rgba(18, 28, 39, 0.8) !important;
