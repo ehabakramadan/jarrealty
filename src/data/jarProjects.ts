@@ -38,6 +38,7 @@ export interface JarProject {
   region: 'Red Sea' | 'North Coast' | 'New Cairo' | 'West Cairo' | 'Dubai (UAE)';
   badge: string;
   accent: string;
+  heroImage: string;
   description: string;
   masterPlanNotes: string[];
   floorPlanTypes: Array<{ title: string; area: string; layout: string; startingEGP: number }>;
@@ -54,6 +55,7 @@ export const JAR_PROJECTS: JarProject[] = [
     region: 'Red Sea',
     badge: 'Flagship Coastal Resort · 130,000 m²',
     accent: '#0E8FA8',
+    heroImage: '/assets/hero-veranda.jpg',
     description:
       'Mediterranean-inspired Red Sea sanctuary featuring cascading turquoise lagoons, private beach club, clock tower piazza, and curated residence courts.',
     masterPlanNotes: [
@@ -86,6 +88,7 @@ export const JAR_PROJECTS: JarProject[] = [
     region: 'North Coast',
     badge: 'Premier Mediterranean Marina & Beach',
     accent: '#1B5E85',
+    heroImage: '/assets/hero-marassi.jpg',
     description:
       'Egypt’s benchmark Mediterranean destination with an international yacht marina, 9 boutique hotels, golf course, and crystal-white Sidi Abdel Rahman beaches.',
     masterPlanNotes: [
@@ -116,6 +119,7 @@ export const JAR_PROJECTS: JarProject[] = [
     region: 'West Cairo',
     badge: 'Integrated Town · 1,000 Feddans',
     accent: '#B57B44',
+    heroImage: '/assets/hero-owest.jpg',
     description:
       'Self-sufficient hillside town in West Cairo combining international schools, O West Sports Club, business district, and curated residential neighborhoods.',
     masterPlanNotes: [
@@ -146,6 +150,7 @@ export const JAR_PROJECTS: JarProject[] = [
     region: 'New Cairo',
     badge: '400-Feddan Park & Sports Community',
     accent: '#2D6A5E',
+    heroImage: '/assets/hero-zed.jpg',
     description:
       'Signature New Cairo master community centered around a 200-feddan landscaped park, ZED Sports Club, and fully finished residences with kitchen cabinets & A/Cs.',
     masterPlanNotes: [

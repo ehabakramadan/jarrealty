@@ -99,15 +99,15 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setNav('dashboard')}
-                className="text-left cursor-pointer shrink-0"
+                className="text-left cursor-pointer shrink-0 py-0.5"
               >
-                <div className="inline-flex items-baseline gap-2 leading-none">
-                  <span className="text-2xl sm:text-3xl font-bold tracking-[-0.035em] inline-flex items-baseline">
+                <div className="inline-flex items-baseline gap-2.5 leading-none">
+                  <span className="text-3xl sm:text-4xl font-bold tracking-[-0.035em] inline-flex items-baseline">
                     Jar
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C17D47] ml-0.5 mb-0.5" />
+                    <span className="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#C17D47] ml-0.5 mb-0.5" />
                   </span>
                   <span
-                    className={`text-[10.5px] font-semibold tracking-[0.28em] uppercase ${
+                    className={`text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase ${
                       isDark ? 'text-slate-300' : 'text-[#526575]'
                     }`}
                   >
@@ -115,7 +115,7 @@ export default function App() {
                   </span>
                 </div>
                 <div
-                  className={`text-[10px] font-medium tracking-wide mt-0.5 ${
+                  className={`text-[11px] sm:text-xs font-medium tracking-wide mt-1 ${
                     isDark ? 'text-[#E0A472]' : 'text-[#8F5B30]'
                   }`}
                 >
@@ -148,48 +148,8 @@ export default function App() {
               </select>
             </div>
 
-            {/* Right Executive Actions */}
+            {/* Right Executive Actions: Currency + Theme Toggle only */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  openJarUnitDocument({
-                    project,
-                    unit: selectedUnit,
-                    currency,
-                    docType: '1-Page Unit Data Sheet',
-                    clientName,
-                    downPaymentPct: dpPct,
-                    years,
-                  })
-                }
-                className={`hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
-                  isDark
-                    ? 'bg-white/8 hover:bg-white/15 border-white/15 text-slate-100'
-                    : 'bg-[#FAF7F2] hover:bg-[#F0E7D8] border-[#E5D9C3] text-[#1B2A38]'
-                }`}
-              >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-[#C17D47]" /> Data Sheet
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  openJarUnitDocument({
-                    project,
-                    unit: selectedUnit,
-                    currency,
-                    docType: 'Unit Proposal & Offer',
-                    clientName,
-                    downPaymentPct: dpPct,
-                    years,
-                  })
-                }
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold cursor-pointer shadow-xs"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Proposal · {selectedUnit.unitNo}</span>
-              </button>
-
               <div
                 className={`inline-flex p-0.5 rounded-lg border ${
                   isDark ? 'bg-white/10 border-white/15' : 'bg-[#F2EBE0] border-[#E5D9C3]'
@@ -257,14 +217,27 @@ export default function App() {
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {nav === 'dashboard' && (
           <>
-            {/* Hero Banner */}
+            {/* Hero Banner with Dynamic Project Image (80% visibility + soft 75% fade) */}
             <section
-              className={`rounded-3xl p-6 sm:p-9 border shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-6 ${
+              className={`relative rounded-3xl overflow-hidden border shadow-sm ${
                 isDark
-                  ? 'bg-gradient-to-br from-[#16222E] to-[#1B2A38] border-[#C17D47]/30'
-                  : 'bg-gradient-to-br from-white via-[#FAF7F2] to-[#F2E8D9] border-[#E7DEC8]'
+                  ? 'bg-[#121C27] border-[#C17D47]/30 text-white'
+                  : 'bg-[#FAF7F2] border-[#E7DEC8] text-[#1B2A38]'
               }`}
             >
+              <img
+                src={project.heroImage}
+                alt={project.name}
+                className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-75' : 'opacity-80'}`}
+              />
+              <div
+                className={`absolute inset-0 ${
+                  isDark
+                    ? 'bg-gradient-to-r from-[#121C27]/85 via-[#121C27]/50 to-transparent'
+                    : 'bg-gradient-to-r from-[#FFFFFF]/82 via-[#FAF7F2]/50 to-transparent'
+                }`}
+              />
+              <div className="relative p-6 sm:p-9 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C17D47]/12 border border-[#C17D47]/30 text-[#8F5B30] dark:text-[#E0A472] text-[11px] font-bold uppercase tracking-widest">
                   <span>{project.developer} · {project.region}</span>
@@ -363,6 +336,7 @@ export default function App() {
                     Data Sheet
                   </button>
                 </div>
+              </div>
               </div>
             </section>
 
