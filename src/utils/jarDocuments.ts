@@ -154,7 +154,7 @@ export function openJarUnitDocument(params: {
       </div>
 
       <div class="foot">
-        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-left">Jar Realty · Authorized Brokerage Partner for ${esc(project.developer)}</span>
         <span class="foot-center">Powered by SOS</span>
         <span class="foot-right mono">${esc(docType)} · Delivery ${esc(unit.delivery)}</span>
       </div>
@@ -282,7 +282,7 @@ export function openJarResaleDossier(params: {
       </div>
 
       <div class="foot">
-        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-left">Jar Realty · Authorized Brokerage Partner for ${esc(project.developer)}</span>
         <span class="foot-center">Powered by SOS</span>
         <span class="foot-right mono">RESALE DOSSIER · ${esc(unitNo)}</span>
       </div>
@@ -371,7 +371,7 @@ export function openJarSpecsSheet(project: JarProject, variant: 'apartments' | '
         ${sectionsHtml}
       </div>
       <div class="foot">
-        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-left">Jar Realty · Authorized Brokerage Partner for ${esc(project.developer)}</span>
         <span class="foot-center">Powered by SOS</span>
         <span class="foot-right mono">${esc(project.name)}</span>
       </div>
