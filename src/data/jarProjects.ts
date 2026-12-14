@@ -170,4 +170,116 @@ export const JAR_PROJECTS: JarProject[] = [
       { unitNo: 'ZE-P214', projectId: 'zed-east-ora', building: 'Park Residence B4', unitType: '3-Bedroom Park View', bedrooms: 3, floor: '2nd Floor', buaSqm: 174, gardenOrRoofSqm: 0, priceEGP: 18_100_000, status: 'Available', delivery: 'Q1 2028', downPaymentPct: 10, installmentYears: 8, view: 'Central Park' },
     ],
   },
+  {
+    id: 'badya-palm-hills',
+    name: 'Badya',
+    developer: 'Palm Hills Developments',
+    location: 'Creative City, 6th of October',
+    region: 'West Cairo',
+    badge: '3,000-Feddan Sustainable Smart City',
+    accent: '#8F5B30',
+    heroImage: '/assets/hero-owest.jpg',
+    description:
+      'Flagship West Cairo smart city designed around 6 walkable districts, international universities, Palm Hills Sports Club, and panoramic green spines.',
+    masterPlanNotes: [
+      'Direct connectivity to New Sphinx International Airport & Oasis Road',
+      '15-minute walkable districts with international schools & retail boulevards',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'District Apartment (2BR)', area: '122 – 145 m²', layout: '2 BR · Garden or Park Terrace', startingEGP: 9_800_000 },
+      { title: 'Standalone Villa (4BR)', area: '265 – 320 m²', layout: '4 BR · Private Garden · Maid Room', startingEGP: 28_500_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Delivery Spec', detail: 'Core & shell or turnkey contemporary finishing packages' },
+      { category: 'Smart City', detail: 'AI security, solar integration & fiber-optic infrastructure' },
+    ],
+    units: [
+      { unitNo: 'BD-P108', projectId: 'badya-palm-hills', building: 'Phase 3 District B', unitType: '2-Bedroom Park View', bedrooms: 2, floor: '1st Floor', buaSqm: 132, gardenOrRoofSqm: 0, priceEGP: 10_200_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 10, installmentYears: 8, view: 'Green Spine' },
+    ],
+  },
+  {
+    id: 'villette-sodic',
+    name: 'Villette & SODIC East',
+    developer: 'SODIC',
+    location: 'Golden Square, New Cairo',
+    region: 'New Cairo',
+    badge: 'Golden Square Flagship Community',
+    accent: '#1B2A38',
+    heroImage: '/assets/hero-zed.jpg',
+    description:
+      'Signature SODIC Golden Square enclave featuring Sky Condos, Club S sports hub, pocket parks, and architectural townhouses along Road 90.',
+    masterPlanNotes: [
+      'Prime Golden Square address minutes from AUC & South 90th Street',
+      'Four themed pocket parks & 30-feddan Club S sports club',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Sky Condo (3BR)', area: '160 – 185 m²', layout: '3 BR · Wide Terrace · Park View', startingEGP: 16_800_000 },
+      { title: 'Corner Townhouse (4BR)', area: '255 – 285 m²', layout: '4 BR · Private Garden & Roof', startingEGP: 29_400_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Finishing', detail: 'Premium SODIC architectural elevations & turnkey condo options' },
+      { category: 'Community', detail: '24/7 gated security, underground parking & retail promenade' },
+    ],
+    units: [
+      { unitNo: 'VL-S302', projectId: 'villette-sodic', building: 'Sky Condos C2', unitType: '3-Bedroom Sky Condo', bedrooms: 3, floor: '3rd Floor', buaSqm: 172, gardenOrRoofSqm: 0, priceEGP: 17_500_000, status: 'Available', delivery: 'Q2 2028', downPaymentPct: 10, installmentYears: 8, view: 'Pocket Park' },
+    ],
+  },
+  {
+    id: 'swanlake-hassan-allam',
+    name: 'SwanLake Residences',
+    developer: 'Hassan Allam Properties',
+    location: 'First Settlement, New Cairo',
+    region: 'New Cairo',
+    badge: 'Ultra-Luxury Gated Residences',
+    accent: '#9E6435',
+    heroImage: '/assets/hero-zed.jpg',
+    description:
+      'Iconic Hassan Allam New Cairo sanctuary spanning 454 feddans with boutique neighborhoods, private lakes, and signature contemporary architecture.',
+    masterPlanNotes: [
+      'Direct frontage on Suez Road & Ring Road in First Settlement',
+      'Low-density boutique neighborhoods with private lakes & clubhouses',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Giselle Residence (3BR)', area: '175 – 215 m²', layout: '3 BR · Lake & Garden Views', startingEGP: 21_500_000 },
+      { title: 'Signature Villa (4BR)', area: '340 – 420 m²', layout: '4 BR · Private Pool Plot', startingEGP: 46_000_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Architecture', detail: 'Signature minimalist stone facades & double-glazed floor-to-ceiling glass' },
+      { category: 'Amenities', detail: 'Private resident clubhouses, wellness trails & boutique retail' },
+    ],
+    units: [
+      { unitNo: 'SL-G204', projectId: 'swanlake-hassan-allam', building: 'Giselle Cluster 4', unitType: '3-Bedroom Lake View', bedrooms: 3, floor: '2nd Floor', buaSqm: 192, gardenOrRoofSqm: 0, priceEGP: 22_400_000, status: 'Available', delivery: 'Q3 2028', downPaymentPct: 10, installmentYears: 8, view: 'Private Lake' },
+    ],
+  },
+  {
+    id: 'ras-el-hekma-mountain-view',
+    name: 'Mountain View Ras El Hekma',
+    developer: 'Mountain View',
+    location: 'Km 200, Ras El Hekma, North Coast',
+    region: 'North Coast',
+    badge: 'Greek-Inspired Mediterranean Resort',
+    accent: '#0E8FA8',
+    heroImage: '/assets/hero-marassi.jpg',
+    description:
+      'Whitewashed Greek-island coastal sanctuary on Ras El Hekma Bay featuring turquoise crystal lagoons, private beachfront, and summer hospitality.',
+    masterPlanNotes: [
+      'Prime Km 200 Ras El Hekma Bay with 800m+ sandy Mediterranean beachfront',
+      '19 swimming lagoons, Greek promenade & year-round serviced residences',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Lagoon Chalet (2BR)', area: '95 – 125 m²', layout: '2 BR · Turnkey Coastal Finish', startingEGP: 12_600_000 },
+      { title: 'Beachfront Twin House (3BR)', area: '175 – 210 m²', layout: '3 BR · Roof Terrace & Garden', startingEGP: 24_800_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Coastal Turnkey', detail: 'Mediterranean whitewashed stone, ceramic tiles & marine-grade aluminum' },
+      { category: 'Hospitality', detail: 'Crystal lagoons, beach clubhouses & managed rental services' },
+    ],
+    units: [
+      { unitNo: 'MV-R115', projectId: 'ras-el-hekma-mountain-view', building: 'Evia Lagoon Row', unitType: '2-Bedroom Lagoon Chalet', bedrooms: 2, floor: '1st Floor', buaSqm: 112, gardenOrRoofSqm: 0, priceEGP: 13_400_000, status: 'Available', delivery: 'Q3 2028', downPaymentPct: 10, installmentYears: 8, view: 'Crystal Lagoon' },
+    ],
+  },
 ];

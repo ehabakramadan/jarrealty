@@ -31,18 +31,18 @@ export const VERANDA_FLOORPLANS = [
 ];
 
 export const VERANDA_UNITPLANS = [
-  { id: 'u-al-a', model: 'Alexandra', badge: 'Type A · 2BR Garden', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_A_Left.jpg' },
-  { id: 'u-al-b', model: 'Alexandra', badge: 'Type B · 1BR Suite', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_B_Left.jpg' },
-  { id: 'u-al-c', model: 'Alexandra', badge: 'Type C · Studio', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_C_Left.jpg' },
-  { id: 'u-al-d', model: 'Alexandra', badge: 'Type D · Penthouse', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_D_Left.jpg' },
-  { id: 'u-is-1', model: 'Isabella', badge: 'Type I1 · Ground Floor · 001/005/009', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I1_001_005_009.jpg' },
-  { id: 'u-is-1b', model: 'Isabella', badge: 'Type I1 · Ground Floor · 002/006/010', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I1_002_006_010.jpg' },
-  { id: 'u-is-2', model: 'Isabella', badge: 'Type I2 · 1st Floor · 101/105/109', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I2_101_105_109.jpg' },
-  { id: 'u-is-3', model: 'Isabella', badge: 'Type I3 · 2nd Floor · 201/205/209', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I3_201_205_209.jpg' },
-  { id: 'u-da-e1', model: 'Daniela', badge: 'Type E1 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_E1_Left.jpg' },
-  { id: 'u-da-e2', model: 'Daniela', badge: 'Type E2 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_E2_Left.jpg' },
-  { id: 'u-da-f1', model: 'Daniela', badge: 'Type F1 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_F1_Left.jpg' },
-  { id: 'u-da-f2', model: 'Daniela', badge: 'Type F2 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_F2_Left.jpg' },
+  { id: 'u-al-a', model: 'Alexandra', badge: '2 Bedroom Garden · Type A', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_A_Left.jpg' },
+  { id: 'u-al-b', model: 'Alexandra', badge: '1 Bedroom Suite · Type B', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_B_Left.jpg' },
+  { id: 'u-al-c', model: 'Alexandra', badge: 'Studio · Type C', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_C_Left.jpg' },
+  { id: 'u-al-d', model: 'Alexandra', badge: 'Penthouse · Type D', src: '/assets/veranda/unitplans/Alexandra_Unit_Type_D_Left.jpg' },
+  { id: 'u-is-1', model: 'Isabella', badge: '2 Bedroom · Type I1 · Units 001, 005, and 009', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I1_001_005_009.jpg' },
+  { id: 'u-is-1b', model: 'Isabella', badge: '2 Bedroom · Type I1 · Units 002, 006, and 010', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I1_002_006_010.jpg' },
+  { id: 'u-is-2', model: 'Isabella', badge: '2 Bedroom · Type I2 · Units 101, 105, and 109', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I2_101_105_109.jpg' },
+  { id: 'u-is-3', model: 'Isabella', badge: 'Penthouse · Type I3 · Units 201, 205, and 209', src: '/assets/veranda/unitplans/Isabella_Unit_Type_I3_201_205_209.jpg' },
+  { id: 'u-da-e1', model: 'Daniela', badge: '1 Bedroom · Type E1 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_E1_Left.jpg' },
+  { id: 'u-da-e2', model: 'Daniela', badge: '1 Bedroom · Type E2 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_E2_Left.jpg' },
+  { id: 'u-da-f1', model: 'Daniela', badge: 'Studio · Type F1 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_F1_Left.jpg' },
+  { id: 'u-da-f2', model: 'Daniela', badge: 'Studio · Type F2 · Left', src: '/assets/veranda/unitplans/Daniela_Unit_Type_F2_Left.jpg' },
 ];
 
 export const VERANDA_GALLERY = [

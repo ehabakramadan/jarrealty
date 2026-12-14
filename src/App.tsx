@@ -255,7 +255,7 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B2A38] border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
                   <span>{project.developer} · {project.region}</span>
                 </div>
-                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
+                <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
                   {project.name}
                   <span className="block text-lg sm:text-2xl font-semibold text-[#A86530] mt-1.5">
                     Jar Realty Multi-Project Sales Operating System

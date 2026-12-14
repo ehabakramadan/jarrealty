@@ -16,6 +16,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { CurrencyCode, JarProject, JarUnit, formatMoney } from '../data/jarProjects';
+import { VERANDA_GALLERY } from '../data/verandaShowcaseData';
 
 interface JarSocialStudioProps {
   project: JarProject;
@@ -248,10 +249,11 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
   const [copied, setCopied] = useState(false);
   const [cardDesign, setCardDesign] = useState<CardDesign>('split');
   const [cardRatio, setCardRatio] = useState<'square' | 'story'>('square');
+  const [galleryPickerOpen, setGalleryPickerOpen] = useState(false);
 
   const photoChoices =
     project.id === 'veranda-sahl-hasheesh'
-      ? VERANDA_PHOTOS
+      ? VERANDA_GALLERY.map((g) => ({ label: g.title, src: g.src }))
       : [{ label: `${project.name} Hero`, src: project.heroImage }];
 
   const [selectedPhoto, setSelectedPhoto] = useState<string>(photoChoices[0].src);
@@ -699,20 +701,26 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
 
   const generateBrandCopy = (): string => {
     const b = activeBrand;
+    const angles = [
+      b.headline,
+      `${b.kicker} — ${b.headline}`,
+      `Why discerning buyers choose Jar Realty: ${b.headline}`,
+    ];
+    const activeHeadline = angles[variation % angles.length];
     const bulletLines = b.bullets.map((x) => `• ${x}`).join('\n');
     if (channel === 'linkedin') {
-      return `${b.headline}\n\n${b.subline}\n\nAt Jar Realty, we combine curated multi-developer access with SOS — our AI Sales Operating System:\n${bulletLines}\n\n${b.cta}\n\n#JarRealty #CommunitiesCurated #PropTech #EgyptRealEstate #PoweredBySOS`;
+      return `${activeHeadline}\n\n${b.subline}\n\nAt Jar Realty, we combine curated multi-developer access with SOS — our AI Sales Operating System:\n${bulletLines}\n\n${b.cta}\n\n#JarRealty #CommunitiesCurated #PropTech #EgyptRealEstate #PoweredBySOS`;
     }
     if (channel === 'whatsapp') {
-      return `*${b.headline}*\n\n${b.subline}\n\n${bulletLines}\n\n${b.cta}\n\n_Jar Realty · Communities, curated. · Powered by SOS_`;
+      return `*${activeHeadline}*\n\n${b.subline}\n\n${bulletLines}\n\n${b.cta}\n\n_Jar Realty · Communities, curated. · Powered by SOS AI_`;
     }
     if (channel === 'story') {
-      return `📱 9:16 BRAND STORY SEQUENCE (${b.label})\n\n[SLIDE 1]\n${b.kicker}\nHeadline: ${b.headline}\n\n[SLIDE 2]\n${bulletLines}\n\n[SLIDE 3 — CTA STICKER]\n${b.cta}\nLink Sticker: jarrealty.web.app`;
+      return `📱 9:16 BRAND STORY SEQUENCE (${b.label} · Angle #${(variation % 3) + 1})\n\n[SLIDE 1]\n${b.kicker}\nHeadline: ${activeHeadline}\n\n[SLIDE 2]\n${bulletLines}\n\n[SLIDE 3 — CTA STICKER]\n${b.cta}`;
     }
     if (channel === 'reel') {
-      return `🎬 15-SECOND BRAND REEL SCRIPT — ${b.label}\n\n[0:00–0:03 HOOK]\nOn-screen: "${b.headline}"\n\n[0:03–0:11 VALUE]\n${bulletLines}\n\n[0:11–0:15 END CARD]\nJAR REALTY — Communities, curated. · Powered by SOS\nCTA: ${b.cta}`;
+      return `🎬 15-SECOND BRAND REEL SCRIPT — ${b.label} (Angle #${(variation % 3) + 1})\n\n[0:00–0:03 HOOK]\nOn-screen: "${activeHeadline}"\n\n[0:03–0:11 VALUE]\n${bulletLines}\n\n[0:11–0:15 END CARD]\nJAR REALTY — Communities, curated. · Powered by SOS AI\nCTA: ${b.cta}`;
     }
-    return `✨ ${b.headline}\n\n${b.subline}\n\n${bulletLines}\n\n👉 ${b.cta}\n\nJar Realty — Communities, curated. · Powered by SOS\n#JarRealty #CommunitiesCurated #EgyptRealEstate #RedSeaRealEstate #NorthCoastEgypt`;
+    return `✨ ${activeHeadline}\n\n${b.subline}\n\n${bulletLines}\n\n👉 ${b.cta}\n\nJar Realty — Communities, curated. · Powered by SOS AI\n#JarRealty #CommunitiesCurated #EgyptRealEstate #RedSeaRealEstate #NorthCoastEgypt`;
   };
 
   const output = studioMode === 'brand' ? generateBrandCopy() : generateCopy();
@@ -1085,12 +1093,21 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           </div>
 
           {photoChoices.length > 1 && (
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Choose Unit / Resort Photo
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Selected Photo ({photoChoices.length} Available)
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGalleryPickerOpen(true)}
+                  className="px-2.5 py-1 rounded-lg bg-[#1B2A38] text-[#F5DEC9] text-[10.5px] font-bold cursor-pointer hover:bg-[#25384a]"
+                >
+                  Choose from Gallery ({photoChoices.length})
+                </button>
               </div>
               <div className="grid grid-cols-3 gap-1.5">
-                {photoChoices.map((p) => (
+                {photoChoices.slice(0, 6).map((p) => (
                   <button
                     key={p.src}
                     type="button"
@@ -1339,6 +1356,52 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           </div>
         </div>
       </div>
+      )}
+
+      {/* Full Gallery Picker Modal */}
+      {galleryPickerOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0F1822]/80 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setGalleryPickerOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col border border-[#E7DEC8] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 bg-[#1B2A38] text-white flex items-center justify-between">
+              <div className="font-bold text-sm">
+                Choose Photo from Gallery ({photoChoices.length} Resort Images)
+              </div>
+              <button
+                type="button"
+                onClick={() => setGalleryPickerOpen(false)}
+                className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+            <div className="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {photoChoices.map((p) => (
+                <button
+                  key={p.src}
+                  type="button"
+                  onClick={() => {
+                    setSelectedPhoto(p.src);
+                    setGalleryPickerOpen(false);
+                  }}
+                  className={`rounded-xl overflow-hidden border-2 text-left cursor-pointer transition-all ${
+                    selectedPhoto === p.src
+                      ? 'border-[#C17D47] ring-2 ring-[#C17D47]/30'
+                      : 'border-[#E7DEC8] hover:border-[#C17D47]'
+                  }`}
+                >
+                  <img src={p.src} alt={p.label} className="w-full h-32 object-cover" />
+                  <div className="p-2 text-[11px] font-bold text-[#1B2A38] truncate">{p.label}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
