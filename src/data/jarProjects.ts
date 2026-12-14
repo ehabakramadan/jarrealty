@@ -34,8 +34,11 @@ export interface JarProject {
   id: string;
   name: string;
   developer: string;
+  developerFounded: string;
+  developerBio: string;
+  landArea: string;
   location: string;
-  region: 'Red Sea' | 'North Coast' | 'New Cairo' | 'West Cairo' | 'Dubai (UAE)';
+  region: 'Red Sea' | 'North Coast' | 'New Cairo';
   badge: string;
   accent: string;
   heroImage: string;
@@ -51,6 +54,10 @@ export const JAR_PROJECTS: JarProject[] = [
     id: 'veranda-sahl-hasheesh',
     name: 'Veranda Sahl Hasheesh',
     developer: 'Selena Development',
+    developerFounded: 'Red Sea Boutique Resort Developer',
+    developerBio:
+      'Selena Development specializes in low-density Mediterranean-inspired coastal sanctuaries along Egypt’s Red Sea Riviera, combining timeless architectural craft, cascading lagoons, and managed resort hospitality in Sahl Hasheesh Bay.',
+    landArea: '130,000 m²',
     location: 'Sahl Hasheesh Bay, Red Sea',
     region: 'Red Sea',
     badge: 'Flagship Coastal Resort · 130,000 m²',
@@ -82,18 +89,22 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'marassi-north-coast',
-    name: 'Marassi & Soul North Coast',
+    name: 'Marassi',
     developer: 'Emaar Misr',
+    developerFounded: 'Established in Egypt 2005 · EGX Listed',
+    developerBio:
+      'Emaar Misr is the Egyptian subsidiary of Dubai-based Emaar Properties, renowned for master-planned luxury destinations across New Cairo, Cairo, and the Mediterranean North Coast including Marassi, Uptown Cairo, and Mivida.',
+    landArea: '1,544 Feddans (6.5M m²)',
     location: 'Sidi Abdel Rahman, North Coast',
     region: 'North Coast',
-    badge: 'Premier Mediterranean Marina & Beach',
+    badge: '1,544 Feddans · International Marina',
     accent: '#1B5E85',
     heroImage: '/assets/hero-marassi.jpg',
     description:
-      'Egypt’s benchmark Mediterranean destination with an international yacht marina, 9 boutique hotels, golf course, and crystal-white Sidi Abdel Rahman beaches.',
+      'Egypt’s benchmark Mediterranean destination spanning 1,544 feddans with an international yacht marina, 9 boutique hotels, 18-hole golf course, and crystal-white Sidi Abdel Rahman beaches.',
     masterPlanNotes: [
-      '6.5M m² integrated coastal masterplan with 5 beaches & 23 residential villages',
-      'International Yacht Marina, Marassi Promenade & 18-hole championship golf',
+      '1,544 feddans (6.5M m²) integrated coastal masterplan with 5 beaches & 23 residential villages',
+      'International Yacht Marina, Marassi Promenade & 18-hole championship golf course',
       'Direct accessibility via El Alamein International Airport (25 mins)',
     ],
     floorPlanTypes: [
@@ -108,54 +119,62 @@ export const JAR_PROJECTS: JarProject[] = [
     ],
     units: [
       { unitNo: 'MR-M412', projectId: 'marassi-north-coast', building: 'Marina West', unitType: '2-Bedroom Chalet', bedrooms: 2, floor: '2nd Floor', buaSqm: 138, gardenOrRoofSqm: 0, priceEGP: 24_800_000, status: 'Available', delivery: 'Q3 2028', downPaymentPct: 10, installmentYears: 8, view: 'Yacht Marina' },
-      { unitNo: 'SL-B019', projectId: 'marassi-north-coast', building: 'Soul Beachfront', unitType: '3-Bedroom Townhouse', bedrooms: 3, floor: 'G + 1 + Roof', buaSqm: 224, gardenOrRoofSqm: 95, priceEGP: 38_900_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 10, installmentYears: 8, view: 'Lagoon & Sea' },
+      { unitNo: 'MR-B019', projectId: 'marassi-north-coast', building: 'Blanca Beachfront', unitType: '3-Bedroom Townhouse', bedrooms: 3, floor: 'G + 1 + Roof', buaSqm: 224, gardenOrRoofSqm: 95, priceEGP: 38_900_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 10, installmentYears: 8, view: 'Lagoon & Sea' },
     ],
   },
   {
-    id: 'o-west-orascom',
-    name: 'O West',
-    developer: 'Orascom Development',
-    location: '6th of October, West Cairo',
-    region: 'West Cairo',
-    badge: 'Integrated Town · 1,000 Feddans',
+    id: 'mivida-emaar',
+    name: 'Mivida',
+    developer: 'Emaar Misr',
+    developerFounded: 'Established in Egypt 2005 · EGX Listed',
+    developerBio:
+      'Emaar Misr is the Egyptian subsidiary of Dubai-based Emaar Properties, delivering fully integrated residential, commercial, and hospitality communities designed with Californian-Mediterranean architectural standards.',
+    landArea: '860 Feddans',
+    location: 'South 90th Street, New Cairo',
+    region: 'New Cairo',
+    badge: '860 Feddans · Eco-Sustainable Community',
     accent: '#B57B44',
-    heroImage: '/assets/hero-owest.jpg',
+    heroImage: '/assets/hero-mivida.jpg',
     description:
-      'Self-sufficient hillside town in West Cairo combining international schools, O West Sports Club, business district, and curated residential neighborhoods.',
+      'Award-winning 860-feddan New Cairo community inspired by Santa Barbara architecture, anchored by The Place commercial hub, Mivida Business Park, international schools, and a 33-acre central park.',
     masterPlanNotes: [
-      '1,000-feddan master-planned town on Wahat Road, minutes from Mall of Egypt',
-      'O West Club (38 feddans) + 4 international schools + medical district',
-      'Pedestrian-first green spines connecting every neighborhood cluster',
+      '860 feddans directly on South 90th Street, 5 minutes from AUC New Cairo',
+      '33-acre Central Park, The Lake District, international schools & Eterna Healthcare City',
+      'Indicative showcase terms — live resale & developer inventory available',
     ],
     floorPlanTypes: [
-      { title: 'Hillside Apartment (2BR)', area: '124 – 148 m²', layout: '2 BR · 2 Bath · Open Kitchen', startingEGP: 9_800_000 },
-      { title: 'Duplex Garden Loft (3BR)', area: '195 – 230 m²', layout: '3 BR · Double-Height Living · Garden', startingEGP: 16_500_000 },
-      { title: 'Clubside Standalone Villa', area: '285 – 350 m²', layout: '4 BR · Nanny Room · Private Pool Plot', startingEGP: 31_000_000 },
+      { title: 'Boulevard Residence (2BR)', area: '132 – 155 m²', layout: '2 BR · Turnkey Emaar Finish · Park View', startingEGP: 16_500_000 },
+      { title: 'Courtyard Townhouse (3BR)', area: '245 – 280 m²', layout: '3 BR · Private Garden · Maid Room', startingEGP: 31_000_000 },
+      { title: 'Standalone Park Villa (4BR)', area: '350 – 420 m²', layout: '4 BR · Pool Deck · Park Frontage', startingEGP: 52_000_000 },
     ],
     finishingSpecs: [
-      { category: 'Delivery Spec', detail: 'Core & shell or fully finished contemporary packages' },
-      { category: 'Facades', detail: 'Warm sandstone & architectural concrete contemporary elevations' },
-      { category: 'Infrastructure', detail: 'Underground parking, solar street lighting & triple-play fiber' },
+      { category: 'Turnkey Delivery', detail: 'Signature Emaar Santa Barbara facades & fully finished interiors' },
+      { category: 'Sustainability', detail: 'Solar-lit promenades, native landscaping & greywater irrigation' },
+      { category: 'Community', detail: '24/7 gated security, Mivida Club & walkable retail boulevards' },
     ],
     units: [
-      { unitNo: 'OW-H305', projectId: 'o-west-orascom', building: 'Hillside Cluster 3', unitType: '2-Bedroom Apartment', bedrooms: 2, floor: '3rd Floor', buaSqm: 136, gardenOrRoofSqm: 0, priceEGP: 10_400_000, status: 'Available', delivery: 'Q2 2028', downPaymentPct: 10, installmentYears: 8, view: 'Central Park' },
-      { unitNo: 'OW-V044', projectId: 'o-west-orascom', building: 'Qemet Villas', unitType: '4-Bedroom Villa', bedrooms: 4, floor: 'G + 1 + Roof', buaSqm: 310, gardenOrRoofSqm: 180, priceEGP: 32_500_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 10, installmentYears: 8, view: 'Club & Lake' },
+      { unitNo: 'MV-B208', projectId: 'mivida-emaar', building: 'Boulevard Residences', unitType: '2-Bedroom Park Apartment', bedrooms: 2, floor: '2nd Floor', buaSqm: 142, gardenOrRoofSqm: 0, priceEGP: 17_400_000, status: 'Available', delivery: 'Ready / Q4 2027', downPaymentPct: 15, installmentYears: 6, view: 'Central Park' },
+      { unitNo: 'MV-P014', projectId: 'mivida-emaar', building: 'Parcel 18 Villas', unitType: '4-Bedroom Standalone Villa', bedrooms: 4, floor: 'G + 1 + Roof', buaSqm: 365, gardenOrRoofSqm: 210, priceEGP: 54_000_000, status: 'Available', delivery: 'Ready', downPaymentPct: 20, installmentYears: 5, view: 'Lake & Green Spine' },
     ],
   },
   {
     id: 'zed-east-ora',
     name: 'ZED East',
     developer: 'Ora Developers',
-    location: 'New Cairo, Fifth Settlement',
+    developerFounded: 'Founded by Eng. Naguib Sawiris · Global Portfolio',
+    developerBio:
+      'Ora Developers creates vibrant, design-forward luxury destinations across Egypt, Europe, and the Caribbean, led by chairman Naguib Sawiris with a focus on expansive public parks, sports hubs, and turnkey modern living.',
+    landArea: '360 – 420 Feddans',
+    location: 'Fifth Settlement, New Cairo',
     region: 'New Cairo',
-    badge: '400-Feddan Park & Sports Community',
+    badge: '360+ Feddans · 200-Feddan Park & Club',
     accent: '#2D6A5E',
     heroImage: '/assets/hero-zed.jpg',
     description:
-      'Signature New Cairo master community centered around a 200-feddan landscaped park, ZED Sports Club, and fully finished residences with kitchen cabinets & A/Cs.',
+      'Signature New Cairo master community centered around a 200-feddan landscaped park, ZED Sports Club, and fully finished residences delivered with kitchen cabinets and A/Cs.',
     masterPlanNotes: [
       'Direct access to Middle Ring Road & South 90th Street, New Cairo',
-      'Over 50% dedicated to green parks, running tracks & sports facilities',
+      'Over 50% dedicated to green parks, running tracks & ZED Sports Club',
       'Turnkey residences delivered with full finishing, kitchen cabinets & A/Cs',
     ],
     floorPlanTypes: [
@@ -171,47 +190,55 @@ export const JAR_PROJECTS: JarProject[] = [
     ],
   },
   {
-    id: 'badya-palm-hills',
-    name: 'Badya',
+    id: 'hacienda-bay-palm-hills',
+    name: 'Hacienda Bay',
     developer: 'Palm Hills Developments',
-    location: 'Creative City, 6th of October',
-    region: 'West Cairo',
-    badge: '3,000-Feddan Sustainable Smart City',
+    developerFounded: 'Founded 1997 · EGX Listed Leader',
+    developerBio:
+      'Palm Hills Developments is one of Egypt’s largest real estate developers with over 34 integrated communities across East Cairo, the North Coast, and Alexandria, celebrated for its iconic Hacienda coastal lifestyle brand.',
+    landArea: '593 Feddans (2.4M m²)',
+    location: 'Km 124, Sidi Abdel Rahman, North Coast',
+    region: 'North Coast',
+    badge: '593 Feddans · 18-Hole Sanford Golf',
     accent: '#8F5B30',
-    heroImage: '/assets/hero-owest.jpg',
+    heroImage: '/assets/hero-hacienda-bay.jpg',
     description:
-      'Flagship West Cairo smart city designed around 6 walkable districts, international universities, Palm Hills Sports Club, and panoramic green spines.',
+      'Flagship 593-feddan Sidi Abdel Rahman coastal sanctuary combining an 18-hole Sanford Golf Designs course, Lakeyard dining hub, private turquoise beaches, and luxury villas.',
     masterPlanNotes: [
-      'Direct connectivity to New Sphinx International Airport & Oasis Road',
-      '15-minute walkable districts with international schools & retail boulevards',
+      '593 feddans (2.4M m²) at Km 124 Sidi Abdel Rahman Bay, North Coast',
+      '18-hole championship golf course, Lakeyard promenade & boutique beach hotels',
       'Indicative showcase terms — live developer inventory syncing soon',
     ],
     floorPlanTypes: [
-      { title: 'District Apartment (2BR)', area: '122 – 145 m²', layout: '2 BR · Garden or Park Terrace', startingEGP: 9_800_000 },
-      { title: 'Standalone Villa (4BR)', area: '265 – 320 m²', layout: '4 BR · Private Garden · Maid Room', startingEGP: 28_500_000 },
+      { title: 'Waterfront Chalet (2BR)', area: '115 – 145 m²', layout: '2 BR · Lagoon or Golf Terrace', startingEGP: 17_500_000 },
+      { title: 'Beachfront Villa (4BR)', area: '320 – 410 m²', layout: '4 BR · Private Pool · Sea Horizon', startingEGP: 56_000_000 },
     ],
     finishingSpecs: [
-      { category: 'Delivery Spec', detail: 'Core & shell or turnkey contemporary finishing packages' },
-      { category: 'Smart City', detail: 'AI security, solar integration & fiber-optic infrastructure' },
+      { category: 'Coastal Architecture', detail: 'Contemporary Mediterranean silhouettes with travertine & teak finishes' },
+      { category: 'Hospitality', detail: 'Private beach clubhouses, concierge, golf academy & Lakeyard retail' },
     ],
     units: [
-      { unitNo: 'BD-P108', projectId: 'badya-palm-hills', building: 'Phase 3 District B', unitType: '2-Bedroom Park View', bedrooms: 2, floor: '1st Floor', buaSqm: 132, gardenOrRoofSqm: 0, priceEGP: 10_200_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 10, installmentYears: 8, view: 'Green Spine' },
+      { unitNo: 'HB-L108', projectId: 'hacienda-bay-palm-hills', building: 'Lakeyard Cabanas', unitType: '2-Bedroom Lagoon Chalet', bedrooms: 2, floor: '1st Floor', buaSqm: 128, gardenOrRoofSqm: 0, priceEGP: 18_600_000, status: 'Available', delivery: 'Q3 2028', downPaymentPct: 10, installmentYears: 8, view: 'Lagoon & Golf' },
     ],
   },
   {
     id: 'villette-sodic',
-    name: 'Villette & SODIC East',
+    name: 'Villette',
     developer: 'SODIC',
+    developerFounded: 'Founded 1996 · 28+ Years Track Record',
+    developerBio:
+      'SODIC (Sixth of October Development & Investment Company) is one of Egypt’s most trusted publicly listed developers, renowned for on-time delivery, architectural integrity, and community-first masterplans across New Cairo and the North Coast.',
+    landArea: '301 Feddans',
     location: 'Golden Square, New Cairo',
     region: 'New Cairo',
-    badge: 'Golden Square Flagship Community',
+    badge: '301 Feddans · Golden Square Flagship',
     accent: '#1B2A38',
-    heroImage: '/assets/hero-zed.jpg',
+    heroImage: '/assets/hero-villette.jpg',
     description:
-      'Signature SODIC Golden Square enclave featuring Sky Condos, Club S sports hub, pocket parks, and architectural townhouses along Road 90.',
+      'Signature 301-feddan SODIC Golden Square enclave featuring Sky Condos, a 30-feddan Club S sports hub, four themed pocket parks, and architectural townhouses along Road 90.',
     masterPlanNotes: [
-      'Prime Golden Square address minutes from AUC & South 90th Street',
-      'Four themed pocket parks & 30-feddan Club S sports club',
+      '301 feddans in prime Golden Square minutes from AUC & South 90th Street',
+      'Four themed pocket parks & 30-feddan Club S sports and social hub',
       'Indicative showcase terms — live developer inventory syncing soon',
     ],
     floorPlanTypes: [
@@ -230,16 +257,20 @@ export const JAR_PROJECTS: JarProject[] = [
     id: 'swanlake-hassan-allam',
     name: 'SwanLake Residences',
     developer: 'Hassan Allam Properties',
+    developerFounded: 'Founded 2000 · Hassan Allam Holding Heritage Since 1936',
+    developerBio:
+      'Hassan Allam Properties brings nearly nine decades of Egyptian engineering heritage to ultra-luxury boutique communities across New Cairo, El Gouna, and the North Coast, celebrated for timeless minimalist architecture.',
+    landArea: '454 Feddans',
     location: 'First Settlement, New Cairo',
     region: 'New Cairo',
-    badge: 'Ultra-Luxury Gated Residences',
+    badge: '454 Feddans · Ultra-Luxury Gated Enclave',
     accent: '#9E6435',
-    heroImage: '/assets/hero-zed.jpg',
+    heroImage: '/assets/hero-swanlake.jpg',
     description:
-      'Iconic Hassan Allam New Cairo sanctuary spanning 454 feddans with boutique neighborhoods, private lakes, and signature contemporary architecture.',
+      'Iconic 454-feddan Hassan Allam New Cairo sanctuary with 12 boutique neighborhoods, private lakes, the EveryDay commercial strip, and signature minimalist architecture.',
     masterPlanNotes: [
-      'Direct frontage on Suez Road & Ring Road in First Settlement',
-      'Low-density boutique neighborhoods with private lakes & clubhouses',
+      '454 feddans with direct frontage on Suez Road & Ring Road in First Settlement',
+      'Low-density boutique neighborhoods with private lakes & resident clubhouses',
       'Indicative showcase terms — live developer inventory syncing soon',
     ],
     floorPlanTypes: [
@@ -258,16 +289,20 @@ export const JAR_PROJECTS: JarProject[] = [
     id: 'ras-el-hekma-mountain-view',
     name: 'Mountain View Ras El Hekma',
     developer: 'Mountain View',
+    developerFounded: 'Founded 2005 · Dar Al Mimar Group',
+    developerBio:
+      'Mountain View (DMG) is one of Egypt’s fastest-growing real estate innovators, partnering with global wellness and design firms to craft family-centric communities across East Cairo, Ras El Hekma, and Ain Sokhna.',
+    landArea: '450 Feddans',
     location: 'Km 200, Ras El Hekma, North Coast',
     region: 'North Coast',
-    badge: 'Greek-Inspired Mediterranean Resort',
+    badge: '450 Feddans · Greek Island Sanctuary',
     accent: '#0E8FA8',
-    heroImage: '/assets/hero-marassi.jpg',
+    heroImage: '/assets/hero-ras-el-hekma.jpg',
     description:
-      'Whitewashed Greek-island coastal sanctuary on Ras El Hekma Bay featuring turquoise crystal lagoons, private beachfront, and summer hospitality.',
+      'Whitewashed 450-feddan Greek-island coastal sanctuary on Ras El Hekma Bay featuring 19 turquoise swimming lagoons, 800m+ sandy beachfront, and summer hospitality.',
     masterPlanNotes: [
-      'Prime Km 200 Ras El Hekma Bay with 800m+ sandy Mediterranean beachfront',
-      '19 swimming lagoons, Greek promenade & year-round serviced residences',
+      '450 feddans at Km 200 Ras El Hekma Bay with 800m+ sandy Mediterranean beachfront',
+      '19 swimming lagoons, Greek Agora promenade & serviced coastal residences',
       'Indicative showcase terms — live developer inventory syncing soon',
     ],
     floorPlanTypes: [
@@ -280,6 +315,134 @@ export const JAR_PROJECTS: JarProject[] = [
     ],
     units: [
       { unitNo: 'MV-R115', projectId: 'ras-el-hekma-mountain-view', building: 'Evia Lagoon Row', unitType: '2-Bedroom Lagoon Chalet', bedrooms: 2, floor: '1st Floor', buaSqm: 112, gardenOrRoofSqm: 0, priceEGP: 13_400_000, status: 'Available', delivery: 'Q3 2028', downPaymentPct: 10, installmentYears: 8, view: 'Crystal Lagoon' },
+    ],
+  },
+  {
+    id: 'somabay-red-sea',
+    name: 'Somabay',
+    developer: 'Somabay Development',
+    developerFounded: 'Abu Soma Development Company · Red Sea Pioneer',
+    developerBio:
+      'Somabay Development (Abu Soma) owns and master-plans the entire 10-million-square-meter Somabay peninsula on the Red Sea, uniting five 5-star luxury resorts, championship golf, world-class kitesurfing, and low-density seafront homes.',
+    landArea: '2,500 Feddans (10M m²)',
+    location: 'Soma Bay Peninsula, Red Sea',
+    region: 'Red Sea',
+    badge: '2,500 Feddans · Private Peninsula & Golf',
+    accent: '#0B7187',
+    heroImage: '/assets/hero-somabay.jpg',
+    description:
+      'Self-contained 10M m² Red Sea peninsula surrounded by turquoise reefs on three sides, featuring Gary Player Championship Golf, Marina, Kitesurfing House & boutique bayfront homes.',
+    masterPlanNotes: [
+      '2,500 feddans (10M m²) private peninsula 45 minutes south of Hurghada Airport',
+      'Gary Player Championship Golf Course, Cascades Spa & Orca Dive Center',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Baywest Chalet (2BR)', area: '115 – 140 m²', layout: '2 BR · Sea & Golf Horizon', startingEGP: 15_500_000 },
+      { title: 'Reef Villa (4BR)', area: '260 – 340 m²', layout: '4 BR · Direct Seafront Terrace', startingEGP: 38_000_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Turnkey Coastal', detail: 'Fully finished coastal interiors with marine-grade facades & A/Cs' },
+      { category: 'Hospitality', detail: '5-star Kempinski, Sheraton, Cascades & Robinson resort access' },
+    ],
+    units: [
+      { unitNo: 'SB-BW12', projectId: 'somabay-red-sea', building: 'Baywest Valley', unitType: '2-Bedroom Sea View Chalet', bedrooms: 2, floor: '1st Floor', buaSqm: 128, gardenOrRoofSqm: 0, priceEGP: 16_200_000, status: 'Available', delivery: 'Q4 2027', downPaymentPct: 10, installmentYears: 7, view: 'Red Sea & Golf' },
+    ],
+  },
+  {
+    id: 'el-gouna-orascom',
+    name: 'El Gouna',
+    developer: 'Orascom Development',
+    developerFounded: 'Founded 1989 · 35+ Years Integrated Town Builder',
+    developerBio:
+      'Orascom Development is a global leader in building fully integrated towns across Egypt, Switzerland, Oman, Montenegro, and the UAE, pioneering Egypt’s flagship Red Sea town El Gouna over 35 years ago.',
+    landArea: '9,000+ Feddans (36.9M m²)',
+    location: 'El Gouna, Red Sea',
+    region: 'Red Sea',
+    badge: '36.9M m² · Flagship Lagoon Town',
+    accent: '#C17D47',
+    heroImage: '/assets/hero-el-gouna.jpg',
+    description:
+      'Egypt’s premier integrated Red Sea town spanning 36.9M m² with turquoise lagoons, Abu Tig Marina, international schools, hospital, and high-yield year-round residences.',
+    masterPlanNotes: [
+      '36.9M m² (9,000+ feddans) established Red Sea town 25 minutes north of Hurghada Airport',
+      '10 km of shoreline, 18 hotels, Abu Tig & New Marina & year-round expat community',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Lagoon Apartment (2BR)', area: '110 – 135 m²', layout: '2 BR · Lagoon Deck · Turnkey', startingEGP: 17_800_000 },
+      { title: 'Waterfront Villa (3BR)', area: '215 – 280 m²', layout: '3 BR · Private Lagoon Mooring', startingEGP: 39_500_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Turnkey Spec', detail: 'Signature Nubian-contemporary architecture delivered fully finished with A/Cs' },
+      { category: 'Rental Demand', detail: 'Year-round European & Cairo short-term rental occupancy' },
+    ],
+    units: [
+      { unitNo: 'EG-K204', projectId: 'el-gouna-orascom', building: 'Kamaran Lagoon', unitType: '2-Bedroom Lagoon Chalet', bedrooms: 2, floor: 'Ground Floor', buaSqm: 118, gardenOrRoofSqm: 45, priceEGP: 18_400_000, status: 'Available', delivery: 'Q2 2028', downPaymentPct: 15, installmentYears: 5, view: 'Swimmable Lagoon' },
+    ],
+  },
+  {
+    id: 'noor-tmg',
+    name: 'Noor City',
+    developer: 'Talaat Moustafa Group',
+    developerFounded: 'Founded 1970 · Egypt’s Largest Listed Developer',
+    developerBio:
+      'Talaat Moustafa Group (TMG) is Egypt’s leading community developer with over 50 years of landmark city-building including Al Rehab, Madinaty, Noor City, and SouthMed, trusted by hundreds of thousands of residents.',
+    landArea: '5,000 Feddans',
+    location: 'Capital Gardens, East Cairo',
+    region: 'New Cairo',
+    badge: '5,000 Feddans · Smart Green City',
+    accent: '#2D6A5E',
+    heroImage: '/assets/hero-noor.jpg',
+    description:
+      '5,000-feddan master-planned smart green city by TMG featuring ultra-long payment horizons, international schools, Open Air Malls, and expansive botanical parks.',
+    masterPlanNotes: [
+      '5,000 feddans directly on Cairo–Suez Road facing the New Administrative Capital',
+      'Master-planned by SWA & Sasaki with smart infrastructure & zero-carbon mobility',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Smart Residence (2BR)', area: '108 – 130 m²', layout: '2 BR · Park View · Fully Finished', startingEGP: 7_900_000 },
+      { title: 'Family Residence (3BR)', area: '148 – 185 m²', layout: '3 BR · Wide Garden View', startingEGP: 11_400_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Smart Delivery', detail: 'Turnkey finishing with smart home fiber & centralized maintenance' },
+      { category: 'Payment Flexibility', detail: 'Industry-leading low down payment & extended installment plans' },
+    ],
+    units: [
+      { unitNo: 'NR-B412', projectId: 'noor-tmg', building: 'Zone 1 Park View', unitType: '3-Bedroom Smart Apartment', bedrooms: 3, floor: '4th Floor', buaSqm: 156, gardenOrRoofSqm: 0, priceEGP: 11_800_000, status: 'Available', delivery: 'Q4 2028', downPaymentPct: 5, installmentYears: 10, view: 'Central Park' },
+    ],
+  },
+  {
+    id: 'il-monte-galala-tatweer',
+    name: 'Il Monte Galala',
+    developer: 'Tatweer Misr',
+    developerFounded: 'Founded 2014 · Award-Winning Innovator',
+    developerBio:
+      'Tatweer Misr is an award-winning Egyptian developer recognized globally for architectural innovation, pioneering the world’s first mountain-top Crystal Lagoons at Il Monte Galala alongside Fouka Bay and Bloomfields.',
+    landArea: '530 Feddans (2.24M m²)',
+    location: 'Galala Mountain, Ain Sokhna',
+    region: 'Red Sea',
+    badge: '530 Feddans · Mountain-to-Sea Resort',
+    accent: '#1B2A38',
+    heroImage: '/assets/hero-il-monte-galala.jpg',
+    description:
+      'Award-winning 530-feddan terraced coastal destination carved into the Galala Mountains with Crystal Lagoons perched above the Red Sea, just 75 minutes from New Cairo.',
+    masterPlanNotes: [
+      '530 feddans (2.24M m²) 75 minutes from New Cairo via Galala Plateau Highway',
+      'World’s first mountain-top Crystal Lagoons + 1.4 km private sandy Red Sea beach',
+      'Indicative showcase terms — live developer inventory syncing soon',
+    ],
+    floorPlanTypes: [
+      { title: 'Lagoon Loft (2BR)', area: '105 – 128 m²', layout: '2 BR · Elevated Sea & Lagoon View', startingEGP: 10_600_000 },
+      { title: 'Cliffside Villa (3BR)', area: '220 – 265 m²', layout: '3 BR · Panoramic Red Sea Deck', startingEGP: 25_400_000 },
+    ],
+    finishingSpecs: [
+      { category: 'Finishing', detail: 'Fully finished coastal lofts & villas with natural stone facades' },
+      { category: 'Amenities', detail: 'Crystal Lagoons, marina, adventure park & boutique hotels' },
+    ],
+    units: [
+      { unitNo: 'MG-P308', projectId: 'il-monte-galala-tatweer', building: 'Phia Seafront', unitType: '2-Bedroom Sea View Chalet', bedrooms: 2, floor: '2nd Floor', buaSqm: 116, gardenOrRoofSqm: 0, priceEGP: 11_200_000, status: 'Available', delivery: 'Q3 2027', downPaymentPct: 10, installmentYears: 8, view: 'Red Sea & Lagoon' },
     ],
   },
 ];

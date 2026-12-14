@@ -230,38 +230,26 @@ export default function App() {
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {nav === 'dashboard' && (
           <>
-            {/* Hero Banner with Dynamic Project Image (80% visibility + soft 75% fade) */}
-            <section
-              className={`relative rounded-3xl overflow-hidden border shadow-sm ${
-                isDark
-                  ? 'bg-[#121C27] border-[#C17D47]/30 text-white'
-                  : 'bg-[#FAF7F2] border-[#E7DEC8] text-[#1B2A38]'
-              }`}
-            >
+            {/* Hero Banner with Rich Full-Color Dynamic Project Image */}
+            <section className="relative rounded-3xl overflow-hidden border border-[#1B2A38]/20 bg-[#0F1B26] text-white shadow-lg">
               <img
                 src={project.heroImage}
                 alt={project.name}
-                className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-85' : 'opacity-90'}`}
+                className="absolute inset-0 w-full h-full object-cover opacity-100 transition-all duration-500"
               />
-              <div
-                className={`absolute inset-0 ${
-                  isDark
-                    ? 'bg-gradient-to-r from-[#121C27]/85 via-[#121C27]/75 to-[#121C27]/55'
-                    : 'bg-gradient-to-r from-[#FFFFFF]/85 via-[#FAF7F2]/75 to-[#FAF7F2]/55'
-                }`}
-              />
-              <div className="relative p-6 sm:p-9 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0F1B26]/82 via-[#0F1B26]/45 to-[#0F1B26]/12" />
+              <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B2A38] border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F1B26]/85 backdrop-blur-sm border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
                   <span>{project.developer} · {project.region}</span>
                 </div>
-                <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
+                <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
                   {project.name}
-                  <span className="block text-lg sm:text-2xl font-semibold text-[#A86530] mt-1.5">
+                  <span className="block text-lg sm:text-2xl font-semibold text-[#E8B886] mt-1.5">
                     Jar Realty Multi-Project Sales Operating System
                   </span>
                 </h1>
-                <p className={`text-sm font-medium leading-relaxed max-w-xl ${isDark ? 'text-slate-100' : 'text-[#1B2A38]'}`}>
+                <p className="text-sm font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -352,6 +340,31 @@ export default function App() {
                   </button>
                 </div>
               </div>
+              </div>
+            </section>
+
+            {/* Active Developer Bio & Project Facts Strip */}
+            <section className="rounded-2xl bg-white border border-[#E7DEC8] p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1.5 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
+                  <span>About the Developer · {project.developer}</span>
+                  <span className="text-slate-300">•</span>
+                  <span className="text-slate-500 font-semibold normal-case tracking-normal">
+                    {project.developerFounded}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  {project.developerBio}
+                </p>
+              </div>
+              <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-1.5 shrink-0 border-t lg:border-t-0 lg:border-l border-[#EFE8DA] pt-3 lg:pt-0 lg:pl-5">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  Master Plan Footprint
+                </span>
+                <span className="font-mono-num text-sm font-bold text-[#1B2A38]">
+                  {project.landArea}
+                </span>
+                <span className="text-xs text-slate-500">{project.location}</span>
               </div>
             </section>
 
@@ -461,8 +474,18 @@ export default function App() {
         {nav === 'benchmark' && <JarBenchmarkView currency={currency} />}
       </main>
 
-      <footer className="border-t border-[#E7DEC8] py-4 px-6 text-center text-xs text-slate-500">
-        <strong className="text-[#1B2A38]">JAR REALTY</strong> — Communities, curated. · Multi-Project Brokerage SOS
+      <footer className="border-t border-[#E7DEC8] bg-white/80 py-4 px-6">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs text-slate-500">
+          <div className="text-center sm:text-left">
+            <span className="font-semibold text-[#1B2A38]">Jar Realty</span> — Communities, curated.
+          </div>
+          <div className="text-center font-semibold tracking-wide text-[#1B2A38]">
+            Powered by <span className="text-[#C17D47]">SOS AI</span>
+          </div>
+          <div className="text-center sm:text-right text-[11px] text-slate-400">
+            Cairo · North Coast · Red Sea
+          </div>
+        </div>
       </footer>
     </div>
   );
