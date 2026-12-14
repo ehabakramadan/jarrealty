@@ -4,8 +4,6 @@ export const VERANDA_MASTERPLANS = [
   { id: 'courtE', label: 'Court E Enclave', subtitle: 'Alexandra EA01–EA12, Daniela ED01, Isabella EI02 & botanical gardens', src: '/assets/veranda/masterplan/Veranda_Court_E_Master_Plan.jpg' },
   { id: 'courtF', label: 'Court F & Clubhouse', subtitle: 'Alexandra FA01–FA08, Central Clubhouse, Main Pool & Croquet Lawn', src: '/assets/veranda/masterplan/Veranda_Court_F_Master_Plan.jpg' },
   { id: 'courtG', label: 'Court G & Sophia Villas', subtitle: 'Alexandra GA01–GA16 & Standalone Sophia Coastal Villas', src: '/assets/veranda/masterplan/Veranda_Court_G_Master_Plan.jpg' },
-  { id: 'zoneG', label: 'Zone G Detail', subtitle: 'Zone G Architectural Master Plan & Landscaping', src: '/assets/veranda/masterplan/Veranda_Zone_G_Master_Plan.jpg' },
-  { id: 'location', label: 'Sahl Hasheesh Map', subtitle: 'Sahl Hasheesh Bay Location & Red Sea Riviera Connectivity', src: '/assets/veranda/masterplan/Veranda_Location_Map.jpg' },
 ];
 
 export const VERANDA_LOCATION_KEY = [
