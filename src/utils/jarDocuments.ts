@@ -32,9 +32,7 @@ function baseCss(): string {
     .jar-bar { width: 24px; height: 1.5px; background: #C17D47; display: inline-block; }
     .jar-slogan { font-size: 8.5px; color: #64748b; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; }
     .dev-right { text-align: right; }
-    .dev-name { font-size: 16px; color: #111C27; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; height: 24px; display: flex; align-items: flex-end; justify-content: flex-end; gap: 5px; }
-    .dev-name-bold { font-weight: 800; color: #111C27; }
-    .dev-name-light { font-weight: 300; color: #475569; }
+    .dev-name { font-size: 16px; font-weight: 400; color: #111C27; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; height: 24px; display: flex; align-items: flex-end; justify-content: flex-end; }
     .dev-proj { font-size: 8.5px; color: #9E6435; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 5px; height: 12px; line-height: 1; display: flex; align-items: center; justify-content: flex-end; }
     .doc-ref { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #94a3b8; margin-top: 4px; }
     .sec { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #1B2A38; background: #FAF7F2; border-left: 3px solid #C17D47; padding: 5px 9px; margin: 11px 0 7px; }
@@ -56,15 +54,6 @@ function baseCss(): string {
   `;
 }
 
-function formatSplitDeveloperName(developer: string): string {
-  const parts = developer.trim().split(/\s+/);
-  if (parts.length <= 1) {
-    return `<span class="dev-name-bold">${esc(developer)}</span>`;
-  }
-  const [first, ...rest] = parts;
-  return `<span class="dev-name-bold">${esc(first)}</span><span class="dev-name-light">${esc(rest.join(' '))}</span>`;
-}
-
 function coBrandedHeader(project: JarProject, docType: string, refNo: string): string {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   return `
@@ -80,7 +69,7 @@ function coBrandedHeader(project: JarProject, docType: string, refNo: string): s
         </div>
       </div>
       <div class="dev-right">
-        <div class="dev-name">${formatSplitDeveloperName(project.developer)}</div>
+        <div class="dev-name">${esc(project.developer)}</div>
         <div class="dev-proj">${esc(project.name)} · ${esc(docType)}</div>
         <div class="doc-ref">Ref: ${esc(refNo)} · ${esc(today)}</div>
       </div>
