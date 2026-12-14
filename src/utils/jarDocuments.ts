@@ -25,16 +25,16 @@ function baseCss(): string {
       display: flex; justify-content: space-between; align-items: flex-start;
       border-bottom: 2px solid #C17D47; padding-bottom: 10px; margin-bottom: 14px;
     }
-    .jar-mark { display: inline-flex; align-items: baseline; gap: 7px; line-height: 1; }
-    .jar-j { font-size: 24px; font-weight: 800; letter-spacing: 0.14em; color: #111C27; line-height: 1; }
+    .jar-mark { display: inline-flex; align-items: baseline; gap: 7px; line-height: 1; height: 24px; }
+    .jar-j { font-size: 23px; font-weight: 800; letter-spacing: 0.14em; color: #111C27; line-height: 1; }
     .jar-realty { font-size: 21px; font-weight: 200; letter-spacing: 0.2em; color: #9E6435; text-transform: uppercase; line-height: 1; }
-    .jar-subrow { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
-    .jar-bar { width: 26px; height: 2px; background: #C17D47; display: inline-block; }
-    .jar-slogan { font-size: 8.2px; color: #64748b; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .jar-subrow { display: flex; align-items: center; gap: 7px; margin-top: 5px; height: 12px; }
+    .jar-bar { width: 24px; height: 1.5px; background: #C17D47; display: inline-block; }
+    .jar-slogan { font-size: 8.5px; color: #64748b; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; }
     .dev-right { text-align: right; }
-    .dev-name { font-size: 13px; font-weight: 700; color: #1B2A38; letter-spacing: 0.06em; text-transform: uppercase; }
-    .dev-proj { font-size: 9.5px; color: #C17D47; font-weight: 700; margin-top: 2px; }
-    .doc-ref { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #64748b; margin-top: 3px; }
+    .dev-name { font-size: 23px; font-weight: 800; color: #111C27; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; height: 24px; display: flex; align-items: baseline; justify-content: flex-end; }
+    .dev-proj { font-size: 8.5px; color: #9E6435; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 5px; height: 12px; line-height: 1; display: flex; align-items: center; justify-content: flex-end; }
+    .doc-ref { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #94a3b8; margin-top: 4px; }
     .sec { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #1B2A38; background: #FAF7F2; border-left: 3px solid #C17D47; padding: 5px 9px; margin: 11px 0 7px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -46,23 +46,16 @@ function baseCss(): string {
     th { background: #1B2A38; color: #F5DEC9; padding: 6px 8px; text-align: left; font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
     td { padding: 5.5px 8px; border-bottom: 1px solid #ECE6DB; }
     .r { text-align: right; }
-    .foot { margin-top: 14px; border-top: 1.5px solid #C17D47; padding-top: 6px; display: flex; justify-content: space-between; font-size: 8.2px; color: #64748b; }
+    .foot { margin-top: 14px; border-top: 1.5px solid #C17D47; padding-top: 7px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; font-size: 8px; color: #64748b; }
+    .foot-left { text-align: left; }
+    .foot-center { text-align: center; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #111C27; font-size: 7.8px; }
+    .foot-right { text-align: right; }
     @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; width: 100%; min-height: auto; } }
   `;
 }
 
-function getDeveloperLogoUrl(project: JarProject): string | null {
-  const origin = window.location.origin;
-  if (project.id === 'veranda-sahl-hasheesh') return `${origin}/assets/veranda/selena-logo.png`;
-  if (project.id === 'marassi-north-coast') return `${origin}/assets/developers/emaar-misr.svg`;
-  if (project.id === 'o-west-orascom') return `${origin}/assets/developers/orascom-dev.svg`;
-  if (project.id === 'zed-east-ora') return `${origin}/assets/developers/ora-developers.svg`;
-  return null;
-}
-
 function coBrandedHeader(project: JarProject, docType: string, refNo: string): string {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  const logoUrl = getDeveloperLogoUrl(project);
   return `
     <div class="lh">
       <div>
@@ -72,15 +65,11 @@ function coBrandedHeader(project: JarProject, docType: string, refNo: string): s
         </div>
         <div class="jar-subrow">
           <span class="jar-bar"></span>
-          <span class="jar-slogan">Communities, curated. · Powered by SOS</span>
+          <span class="jar-slogan">Communities, curated.</span>
         </div>
       </div>
       <div class="dev-right">
-        ${
-          logoUrl
-            ? `<img src="${logoUrl}" alt="${esc(project.developer)}" style="height:28px;width:auto;display:inline-block;margin-bottom:3px;object-fit:contain;" />`
-            : `<div class="dev-name">${esc(project.developer)}</div>`
-        }
+        <div class="dev-name">${esc(project.developer)}</div>
         <div class="dev-proj">${esc(project.name)} · ${esc(docType)}</div>
         <div class="doc-ref">Ref: ${esc(refNo)} · ${esc(today)}</div>
       </div>
@@ -91,7 +80,7 @@ export function openJarUnitDocument(params: {
   project: JarProject;
   unit: JarUnit;
   currency: CurrencyCode;
-  docType: 'Unit Proposal & Offer' | 'Official Payment Plan' | '1-Page Unit Data Sheet';
+  docType: 'Unit Proposal & Offer' | 'Official Payment Plan' | 'Unit Data Sheet';
   clientName?: string;
   downPaymentPct?: number;
   years?: number;
@@ -165,8 +154,9 @@ export function openJarUnitDocument(params: {
       </div>
 
       <div class="foot">
-        <span><strong>JAR REALTY</strong> · Communities, curated. · Authorized Brokerage Partner for ${esc(project.developer)}</span>
-        <span class="mono">${esc(docType)} · Delivery ${esc(unit.delivery)}</span>
+        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-center">Powered by SOS</span>
+        <span class="foot-right mono">${esc(docType)} · Delivery ${esc(unit.delivery)}</span>
       </div>
     </section>
     </body></html>`;
@@ -292,8 +282,9 @@ export function openJarResaleDossier(params: {
       </div>
 
       <div class="foot">
-        <span><strong>JAR REALTY</strong> · Communities, curated. · Secondary Market Resale Advisory</span>
-        <span class="mono">RESALE DOSSIER · ${esc(unitNo)}</span>
+        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-center">Powered by SOS</span>
+        <span class="foot-right mono">RESALE DOSSIER · ${esc(unitNo)}</span>
       </div>
     </section>
     </body></html>`;
@@ -380,8 +371,9 @@ export function openJarSpecsSheet(project: JarProject, variant: 'apartments' | '
         ${sectionsHtml}
       </div>
       <div class="foot">
-        <span><strong>JAR REALTY</strong> · Communities, curated. · Official Specifications Dossier</span>
-        <span class="mono">${esc(project.name)}</span>
+        <span class="foot-left"><strong>JAR REALTY</strong> · Authorized Brokerage Partner for ${esc(project.developer)}</span>
+        <span class="foot-center">Powered by SOS</span>
+        <span class="foot-right mono">${esc(project.name)}</span>
       </div>
     </section></body></html>`;
 

@@ -907,7 +907,7 @@ export const JarCrmOffersView: React.FC<{
                         project: cProj,
                         unit: cUnit,
                         currency,
-                        docType: '1-Page Unit Data Sheet',
+                        docType: 'Unit Data Sheet',
                         clientName: c.name,
                       })
                     }

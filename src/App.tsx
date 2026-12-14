@@ -340,7 +340,7 @@ export default function App() {
                         project,
                         unit: selectedUnit,
                         currency,
-                        docType: '1-Page Unit Data Sheet',
+                        docType: 'Unit Data Sheet',
                         clientName,
                         downPaymentPct: dpPct,
                         years,
