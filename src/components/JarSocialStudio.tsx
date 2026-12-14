@@ -476,10 +476,10 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
               {[
                 { id: 'instagram' as Channel, label: 'Instagram Post', icon: Instagram },
                 { id: 'facebook' as Channel, label: 'Facebook Post', icon: Facebook },
-                { id: 'story' as Channel, label: 'Story (9:16)', icon: Smartphone },
-                { id: 'reel' as Channel, label: 'Reel Script', icon: Video },
-                { id: 'whatsapp' as Channel, label: 'WhatsApp VIP', icon: MessageCircle },
-                { id: 'linkedin' as Channel, label: 'LinkedIn Exec', icon: Linkedin },
+                { id: 'story' as Channel, label: 'IG & FB Story (9:16)', icon: Smartphone },
+                { id: 'reel' as Channel, label: 'Reel Script (9:16)', icon: Video },
+                { id: 'whatsapp' as Channel, label: 'WhatsApp', icon: MessageCircle },
+                { id: 'linkedin' as Channel, label: 'LinkedIn', icon: Linkedin },
               ].map((c) => {
                 const Icon = c.icon;
                 return (
@@ -488,8 +488,22 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
                     type="button"
                     onClick={() => {
                       setChannel(c.id);
-                      if (c.id === 'story' || c.id === 'reel') setCardRatio('story');
-                      else setCardRatio('square');
+                      if (c.id === 'story' || c.id === 'reel') {
+                        setCardRatio('story');
+                        setCardDesign('glass');
+                      } else if (c.id === 'facebook') {
+                        setCardRatio('square');
+                        setCardDesign('gallery');
+                      } else if (c.id === 'whatsapp') {
+                        setCardRatio('square');
+                        setCardDesign('split');
+                      } else if (c.id === 'linkedin') {
+                        setCardRatio('square');
+                        setCardDesign('sunlit');
+                      } else {
+                        setCardRatio('square');
+                        setCardDesign('split');
+                      }
                     }}
                     className={`p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer ${
                       channel === c.id
@@ -589,7 +603,7 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C17D47]">
-                <Image className="w-4 h-4" /> Photo-Visible Unit Card Preview
+                <Image className="w-4 h-4" /> {channel.toUpperCase()} · {cardRatio === 'story' ? '9:16' : '1:1'} Preview
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {(['square', 'story'] as const).map((r) => (
