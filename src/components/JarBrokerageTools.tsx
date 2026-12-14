@@ -15,7 +15,7 @@ import {
   JarUnit,
   formatMoney,
 } from '../data/jarProjects';
-import { openJarUnitDocument } from '../utils/jarDocuments';
+import { openJarResaleDossier, openJarUnitDocument } from '../utils/jarDocuments';
 
 interface ToolProps {
   project: JarProject;
@@ -187,19 +187,17 @@ export const JarResaleHubView: React.FC<{ currency: CurrencyCode }> = ({ currenc
             <button
               type="button"
               onClick={() =>
-                openJarUnitDocument({
+                openJarResaleDossier({
                   project: r.project,
-                  unit: {
-                    ...r.project.units[0],
-                    unitNo: r.unitNo,
-                    building: r.bldg,
-                    unitType: r.type,
-                    buaSqm: r.bua,
-                    priceEGP: r.askingEGP,
-                    delivery: r.delivery,
-                  },
+                  unitNo: r.unitNo,
+                  building: r.bldg,
+                  unitType: r.type,
+                  buaSqm: r.bua,
+                  askingEGP: r.askingEGP,
+                  paidEGP: r.paidEGP,
+                  belowMarketPct: r.belowMarketPct,
+                  delivery: r.delivery,
                   currency,
-                  docType: 'Unit Proposal & Offer',
                 })
               }
               className="w-full py-2 rounded-xl bg-[#1B2A38] text-white text-xs font-bold cursor-pointer"

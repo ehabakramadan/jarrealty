@@ -154,3 +154,130 @@ export function openJarUnitDocument(params: {
 
   openHtmlInSameWindow(`${docType} — ${project.name} (${unit.unitNo})`, html);
 }
+
+export function openJarResaleDossier(params: {
+  project: JarProject;
+  unitNo: string;
+  building: string;
+  unitType: string;
+  buaSqm: number;
+  askingEGP: number;
+  paidEGP: number;
+  belowMarketPct: number;
+  delivery: string;
+  currency: CurrencyCode;
+}) {
+  const {
+    project,
+    unitNo,
+    building,
+    unitType,
+    buaSqm,
+    askingEGP,
+    paidEGP,
+    belowMarketPct,
+    delivery,
+    currency,
+  } = params;
+
+  const remainingDevEGP = Math.max(0, askingEGP - paidEGP);
+  const estPrimaryPriceEGP = Math.round(askingEGP / (1 - belowMarketPct / 100));
+  const instantSavingsEGP = Math.max(0, estPrimaryPriceEGP - askingEGP);
+  const buyerBrokerageEGP = Math.round(askingEGP * 0.025);
+  const transferFeeEGP = Math.round(askingEGP * 0.02);
+  const totalCashOnTransferEGP = paidEGP + buyerBrokerageEGP + transferFeeEGP;
+  const refNo = `JAR-RSL-${unitNo.replace(/[^A-Z0-9-]/gi, '')}-${new Date().getFullYear()}`;
+
+  const html = `<!doctype html><html><head><meta charset="utf-8" /><title>Resale Dossier — ${esc(unitNo)}</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>${baseCss()}</style></head><body>
+    <section class="sheet">
+      <div>
+        ${coBrandedHeader(project, 'Secondary Market Resale Dossier', refNo)}
+
+        <div style="background:#FAF3EB;border:1.5px solid #C17D47;border-radius:10px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.14em;color:#8F5B30;font-weight:700;">Secondary Market Resale · -${belowMarketPct}% Below Primary</div>
+            <div class="mono" style="font-size:20px;font-weight:700;color:#1B2A38;margin-top:2px;">${esc(formatMoney(askingEGP, currency))}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.12em;color:#64748b;font-weight:700;">Est. Instant Equity Savings</div>
+            <div class="mono" style="font-size:14px;font-weight:700;color:#0E7C66;margin-top:2px;">+${esc(formatMoney(instantSavingsEGP, currency))}</div>
+          </div>
+        </div>
+
+        <div class="sec">1. Resale Unit Particulars</div>
+        <div class="grid-4">
+          <div class="field"><div class="lbl">Community</div><div class="val">${esc(project.name)}</div></div>
+          <div class="field"><div class="lbl">Developer</div><div class="val">${esc(project.developer)}</div></div>
+          <div class="field"><div class="lbl">Resale Unit</div><div class="val mono">${esc(unitNo)}</div></div>
+          <div class="field"><div class="lbl">Building / Cluster</div><div class="val">${esc(building)}</div></div>
+          <div class="field"><div class="lbl">Unit Type</div><div class="val">${esc(unitType)}</div></div>
+          <div class="field"><div class="lbl">Built-Up Area</div><div class="val mono">${buaSqm} m²</div></div>
+          <div class="field"><div class="lbl">Delivery Status</div><div class="val">${esc(delivery)}</div></div>
+          <div class="field"><div class="lbl">Est. Primary Price</div><div class="val mono">${esc(formatMoney(estPrimaryPriceEGP, currency))}</div></div>
+        </div>
+
+        <div class="sec">2. Secondary Resale Financial Breakdown (Cash-to-Seller + Assumed Balance)</div>
+        <table>
+          <thead><tr><th>Component</th><th>Payable To</th><th>Timing</th><th class="r">Amount (${esc(currency)})</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Seller Equity / Cash Over-Price</strong></td>
+              <td>Current Unit Owner (Seller)</td>
+              <td>On Developer Assignment / NOC</td>
+              <td class="r mono"><strong>${esc(formatMoney(paidEGP, currency))}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Remaining Developer Installments</strong></td>
+              <td>${esc(project.developer)} (Assumed)</td>
+              <td>Per Original Contract Schedule</td>
+              <td class="r mono"><strong>${esc(formatMoney(remainingDevEGP, currency))}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3. Developer Assignment / Transfer Fee (Est. 2%)</strong></td>
+              <td>${esc(project.developer)}</td>
+              <td>At Transfer / NOC Issuance</td>
+              <td class="r mono">${esc(formatMoney(transferFeeEGP, currency))}</td>
+            </tr>
+            <tr>
+              <td><strong>4. Secondary Brokerage Advisory Fee (2.5%)</strong></td>
+              <td>Jar. REALTY</td>
+              <td>On Contract Assignment</td>
+              <td class="r mono">${esc(formatMoney(buyerBrokerageEGP, currency))}</td>
+            </tr>
+            <tr style="background:#FAF7F2;">
+              <td colspan="3"><strong>TOTAL CASH REQUIRED AT TRANSFER (Seller Cash + Transfer &amp; Advisory Fees)</strong></td>
+              <td class="r mono" style="color:#8F5B30;"><strong>${esc(formatMoney(totalCashOnTransferEGP, currency))}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sec">3. Resale Due Diligence &amp; Transfer Protocol</div>
+        <div class="grid-2">
+          <div class="field">
+            <div class="lbl">Verification Checklist</div>
+            <ul style="margin-top:4px;padding-left:14px;font-size:9.2px;color:#334155;">
+              <li style="margin-bottom:3px;">Original Developer SPA &amp; Payment Statement Verified</li>
+              <li style="margin-bottom:3px;">Zero Arrears / Financial Clearance Confirmation</li>
+              <li style="margin-bottom:3px;">Formal Transfer &amp; Assignment executed at ${esc(project.developer)} HQ</li>
+            </ul>
+          </div>
+          <div class="field">
+            <div class="lbl">Advisory Note</div>
+            <div style="margin-top:4px;font-size:9.2px;color:#334155;">
+              This is a <strong>Secondary Market (Resale)</strong> transaction facilitated by <strong>Jar. REALTY</strong>. All remaining installments after transfer are paid directly to <strong>${esc(project.developer)}</strong> under the original contract terms.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span><strong>Jar. REALTY</strong> · Communities, curated. · Secondary Market Resale Advisory</span>
+        <span class="mono">RESALE DOSSIER · ${esc(unitNo)}</span>
+      </div>
+    </section>
+    </body></html>`;
+
+  openHtmlInSameWindow(`Resale Dossier — ${project.name} (${unitNo})`, html);
+}
