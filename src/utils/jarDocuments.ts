@@ -51,6 +51,7 @@ function baseCss(): string {
 
 function coBrandedHeader(project: JarProject, docType: string, refNo: string): string {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const isVeranda = project.id === 'veranda-sahl-hasheesh';
   return `
     <div class="lh">
       <div>
@@ -61,7 +62,11 @@ function coBrandedHeader(project: JarProject, docType: string, refNo: string): s
         <div class="jar-slogan">Communities, curated. · Powered by SOS</div>
       </div>
       <div class="dev-right">
-        <div class="dev-name">${esc(project.developer)}</div>
+        ${
+          isVeranda
+            ? `<img src="${window.location.origin}/assets/veranda/selena-logo.png" alt="Selena Development" style="height:26px;width:auto;display:inline-block;margin-bottom:3px;" />`
+            : `<div class="dev-name">${esc(project.developer)}</div>`
+        }
         <div class="dev-proj">${esc(project.name)} · ${esc(docType)}</div>
         <div class="doc-ref">Ref: ${esc(refNo)} · ${esc(today)}</div>
       </div>
@@ -280,4 +285,45 @@ export function openJarResaleDossier(params: {
     </body></html>`;
 
   openHtmlInSameWindow(`Resale Dossier — ${project.name} (${unitNo})`, html);
+}
+
+export function openJarSpecsSheet(project: JarProject, variant: 'apartments' | 'villas' = 'apartments') {
+  const refNo = `JAR-SPEC-${project.id.slice(0, 6).toUpperCase()}-${new Date().getFullYear()}`;
+  const isVeranda = project.id === 'veranda-sahl-hasheesh';
+  const sectionsHtml = isVeranda
+    ? variant === 'villas'
+      ? `
+        <div class="sec">1. Sophia Standalone Villas — Living, Bedrooms &amp; Climate Control</div>
+        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Natural marble flooring in reception &amp; kitchen; HDF wood flooring in all bedrooms.</li><li>Full supply &amp; installation of split A/C units sized for all rooms and living salons.</li></ul></div>
+        <div class="sec">2. Fitted Kitchen, Bathrooms &amp; Private Rooftop</div>
+        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Complete fitted kitchen cabinetry with marble countertop and full hardware.</li><li>Private rooftop terrace with timber pergola, built-in BBQ grill, water supply &amp; power.</li></ul></div>`
+      : `
+        <div class="sec">1. Apartments &amp; Penthouses — Rooms &amp; Living Area</div>
+        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Walls finished with premium washable plastic paint.</li><li>Floors finished with first-grade ceramic / porcelain tiles.</li><li>Complete electrical wiring, conduits, outlets, and concealed A/C copper provisions.</li></ul></div>
+        <div class="sec">2. Kitchen &amp; Bathrooms</div>
+        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Full plumbing outlets with control valves and first-grade sanitary fixtures.</li><li>Fixed tempered glass (Securit) shower enclosure and natural marble vanity countertop.</li></ul></div>
+        <div class="sec">3. Private Rooftop Terrace (Penthouses)</div>
+        <div class="field"><ul style="padding-left:16px;font-size:10px;line-height:1.6;"><li>Ceramic outdoor flooring, shaded timber pergola, built-in BBQ grill, basin plumbing &amp; lighting outlets.</li></ul></div>`
+    : project.finishingSpecs
+        .map(
+          (s) =>
+            `<div class="sec">${esc(s.category)}</div><div class="field" style="font-size:10px;">${esc(s.detail)}</div>`
+        )
+        .join('');
+
+  const html = `<!doctype html><html><head><meta charset="utf-8" /><title>Finishing Specifications — ${esc(project.name)}</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>${baseCss()}</style></head><body>
+    <section class="sheet">
+      <div>
+        ${coBrandedHeader(project, 'Turnkey Finishing Specifications', refNo)}
+        ${sectionsHtml}
+      </div>
+      <div class="foot">
+        <span><strong>Jar. REALTY</strong> · Communities, curated. · Official Specifications Dossier</span>
+        <span class="mono">${esc(project.name)}</span>
+      </div>
+    </section></body></html>`;
+
+  openHtmlInSameWindow(`Finishing Specifications — ${project.name}`, html);
 }

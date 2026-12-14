@@ -17,6 +17,8 @@ import {
   Repeat,
   TrendingUp,
   BarChart3,
+  Images,
+  Users,
 } from 'lucide-react';
 import {
   CurrencyCode,
@@ -33,6 +35,7 @@ import {
   JarResaleHubView,
   JarRoiView,
 } from './components/JarBrokerageTools';
+import { JarCrmOffersView, JarVisualShowcase } from './components/JarShowcaseAndCrm';
 
 type NavId =
   | 'dashboard'
@@ -40,7 +43,9 @@ type NavId =
   | 'masterplan'
   | 'floorplans'
   | 'unitplans'
+  | 'gallery'
   | 'specs'
+  | 'crm'
   | 'leads'
   | 'studio'
   | 'resale'
@@ -53,7 +58,9 @@ const NAV_ITEMS: Array<{ id: NavId; label: string; icon: React.ComponentType<{ c
   { id: 'masterplan', label: 'Master Plans', icon: Map },
   { id: 'floorplans', label: 'Floor Plans', icon: Layers },
   { id: 'unitplans', label: 'Unit Plans', icon: LayoutGrid },
+  { id: 'gallery', label: 'Gallery', icon: Images },
   { id: 'specs', label: 'Finishing Specs', icon: ShieldCheck },
+  { id: 'crm', label: 'CRM & Offers', icon: Users },
   { id: 'leads', label: 'Lead Capture & AI', icon: UserPlus },
   { id: 'studio', label: 'AI Social Studio', icon: Sparkles },
   { id: 'resale', label: 'Resale Hub', icon: Repeat },
@@ -228,27 +235,29 @@ export default function App() {
               <img
                 src={project.heroImage}
                 alt={project.name}
-                className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-75' : 'opacity-80'}`}
+                className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-85' : 'opacity-90'}`}
               />
               <div
                 className={`absolute inset-0 ${
                   isDark
-                    ? 'bg-gradient-to-r from-[#121C27]/85 via-[#121C27]/50 to-transparent'
-                    : 'bg-gradient-to-r from-[#FFFFFF]/82 via-[#FAF7F2]/50 to-transparent'
+                    ? 'bg-gradient-to-r from-[#121C27]/85 via-[#121C27]/75 to-[#121C27]/55'
+                    : 'bg-gradient-to-r from-[#FFFFFF]/85 via-[#FAF7F2]/75 to-[#FAF7F2]/55'
                 }`}
               />
               <div className="relative p-6 sm:p-9 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C17D47]/12 border border-[#C17D47]/30 text-[#8F5B30] dark:text-[#E0A472] text-[11px] font-bold uppercase tracking-widest">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1B2A38] border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
                   <span>{project.developer} · {project.region}</span>
                 </div>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
                   {project.name}
-                  <span className="block text-lg sm:text-2xl font-medium text-[#C17D47] mt-1.5">
+                  <span className="block text-lg sm:text-2xl font-semibold text-[#A86530] mt-1.5">
                     Jar Realty Multi-Project Sales Operating System
                   </span>
                 </h1>
-                <p className="text-sm opacity-80 leading-relaxed max-w-xl">{project.description}</p>
+                <p className={`text-sm font-medium leading-relaxed max-w-xl ${isDark ? 'text-slate-100' : 'text-[#1B2A38]'}`}>
+                  {project.description}
+                </p>
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
                   <button
                     type="button"
@@ -426,58 +435,12 @@ export default function App() {
           </div>
         )}
 
-        {(nav === 'masterplan' || nav === 'floorplans' || nav === 'unitplans' || nav === 'specs') && (
-          <div className="rounded-2xl bg-white border border-[#E7DEC8] p-6 space-y-5">
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-widest text-[#C17D47]">
-                {project.developer} · {project.name}
-              </div>
-              <h2 className="text-2xl font-bold text-[#1B2A38] mt-1">
-                {nav === 'masterplan'
-                  ? 'Master Plan & Community Layout'
-                  : nav === 'specs'
-                  ? 'Architectural & Finishing Specifications'
-                  : 'Floor Plans & Residence Layouts'}
-              </h2>
-            </div>
+        {(nav === 'masterplan' || nav === 'floorplans' || nav === 'unitplans' || nav === 'gallery' || nav === 'specs') && (
+          <JarVisualShowcase mode={nav} project={project} currency={currency} />
+        )}
 
-            {nav === 'masterplan' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {project.masterPlanNotes.map((note, idx) => (
-                  <div key={idx} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 text-sm text-[#1B2A38]">
-                    <div className="text-xs font-mono-num font-bold text-[#C17D47] mb-1">0{idx + 1}</div>
-                    {note}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {(nav === 'floorplans' || nav === 'unitplans') && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {project.floorPlanTypes.map((fp) => (
-                  <div key={fp.title} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 space-y-1.5">
-                    <div className="font-bold text-[#1B2A38]">{fp.title}</div>
-                    <div className="text-xs font-mono-num text-[#C17D47] font-bold">{fp.area}</div>
-                    <div className="text-xs text-slate-600">{fp.layout}</div>
-                    <div className="text-xs font-mono-num font-bold pt-2 text-[#1B2A38]">
-                      From {formatMoney(fp.startingEGP, currency)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {nav === 'specs' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {project.finishingSpecs.map((spec) => (
-                  <div key={spec.category} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#C17D47]">{spec.category}</div>
-                    <div className="text-sm text-[#1B2A38] mt-1">{spec.detail}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+        {nav === 'crm' && (
+          <JarCrmOffersView project={project} unit={selectedUnit} currency={currency} />
         )}
         {nav === 'leads' && (
           <JarLeadCaptureView project={project} unit={selectedUnit} currency={currency} />
