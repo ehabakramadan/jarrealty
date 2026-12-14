@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "jar-sos",
+    "site": "jarrealty",
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
