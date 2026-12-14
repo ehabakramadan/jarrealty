@@ -238,18 +238,18 @@ export default function App() {
                 className="absolute inset-0 w-full h-full object-cover opacity-100 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0F1B26]/82 via-[#0F1B26]/45 to-[#0F1B26]/12" />
-              <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="relative p-6 sm:p-8 min-h-[296px] sm:min-h-[320px] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F1B26]/85 backdrop-blur-sm border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
                   <span>{project.developer} · {project.region}</span>
                 </div>
                 <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
                   {project.name}
-                  <span className="block text-lg sm:text-2xl font-semibold text-[#E8B886] mt-1.5">
+                  <span className="block text-lg sm:text-2xl font-sans font-semibold text-[#E8B886] mt-1.5">
                     Jar Realty Multi-Project Sales Operating System
                   </span>
                 </h1>
-                <p className="text-sm font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs">
+                <p className="text-sm sm:text-[15px] font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
