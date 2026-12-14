@@ -23,6 +23,7 @@ interface JarSocialStudioProps {
   currency: CurrencyCode;
 }
 
+type StudioMode = 'projects' | 'brand' | 'playbook';
 type Channel = 'instagram' | 'facebook' | 'story' | 'reel' | 'whatsapp' | 'linkedin';
 type CardDesign = 'split' | 'glass' | 'gallery' | 'sunlit';
 type TemplateKey =
@@ -32,6 +33,141 @@ type TemplateKey =
   | 'resale_deal'
   | 'weekend_tour'
   | 'launch_teaser';
+
+type BrandCampaignKey =
+  | 'brand_launch'
+  | 'ai_os_power'
+  | 'multi_dev'
+  | 'instant_dossiers'
+  | 'resale_desk'
+  | 'private_concierge';
+
+const BRAND_CAMPAIGNS: Array<{
+  id: BrandCampaignKey;
+  label: string;
+  kicker: string;
+  headline: string;
+  subline: string;
+  bullets: string[];
+  cta: string;
+}> = [
+  {
+    id: 'brand_launch',
+    label: 'Brand Launch',
+    kicker: 'JAR REALTY · COMMUNITIES, CURATED.',
+    headline: 'A New Standard in Curated Real Estate Advisory',
+    subline: 'Hand-picked coastal & urban communities across Egypt’s most trusted Tier-1 developers.',
+    bullets: [
+      'Direct partnerships with Selena Development, Emaar Misr, Orascom & Ora',
+      'Data-backed unit selection, floor-plan clarity & transparent pricing',
+      'Powered by SOS — our proprietary AI Sales Operating System',
+    ],
+    cta: 'DM "JAR" or visit jarrealty.web.app for a private portfolio consultation.',
+  },
+  {
+    id: 'ai_os_power',
+    label: 'SOS AI Operating System',
+    kicker: 'POWERED BY SOS · AI SALES OS',
+    headline: 'Real Estate Advisory, Running on AI Speed',
+    subline: 'Zero guesswork. Live inventory, multi-currency pricing & custom payment plans in real time.',
+    bullets: [
+      'Live EGP / USD / EUR / GBP pricing & instant installment calculators',
+      '60-second co-branded proposals, unit data sheets & payment schedules',
+      'Full CRM tracking, ROI yield studies & verified secondary resale desk',
+    ],
+    cta: 'Experience instant, transparent property advisory at jarrealty.web.app.',
+  },
+  {
+    id: 'multi_dev',
+    label: 'Multi-Developer Portfolio',
+    kicker: 'ONE ADVISORY DESK · TIER-1 DEVELOPERS',
+    headline: 'Red Sea, North Coast & Cairo — Curated Under One Roof',
+    subline: 'Compare Veranda Sahl Hasheesh, Marassi, O West & ZED East side-by-side with objective advice.',
+    bullets: [
+      'Unbiased side-by-side unit, view, BUA & delivery comparisons',
+      'Authorized brokerage partner with official co-branded documentation',
+      'Tailored shortlists built around your budget, yield target & timeline',
+    ],
+    cta: 'Message us your target budget & region — receive 3 curated options today.',
+  },
+  {
+    id: 'instant_dossiers',
+    label: 'Instant Co-Branded Dossiers',
+    kicker: 'INSTANT CLIENT INTELLIGENCE',
+    headline: 'Every Floor Plan, Spec & Payment Schedule in 60 Seconds',
+    subline: 'No more chasing brokers for outdated PDFs or missing finishing specifications.',
+    bullets: [
+      'Official co-branded Unit Data Sheets & Payment Schedules',
+      'High-resolution 2-per-row Floor Plans & Architectural Unit Plans',
+      'Complete bilingual English & Arabic Turnkey Finishing Specifications',
+    ],
+    cta: 'Comment "DOSSIER" to receive a live sample pack on WhatsApp.',
+  },
+  {
+    id: 'resale_desk',
+    label: 'Verified Resale Desk',
+    kicker: 'SECONDARY MARKET ADVISORY',
+    headline: 'Below-Market Resale Units With Verified Developer Clearance',
+    subline: 'Unlock instant equity savings on ready and near-delivery residences.',
+    bullets: [
+      'Full cash-to-seller + assumed developer installment breakdown',
+      'Original SPA verification & zero-arrears financial clearance check',
+      'Guided formal assignment & NOC transfer at developer HQ',
+    ],
+    cta: 'DM "RESALE" for this week’s verified below-market opportunities.',
+  },
+  {
+    id: 'private_concierge',
+    label: 'Private Client Concierge',
+    kicker: 'BESPOKE ACQUISITION SERVICE',
+    headline: 'From First Shortlist to Keys in Hand',
+    subline: 'Dedicated private tours, remote video walk-throughs & legal transfer coordination for local and international buyers.',
+    bullets: [
+      'Private site visits in Sahl Hasheesh, North Coast & Greater Cairo',
+      'Multi-currency guidance for GCC, European & Egyptian diaspora buyers',
+      'Dedicated post-sale milestone & handover support',
+    ],
+    cta: 'Book your private consultation via WhatsApp or jarrealty.web.app.',
+  },
+];
+
+const MARKETING_24_7_PLAN = {
+  audiences: [
+    {
+      name: 'Cairo & Alex HNWIs / End-Users',
+      channels: 'Instagram, Facebook, WhatsApp',
+      peakTimes: '12:30–14:30 & 20:00–23:00 EET',
+      angle: 'Curated lifestyle, flexible down payments, private weekend tours & instant dossiers.',
+    },
+    {
+      name: 'GCC & Egyptian Expats (UAE, KSA, Kuwait)',
+      channels: 'Instagram Reels, LinkedIn, WhatsApp',
+      peakTimes: '19:00–23:00 GST (17:00–21:00 EET)',
+      angle: 'Multi-currency USD/EUR value, remote video tours, SOS AI transparency & resale equity.',
+    },
+    {
+      name: 'European Red Sea Buyers (DE, UK, CZ, PL)',
+      channels: 'Instagram, Facebook, LinkedIn',
+      peakTimes: '18:00–21:30 CET',
+      angle: 'Veranda Sahl Hasheesh year-round sun, turnkey finishing specs & rental yield ROI.',
+    },
+    {
+      name: 'Investors & Family Offices',
+      channels: 'LinkedIn, Direct WhatsApp Briefs',
+      peakTimes: 'Tue–Thu 09:00–11:30 & Sun 19:00 EET',
+      angle: 'SOS AI operating edge, below-market resale dossiers & side-by-side developer comparison.',
+    },
+  ],
+  weeklyCadence: [
+    { day: 'Sunday', slot: '13:00 & 20:30 EET', pillar: 'Brand & SOS AI Authority', format: 'LinkedIn + IG Carousel', topic: 'How JAR REALTY uses SOS AI OS to deliver live pricing & 60-second co-branded dossiers.' },
+    { day: 'Monday', slot: '14:00 & 21:00 EET', pillar: 'Featured Community Spotlight', format: 'IG Post + FB Post + Story', topic: 'Veranda Sahl Hasheesh or Marassi featured residence with floor plan & payment schedule.' },
+    { day: 'Tuesday', slot: '11:00 & 20:00 EET', pillar: 'Investor ROI & Yield Proof', format: 'LinkedIn + WhatsApp Broadcast', topic: 'Red Sea vs North Coast rental yield & capital appreciation breakdown.' },
+    { day: 'Wednesday', slot: '19:30 EET', pillar: 'Verified Secondary / Resale Deal', format: 'IG Story Sequence + Reel', topic: 'Below-market resale spotlight showing instant equity savings & developer NOC protocol.' },
+    { day: 'Thursday', slot: '15:00 & 21:30 EET', pillar: 'Weekend Private Tour Push', format: 'IG Reel + FB + WhatsApp CTA', topic: 'Book your private Friday/Saturday site visit across Sahl Hasheesh, North Coast or Cairo.' },
+    { day: 'Friday', slot: '16:00 EET', pillar: 'Lifestyle & Architecture', format: 'Sunlit Minimal Photo + Story Poll', topic: 'Turquoise lagoons, coastal architecture & interactive "Which view?" poll sticker.' },
+    { day: 'Saturday', slot: '13:00 & 20:00 EET', pillar: 'Multi-Developer Comparison & Q&A', format: 'IG Carousel + LinkedIn Summary', topic: 'Compare 3 curated units side-by-side by budget, delivery & payment plan.' },
+  ],
+};
 
 const READY_TEMPLATES: Array<{ id: TemplateKey; label: string; hook: string }> = [
   { id: 'lagoon_lifestyle', label: 'Lagoon Lifestyle', hook: 'Wake up to turquoise lagoons & private coastal calm.' },
@@ -104,6 +240,8 @@ function drawRoundedRect(
 }
 
 export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit, currency }) => {
+  const [studioMode, setStudioMode] = useState<StudioMode>('brand');
+  const [brandCampaign, setBrandCampaign] = useState<BrandCampaignKey>('ai_os_power');
   const [channel, setChannel] = useState<Channel>('instagram');
   const [template, setTemplate] = useState<TemplateKey>('lagoon_lifestyle');
   const [variation, setVariation] = useState<number>(0);
@@ -127,6 +265,140 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
   const price = formatMoney(unit.priceEGP, currency);
   const dp = formatMoney(Math.round(unit.priceEGP * (unit.downPaymentPct / 100)), currency);
   const activeTpl = READY_TEMPLATES.find((t) => t.id === template) || READY_TEMPLATES[0];
+  const activeBrand = BRAND_CAMPAIGNS.find((b) => b.id === brandCampaign) || BRAND_CAMPAIGNS[0];
+
+  const downloadBrandCardPng = () => {
+    const isStory = cardRatio === 'story';
+    const W = 1080;
+    const H = isStory ? 1920 : 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Deep luxury navy canvas with subtle bronze accent rules
+    ctx.fillStyle = '#111C27';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm radial glow top-right
+    const glow = ctx.createRadialGradient(W * 0.85, H * 0.15, 20, W * 0.85, H * 0.15, 520);
+    glow.addColorStop(0, 'rgba(193,125,71,0.22)');
+    glow.addColorStop(1, 'rgba(17,28,39,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer bronze hairline frame
+    ctx.strokeStyle = 'rgba(193,125,71,0.35)';
+    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 28);
+    ctx.stroke();
+
+    // Top Split-Weight Monolith Wordmark
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 52px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('JAR', 92, 140);
+    ctx.fillStyle = '#E0A472';
+    ctx.font = '200 46px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('REALTY', 210, 140);
+    ctx.fillStyle = '#C17D47';
+    ctx.fillRect(92, 160, 48, 3.5);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('COMMUNITIES, CURATED.', 156, 168);
+
+    // Kicker pill
+    const ky = isStory ? 340 : 250;
+    drawRoundedRect(ctx, 92, ky, Math.min(W - 184, activeBrand.kicker.length * 14 + 64), 48, 24);
+    ctx.fillStyle = 'rgba(193,125,71,0.18)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(224,164,114,0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#F5DEC9';
+    ctx.font = '700 20px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(activeBrand.kicker, 120, ky + 31);
+
+    // Headline (wrapped cleanly)
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    const words = activeBrand.headline.split(' ');
+    let line = '';
+    let y = ky + 130;
+    const maxW = W - 184;
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, 92, y);
+        line = w;
+        y += 70;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 92, y);
+      y += 48;
+    }
+
+    // Subline
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '400 28px -apple-system, BlinkMacSystemFont, sans-serif';
+    const subWords = activeBrand.subline.split(' ');
+    line = '';
+    y += 18;
+    for (const w of subWords) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, 92, y);
+        line = w;
+        y += 40;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 92, y);
+      y += 56;
+    }
+
+    // Feature cards
+    activeBrand.bullets.forEach((b) => {
+      drawRoundedRect(ctx, 92, y, W - 184, 72, 16);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fill();
+      ctx.fillStyle = '#C17D47';
+      ctx.beginPath();
+      ctx.arc(124, y + 36, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(b.slice(0, 62), 148, y + 44);
+      y += 90;
+    });
+
+    // Bottom footer bar
+    ctx.strokeStyle = 'rgba(193,125,71,0.5)';
+    ctx.beginPath();
+    ctx.moveTo(92, H - 140);
+    ctx.lineTo(W - 92, H - 140);
+    ctx.stroke();
+
+    ctx.fillStyle = '#E0A472';
+    ctx.font = '700 24px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('jarrealty.web.app', 92, H - 92);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 20px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('POWERED BY SOS · AI OS', W - 92, H - 92);
+    ctx.textAlign = 'left';
+
+    const link = document.createElement('a');
+    link.download = `JAR_Realty_${activeBrand.id}_${cardRatio}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
 
   const downloadCardPng = () => {
     const isStory = cardRatio === 'story';
@@ -425,47 +697,316 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
     return `✨ ${activeHook}\n\n📍 ${project.name} by ${project.developer} (${project.location})\n🏡 Unit ${unit.unitNo}: ${unit.unitType} · ${unit.buaSqm} m² · ${unit.view}\n💎 ${price} · ${unit.downPaymentPct}% Down · ${unit.installmentYears} Years\n\nDM "${unit.unitNo}" for the co-branded JAR REALTY proposal & floor plan.\n\nJAR REALTY — Communities, curated.\n#JarRealty #CommunitiesCurated #${project.name.replace(/\s+/g, '')}`;
   };
 
-  const output = generateCopy();
+  const generateBrandCopy = (): string => {
+    const b = activeBrand;
+    const bulletLines = b.bullets.map((x) => `• ${x}`).join('\n');
+    if (channel === 'linkedin') {
+      return `${b.headline}\n\n${b.subline}\n\nAt Jar Realty, we combine curated multi-developer access with SOS — our AI Sales Operating System:\n${bulletLines}\n\n${b.cta}\n\n#JarRealty #CommunitiesCurated #PropTech #EgyptRealEstate #PoweredBySOS`;
+    }
+    if (channel === 'whatsapp') {
+      return `*${b.headline}*\n\n${b.subline}\n\n${bulletLines}\n\n${b.cta}\n\n_Jar Realty · Communities, curated. · Powered by SOS_`;
+    }
+    if (channel === 'story') {
+      return `📱 9:16 BRAND STORY SEQUENCE (${b.label})\n\n[SLIDE 1]\n${b.kicker}\nHeadline: ${b.headline}\n\n[SLIDE 2]\n${bulletLines}\n\n[SLIDE 3 — CTA STICKER]\n${b.cta}\nLink Sticker: jarrealty.web.app`;
+    }
+    if (channel === 'reel') {
+      return `🎬 15-SECOND BRAND REEL SCRIPT — ${b.label}\n\n[0:00–0:03 HOOK]\nOn-screen: "${b.headline}"\n\n[0:03–0:11 VALUE]\n${bulletLines}\n\n[0:11–0:15 END CARD]\nJAR REALTY — Communities, curated. · Powered by SOS\nCTA: ${b.cta}`;
+    }
+    return `✨ ${b.headline}\n\n${b.subline}\n\n${bulletLines}\n\n👉 ${b.cta}\n\nJar Realty — Communities, curated. · Powered by SOS\n#JarRealty #CommunitiesCurated #EgyptRealEstate #RedSeaRealEstate #NorthCoastEgypt`;
+  };
+
+  const output = studioMode === 'brand' ? generateBrandCopy() : generateCopy();
 
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-white border border-[#E7DEC8] p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B2A38] text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5 text-[#E0A472]" />
-            <span>JAR REALTY · AI Social &amp; Campaign Studio</span>
+      <div className="rounded-3xl bg-white border border-[#E7DEC8] p-6 shadow-xs flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B2A38] text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5 text-[#E0A472]" />
+              <span>JAR REALTY · AI Social &amp; Campaign Studio</span>
+            </div>
+            <h2 className="text-2xl font-bold text-[#1B2A38] mt-2">
+              {studioMode === 'brand'
+                ? 'JAR REALTY Corporate & AI OS Campaigns'
+                : studioMode === 'playbook'
+                ? '24/7 JAR REALTY Marketing Playbook'
+                : 'Bright Photo-Forward Unit Cards & Social Posts'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              {studioMode === 'brand'
+                ? 'Dedicated company posts highlighting JAR REALTY, SOS AI Operating System, curated multi-developer advisory & verified resale.'
+                : studioMode === 'playbook'
+                ? 'Always-on weekly schedule: who to target, what to publish, and peak Cairo, GCC & European posting windows.'
+                : `4 crisp photo-visible layouts for ${project.name} (${unit.unitNo}) ready for Instagram, Facebook, Stories & WhatsApp.`}
+            </p>
           </div>
-          <h2 className="text-2xl font-bold text-[#1B2A38] mt-2">
-            Bright Photo-Forward Unit Cards &amp; Social Posts
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Zero dark image filters — 4 crisp photo-visible layouts for <strong>{project.name}</strong> ({unit.unitNo}) ready for Instagram, Facebook, Stories &amp; WhatsApp.
-          </p>
+
+          <div className="flex flex-wrap gap-2 shrink-0">
+            {studioMode !== 'playbook' && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setVariation((v) => v + 1)}
+                  className="px-3.5 py-2.5 rounded-xl bg-[#1B2A38] hover:bg-[#25384a] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5 text-[#E0A472]" /> Regenerate Angle
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(output);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1800);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  <span>{copied ? 'Copied!' : 'Copy Post'}</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setVariation((v) => v + 1)}
-            className="px-3.5 py-2.5 rounded-xl bg-[#1B2A38] hover:bg-[#25384a] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5 text-[#E0A472]" /> Regenerate Angle
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(output);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1800);
-            }}
-            className="px-4 py-2.5 rounded-xl bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            <span>{copied ? 'Copied!' : 'Copy Post'}</span>
-          </button>
+        {/* Studio Mode Switcher */}
+        <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E7DEC8]/70">
+          {(
+            [
+              { id: 'brand' as StudioMode, label: 'JAR REALTY · Brand & AI OS' },
+              { id: 'projects' as StudioMode, label: 'Projects & Units Studio' },
+              { id: 'playbook' as StudioMode, label: '24/7 Marketing Playbook' },
+            ]
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStudioMode(tab.id)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
+                studioMode === tab.id
+                  ? 'bg-[#1B2A38] text-[#F5DEC9] border-[#1B2A38]'
+                  : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8] hover:border-[#C17D47]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
+      {studioMode === 'playbook' ? (
+        <div className="space-y-5">
+          {/* Target Audiences */}
+          <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#C17D47]">
+              1. Who to Target &amp; Peak Windows (Cairo · GCC · Europe)
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MARKETING_24_7_PLAN.audiences.map((a) => (
+                <div key={a.name} className="rounded-xl bg-[#FAF7F2] border border-[#E7DEC8] p-4 space-y-1.5">
+                  <div className="font-bold text-sm text-[#1B2A38]">{a.name}</div>
+                  <div className="text-[11px] font-semibold text-[#C17D47]">
+                    {a.channels} · Best Time: {a.peakTimes}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{a.angle}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 7-Day Always-On Cadence */}
+          <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#C17D47]">
+              2. 7-Day Always-On Content Calendar (What to Post &amp; When)
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[#E7DEC8] text-[10px] uppercase tracking-wider text-slate-500">
+                    <th className="py-2.5 px-3">Day</th>
+                    <th className="py-2.5 px-3">Posting Window</th>
+                    <th className="py-2.5 px-3">Pillar</th>
+                    <th className="py-2.5 px-3">Format</th>
+                    <th className="py-2.5 px-3">Post Topic &amp; Angle</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F2ECE0]">
+                  {MARKETING_24_7_PLAN.weeklyCadence.map((row) => (
+                    <tr key={row.day}>
+                      <td className="py-2.5 px-3 font-bold text-[#1B2A38] whitespace-nowrap">{row.day}</td>
+                      <td className="py-2.5 px-3 font-mono-num text-[#C17D47] whitespace-nowrap">{row.slot}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[#1B2A38]">{row.pillar}</td>
+                      <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">{row.format}</td>
+                      <td className="py-2.5 px-3 text-slate-700">{row.topic}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      ) : studioMode === 'brand' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left Controls for Brand Mode */}
+          <div className="lg:col-span-4 rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Channel Format</div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: 'instagram' as Channel, label: 'Instagram Post', icon: Instagram },
+                  { id: 'facebook' as Channel, label: 'Facebook Post', icon: Facebook },
+                  { id: 'story' as Channel, label: 'IG & FB Story', icon: Smartphone },
+                  { id: 'reel' as Channel, label: 'Reel Script', icon: Video },
+                  { id: 'whatsapp' as Channel, label: 'WhatsApp', icon: MessageCircle },
+                  { id: 'linkedin' as Channel, label: 'LinkedIn', icon: Linkedin },
+                ].map((c) => {
+                  const Icon = c.icon;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        setChannel(c.id);
+                        setCardRatio(c.id === 'story' || c.id === 'reel' ? 'story' : 'square');
+                      }}
+                      className={`p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer ${
+                        channel === c.id
+                          ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
+                          : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8]'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5 text-[#C17D47] shrink-0" />
+                      <span className="truncate">{c.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Company &amp; AI OS Campaigns
+              </div>
+              <div className="space-y-1.5">
+                {BRAND_CAMPAIGNS.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setBrandCampaign(b.id)}
+                    className={`w-full p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
+                      brandCampaign === b.id
+                        ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
+                        : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8] hover:border-[#C17D47]'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">{b.label}</div>
+                    <div className={`text-[10px] mt-0.5 truncate ${brandCampaign === b.id ? 'text-[#F5DEC9]' : 'text-slate-500'}`}>
+                      {b.headline}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Preview & Copy for Brand Mode */}
+          <div className="lg:col-span-8 space-y-5">
+            <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C17D47]">
+                  <Image className="w-4 h-4" /> JAR REALTY BRAND CARD · {cardRatio === 'story' ? '9:16' : '1:1'}
+                </div>
+                <div className="flex items-center gap-2">
+                  {(['square', 'story'] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setCardRatio(r)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border ${
+                        cardRatio === r
+                          ? 'bg-[#1B2A38] text-white border-[#1B2A38]'
+                          : 'bg-[#FAF7F2] text-[#1B2A38] border-[#E7DEC8]'
+                      }`}
+                    >
+                      {r === 'square' ? '1:1 Feed' : '9:16 Story'}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={downloadBrandCardPng}
+                    className="px-3.5 py-1.5 rounded-lg bg-[#C17D47] hover:bg-[#a96937] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Download Brand PNG
+                  </button>
+                </div>
+              </div>
+
+              {/* Live Brand Card Preview */}
+              <div className="rounded-2xl bg-[#111C27] text-white border border-[#C17D47]/40 p-6 sm:p-8 space-y-5">
+                <div>
+                  <div className="inline-flex items-baseline gap-2 leading-none">
+                    <span className="text-2xl font-extrabold tracking-[0.14em] text-white">JAR</span>
+                    <span className="text-xl font-extralight tracking-[0.2em] text-[#E0A472]">REALTY</span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <span className="w-7 h-[1.5px] bg-[#C17D47] inline-block" />
+                    <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400">
+                      Communities, curated.
+                    </span>
+                  </div>
+                </div>
+
+                <div className="inline-block px-3 py-1 rounded-full bg-[#C17D47]/20 border border-[#E0A472]/40 text-[10px] font-bold uppercase tracking-widest text-[#F5DEC9]">
+                  {activeBrand.kicker}
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">{activeBrand.headline}</h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">{activeBrand.subline}</p>
+                </div>
+
+                <div className="space-y-2">
+                  {activeBrand.bullets.map((b, i) => (
+                    <div key={i} className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs text-slate-100 flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-[#C17D47] shrink-0" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-3 border-t border-[#C17D47]/40 flex items-center justify-between text-xs">
+                  <span className="font-bold text-[#E0A472]">jarrealty.web.app</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                    Powered by SOS · AI OS
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C17D47]">
+                  Ready-to-Publish {channel.toUpperCase()} Copy
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(output);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1800);
+                  }}
+                  className="px-3 py-1 rounded-lg bg-[#FAF7F2] border border-[#E7DEC8] text-xs font-bold text-[#1B2A38] cursor-pointer"
+                >
+                  {copied ? 'Copied!' : 'Copy Text'}
+                </button>
+              </div>
+              <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-[#1B2A38] bg-[#FAF7F2] border border-[#E7DEC8] rounded-xl p-4 leading-relaxed">
+                {output}
+              </pre>
+            </div>
+          </div>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Controls */}
         <div className="lg:col-span-4 rounded-2xl bg-white border border-[#E7DEC8] p-5 space-y-4">
@@ -798,6 +1339,7 @@ export const JarSocialStudio: React.FC<JarSocialStudioProps> = ({ project, unit,
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 };
