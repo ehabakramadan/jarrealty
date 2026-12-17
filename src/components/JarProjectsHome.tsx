@@ -58,9 +58,26 @@ const JarProjectsGridInner: React.FC<ThemeProps & { onOpen: (id: string) => void
   onOpen,
 }) => {
   const [typeFilter, setTypeFilter] = useState<'All' | JarPropertyType>('All');
+  const [country, setCountry] = useState('All');
+  const [city, setCity] = useState('All');
+  const countries = Array.from(new Set(JAR_PROJECTS.map((p) => p.country))).sort();
+  const cities = Array.from(
+    new Set(
+      JAR_PROJECTS.filter((p) => country === 'All' || p.country === country).map((p) => p.city)
+    )
+  ).sort();
   const visible = JAR_PROJECTS.filter(
-    (p) => typeFilter === 'All' || p.propertyTypes.includes(typeFilter)
+    (p) =>
+      (typeFilter === 'All' || p.propertyTypes.includes(typeFilter)) &&
+      (country === 'All' || p.country === country) &&
+      (city === 'All' || p.city === city)
   );
+  const filtersActive = typeFilter !== 'All' || country !== 'All' || city !== 'All';
+  const selectCls = `px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+    isDark
+      ? 'bg-[#1B2A38] border-white/20 text-slate-100'
+      : 'bg-white border-[#DFD1BE] text-[#526575]'
+  }`;
   return (
   <div className="space-y-6">
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Property type">
@@ -84,10 +101,55 @@ const JarProjectsGridInner: React.FC<ThemeProps & { onOpen: (id: string) => void
           </button>
         );
       })}
+      <span className={`mx-1 h-5 w-px ${isDark ? 'bg-white/20' : 'bg-[#DFD1BE]'}`} aria-hidden />
+      <select
+        aria-label="Country"
+        value={country}
+        onChange={(e) => {
+          setCountry(e.target.value);
+          setCity('All');
+        }}
+        className={selectCls}
+      >
+        <option value="All">All countries</option>
+        {countries.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+      <select
+        aria-label="City"
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+        className={selectCls}
+      >
+        <option value="All">All cities</option>
+        {cities.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+      {filtersActive && (
+        <button
+          type="button"
+          onClick={() => {
+            setTypeFilter('All');
+            setCountry('All');
+            setCity('All');
+          }}
+          className={`px-3 py-1.5 text-xs font-semibold cursor-pointer underline-offset-2 hover:underline ${
+            isDark ? 'text-[#E0A472]' : 'text-[#9E6435]'
+          }`}
+        >
+          Clear
+        </button>
+      )}
     </div>
     {visible.length === 0 && (
       <p className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
-        No {typeFilter.toLowerCase()} projects yet.
+        No projects match these filters.
       </p>
     )}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
