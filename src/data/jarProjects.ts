@@ -30,8 +30,11 @@ export interface JarUnit {
   view: string;
 }
 
+export type JarPropertyType = 'Residential' | 'Commercial';
+
 export interface JarProject {
   id: string;
+  propertyTypes: JarPropertyType[];
   name: string;
   developer: string;
   developerFounded: string;
@@ -52,6 +55,7 @@ export interface JarProject {
 export const JAR_PROJECTS: JarProject[] = [
   {
     id: 'veranda-sahl-hasheesh',
+    propertyTypes: ['Residential'],
     name: 'Veranda Sahl Hasheesh',
     developer: 'Selena Development',
     developerFounded: 'Red Sea Boutique Resort Developer',
@@ -89,6 +93,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'marassi-north-coast',
+    propertyTypes: ['Residential'],
     name: 'Marassi',
     developer: 'Emaar Misr',
     developerFounded: 'Established in Egypt 2005 · EGX Listed',
@@ -124,6 +129,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'mivida-emaar',
+    propertyTypes: ['Residential', 'Commercial'],
     name: 'Mivida',
     developer: 'Emaar Misr',
     developerFounded: 'Established in Egypt 2005 · EGX Listed',
@@ -159,6 +165,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'zed-east-ora',
+    propertyTypes: ['Residential', 'Commercial'],
     name: 'ZED East',
     developer: 'Ora Developers',
     developerFounded: 'Founded by Eng. Naguib Sawiris · Global Portfolio',
@@ -191,6 +198,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'hacienda-bay-palm-hills',
+    propertyTypes: ['Residential'],
     name: 'Hacienda Bay',
     developer: 'Palm Hills Developments',
     developerFounded: 'Founded 1997 · EGX Listed Leader',
@@ -223,6 +231,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'villette-sodic',
+    propertyTypes: ['Residential'],
     name: 'Villette',
     developer: 'SODIC',
     developerFounded: 'Founded 1996 · 28+ Years Track Record',
@@ -255,6 +264,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'swanlake-hassan-allam',
+    propertyTypes: ['Residential'],
     name: 'SwanLake Residences',
     developer: 'Hassan Allam Properties',
     developerFounded: 'Founded 2000 · Hassan Allam Holding Heritage Since 1936',
@@ -287,6 +297,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'ras-el-hekma-mountain-view',
+    propertyTypes: ['Residential'],
     name: 'Mountain View Ras El Hekma',
     developer: 'Mountain View',
     developerFounded: 'Founded 2005 · Dar Al Mimar Group',
@@ -319,6 +330,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'somabay-red-sea',
+    propertyTypes: ['Residential'],
     name: 'Somabay',
     developer: 'Somabay Development',
     developerFounded: 'Abu Soma Development Company · Red Sea Pioneer',
@@ -351,6 +363,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'el-gouna-orascom',
+    propertyTypes: ['Residential'],
     name: 'El Gouna',
     developer: 'Orascom Development',
     developerFounded: 'Founded 1989 · 35+ Years Integrated Town Builder',
@@ -383,6 +396,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'noor-tmg',
+    propertyTypes: ['Residential'],
     name: 'Noor City',
     developer: 'Talaat Moustafa Group',
     developerFounded: 'Founded 1970 · Egypt’s Largest Listed Developer',
@@ -415,6 +429,7 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'il-monte-galala-tatweer',
+    propertyTypes: ['Residential'],
     name: 'Il Monte Galala',
     developer: 'Tatweer Misr',
     developerFounded: 'Founded 2014 · Award-Winning Innovator',

@@ -4,6 +4,7 @@ import {
   CurrencyCode,
   JAR_PROJECTS,
   JarProject,
+  JarPropertyType,
   JarUnit,
   formatMoney,
 } from '../data/jarProjects';
@@ -46,9 +47,51 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
   currency,
   onOpen,
 }) => (
+  <JarProjectsGridInner isDark={isDark} currency={currency} onOpen={onOpen} />
+);
+
+const TYPE_FILTERS: Array<'All' | JarPropertyType> = ['All', 'Residential', 'Commercial'];
+
+const JarProjectsGridInner: React.FC<ThemeProps & { onOpen: (id: string) => void }> = ({
+  isDark,
+  currency,
+  onOpen,
+}) => {
+  const [typeFilter, setTypeFilter] = useState<'All' | JarPropertyType>('All');
+  const visible = JAR_PROJECTS.filter(
+    (p) => typeFilter === 'All' || p.propertyTypes.includes(typeFilter)
+  );
+  return (
   <div className="space-y-6">
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Property type">
+      {TYPE_FILTERS.map((t) => {
+        const active = typeFilter === t;
+        return (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setTypeFilter(t)}
+            aria-pressed={active}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+              active
+                ? 'bg-[#C17D47] border-[#C17D47] text-white'
+                : isDark
+                ? 'border-white/20 text-slate-200 hover:bg-white/10'
+                : 'border-[#DFD1BE] text-[#526575] hover:bg-[#F2EBE0]'
+            }`}
+          >
+            {t}
+          </button>
+        );
+      })}
+    </div>
+    {visible.length === 0 && (
+      <p className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
+        No {typeFilter.toLowerCase()} projects yet.
+      </p>
+    )}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-      {JAR_PROJECTS.map((p) => {
+      {visible.map((p) => {
         const from = Math.min(...p.floorPlanTypes.map((t) => t.startingEGP));
         return (
           <button
@@ -107,7 +150,8 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
       })}
     </div>
   </div>
-);
+  );
+};
 
 export const JarProjectPage: React.FC<
   ThemeProps & { project: JarProject; clientName: string; onBack: () => void }
