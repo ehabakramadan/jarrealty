@@ -30,13 +30,14 @@ export interface JarUnit {
   view: string;
 }
 
-export type JarPropertyType = 'Residential' | 'Commercial';
+export type JarPropertyType = 'Residential' | 'Commercial' | 'Administrative' | 'Retail';
 
 export interface JarProject {
   id: string;
   propertyTypes: JarPropertyType[];
   country: string;
   city: string;
+  area: string;
   name: string;
   developer: string;
   developerFounded: string;
@@ -60,6 +61,7 @@ export const JAR_PROJECTS: JarProject[] = [
     propertyTypes: ['Residential'],
     country: 'Egypt',
     city: 'Hurghada',
+    area: 'Sahl Hasheesh',
     name: 'Veranda Sahl Hasheesh',
     developer: 'Selena Development',
     developerFounded: 'Red Sea Boutique Resort Developer',
@@ -99,7 +101,8 @@ export const JAR_PROJECTS: JarProject[] = [
     id: 'marassi-north-coast',
     propertyTypes: ['Residential'],
     country: 'Egypt',
-    city: 'Sidi Abdel Rahman',
+    city: 'North Coast',
+    area: 'Sidi Abdel Rahman',
     name: 'Marassi',
     developer: 'Emaar Misr',
     developerFounded: 'Established in Egypt 2005 · EGX Listed',
@@ -135,9 +138,10 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'mivida-emaar',
-    propertyTypes: ['Residential', 'Commercial'],
+    propertyTypes: ['Residential', 'Commercial', 'Administrative', 'Retail'],
     country: 'Egypt',
     city: 'New Cairo',
+    area: 'South 90th Street',
     name: 'Mivida',
     developer: 'Emaar Misr',
     developerFounded: 'Established in Egypt 2005 · EGX Listed',
@@ -173,9 +177,10 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'zed-east-ora',
-    propertyTypes: ['Residential', 'Commercial'],
+    propertyTypes: ['Residential', 'Commercial', 'Administrative', 'Retail'],
     country: 'Egypt',
     city: 'New Cairo',
+    area: 'Fifth Settlement',
     name: 'ZED East',
     developer: 'Ora Developers',
     developerFounded: 'Founded by Eng. Naguib Sawiris · Global Portfolio',
@@ -208,9 +213,10 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'hacienda-bay-palm-hills',
-    propertyTypes: ['Residential'],
+    propertyTypes: ['Residential', 'Retail'],
     country: 'Egypt',
-    city: 'Sidi Abdel Rahman',
+    city: 'North Coast',
+    area: 'Sidi Abdel Rahman',
     name: 'Hacienda Bay',
     developer: 'Palm Hills Developments',
     developerFounded: 'Founded 1997 · EGX Listed Leader',
@@ -243,9 +249,10 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'villette-sodic',
-    propertyTypes: ['Residential'],
+    propertyTypes: ['Residential', 'Retail'],
     country: 'Egypt',
     city: 'New Cairo',
+    area: 'Golden Square',
     name: 'Villette',
     developer: 'SODIC',
     developerFounded: 'Founded 1996 · 28+ Years Track Record',
@@ -278,9 +285,10 @@ export const JAR_PROJECTS: JarProject[] = [
   },
   {
     id: 'swanlake-hassan-allam',
-    propertyTypes: ['Residential'],
+    propertyTypes: ['Residential', 'Retail'],
     country: 'Egypt',
     city: 'New Cairo',
+    area: 'First Settlement',
     name: 'SwanLake Residences',
     developer: 'Hassan Allam Properties',
     developerFounded: 'Founded 2000 · Hassan Allam Holding Heritage Since 1936',
@@ -315,7 +323,8 @@ export const JAR_PROJECTS: JarProject[] = [
     id: 'ras-el-hekma-mountain-view',
     propertyTypes: ['Residential'],
     country: 'Egypt',
-    city: 'Ras El Hekma',
+    city: 'North Coast',
+    area: 'Ras El Hekma',
     name: 'Mountain View Ras El Hekma',
     developer: 'Mountain View',
     developerFounded: 'Founded 2005 · Dar Al Mimar Group',
@@ -351,6 +360,7 @@ export const JAR_PROJECTS: JarProject[] = [
     propertyTypes: ['Residential'],
     country: 'Egypt',
     city: 'Hurghada',
+    area: 'Soma Bay Peninsula',
     name: 'Somabay',
     developer: 'Somabay Development',
     developerFounded: 'Abu Soma Development Company · Red Sea Pioneer',
@@ -386,6 +396,7 @@ export const JAR_PROJECTS: JarProject[] = [
     propertyTypes: ['Residential'],
     country: 'Egypt',
     city: 'El Gouna',
+    area: 'El Gouna',
     name: 'El Gouna',
     developer: 'Orascom Development',
     developerFounded: 'Founded 1989 · 35+ Years Integrated Town Builder',
@@ -421,6 +432,7 @@ export const JAR_PROJECTS: JarProject[] = [
     propertyTypes: ['Residential'],
     country: 'Egypt',
     city: 'Cairo',
+    area: 'Capital Gardens',
     name: 'Noor City',
     developer: 'Talaat Moustafa Group',
     developerFounded: 'Founded 1970 · Egypt’s Largest Listed Developer',
@@ -456,6 +468,7 @@ export const JAR_PROJECTS: JarProject[] = [
     propertyTypes: ['Residential'],
     country: 'Egypt',
     city: 'Ain Sokhna',
+    area: 'Galala Mountain',
     name: 'Il Monte Galala',
     developer: 'Tatweer Misr',
     developerFounded: 'Founded 2014 · Award-Winning Innovator',
@@ -487,3 +500,52 @@ export const JAR_PROJECTS: JarProject[] = [
     ],
   },
 ];
+
+
+// ---- Listing helpers for project-grid filters (derived from each project's unit types) ----
+export type JarUnitCategory =
+  | 'Apartment'
+  | 'Studio'
+  | 'Chalet'
+  | 'Townhouse'
+  | 'Twin House'
+  | 'Villa'
+  | 'Penthouse'
+  | 'Loft';
+
+export const JAR_UNIT_CATEGORIES: JarUnitCategory[] = [
+  'Apartment',
+  'Studio',
+  'Chalet',
+  'Townhouse',
+  'Twin House',
+  'Villa',
+  'Penthouse',
+  'Loft',
+];
+
+export function unitCategoryOf(title: string): JarUnitCategory {
+  const t = title.toLowerCase();
+  if (t.includes('studio')) return 'Studio';
+  if (t.includes('penthouse')) return 'Penthouse';
+  if (t.includes('twin')) return 'Twin House';
+  if (t.includes('townhouse')) return 'Townhouse';
+  if (t.includes('chalet')) return 'Chalet';
+  if (t.includes('loft')) return 'Loft';
+  if (t.includes('villa')) return 'Villa';
+  return 'Apartment';
+}
+
+export function bedroomsOf(title: string): number {
+  const t = title.toLowerCase();
+  if (t.includes('studio')) return 0;
+  const m = t.match(/\((\d+)\s*br\)/) || t.match(/(\d+)[\s-]*bedroom/);
+  return m ? Number(m[1]) : 0;
+}
+
+/** Parses "118 – 145 m²" into [118, 145]. */
+export function areaRangeOf(area: string): [number, number] {
+  const nums = (area.match(/\d+/g) || []).map(Number);
+  if (nums.length === 0) return [0, 0];
+  return [nums[0], nums[nums.length - 1]];
+}

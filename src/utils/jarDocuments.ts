@@ -76,6 +76,67 @@ function coBrandedHeader(project: JarProject, docType: string, refNo: string): s
     </div>`;
 }
 
+
+const REGION_DESTINATIONS: Record<string, { blurb: string; pills: string[] }> = {
+  'Red Sea': {
+    blurb:
+      'Egypt’s Red Sea coast pairs warm turquoise water and protected coral reefs with year-round sunshine, a resort lifestyle and strong second-home and rental demand.',
+    pills: ['Year-Round Sunshine', 'Coral Reefs & Diving', 'Beachfront Living', 'Resort Lifestyle', 'Airport Access', 'Rental Demand'],
+  },
+  'North Coast': {
+    blurb:
+      'The Mediterranean North Coast is Egypt’s premier summer destination: white-sand beaches, clear water and a fast-growing portfolio of master-planned seaside communities.',
+    pills: ['Mediterranean Beaches', 'Marina & Promenades', 'Golf & Leisure', 'Summer Lifestyle', 'Highway Access', 'Master-Planned'],
+  },
+  'New Cairo': {
+    blurb:
+      'New Cairo is the capital’s leading growth corridor, with international schools, business districts, shopping and well-established gated communities close to the ring road and airport.',
+    pills: ['Business Districts', 'International Schools', 'Retail & Dining', 'Gated Communities', 'Ring Road Access', 'Green Spaces'],
+  },
+};
+
+function overviewBoxesHtml(project: JarProject): string {
+  const dest = REGION_DESTINATIONS[project.region] || REGION_DESTINATIONS['Red Sea'];
+  const pills = (list: string[]) =>
+    list.map((x) => `<span class="ov-pill">${esc(x)}</span>`).join('');
+  const projectPills = [project.landArea, project.badge.split('·')[0].trim(), project.developer, project.region]
+    .filter(Boolean)
+    .slice(0, 6);
+  return `
+    <div class="ov-grid">
+      <div class="ov-card" style="background:#FAF3EB;border-color:#E7CDB0;">
+        <div class="ov-img" style="background-image:url('${esc(project.heroImage)}');background-position:center bottom;"></div>
+        <div class="ov-body">
+          <div class="ov-tag">The Destination</div>
+          <div class="ov-h">${esc(project.location)}</div>
+          <p class="ov-p">${esc(dest.blurb)}</p>
+          <div class="ov-pills">${pills(dest.pills)}</div>
+        </div>
+      </div>
+      <div class="ov-card" style="background:#F6F8FA;border-color:#D5DEE6;">
+        <div class="ov-img" style="background-image:url('${esc(project.heroImage)}');background-position:center top;"></div>
+        <div class="ov-body">
+          <div class="ov-tag">The Project</div>
+          <div class="ov-h">${esc(project.name)}</div>
+          <p class="ov-p">${esc(project.description)}</p>
+          <div class="ov-pills">${pills(projectPills)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+const OVERVIEW_CSS = `
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  .ov-card{border:1px solid #DFD1BE;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;}
+  .ov-img{height:92px;background-size:cover;border-bottom:1px solid rgba(0,0,0,0.08);}
+  .ov-body{padding:8px 10px 9px;display:flex;flex-direction:column;gap:3px;}
+  .ov-tag{font-size:7.6px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C17D47;}
+  .ov-h{font-size:12.5px;font-weight:700;color:#1B2A38;line-height:1.2;}
+  .ov-p{font-size:8.6px;line-height:1.4;color:#475569;margin:0;}
+  .ov-pills{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;}
+  .ov-pill{font-size:7.4px;font-weight:600;color:#8F5B30;background:#fff;border:1px solid #E7CDB0;border-radius:999px;padding:1.5px 6px;}
+`;
+
 export function openJarUnitDocument(params: {
   project: JarProject;
   unit: JarUnit;
@@ -93,6 +154,8 @@ export function openJarUnitDocument(params: {
   const quarters = Math.max(1, years * 4);
   const quarterlyEGP = Math.round(remEGP / quarters);
   const refNo = `JAR-${unit.unitNo}-${new Date().getFullYear()}`;
+  const isProposal = docType === 'Unit Proposal & Offer';
+  const partLabel = (n: number, base: string) => (isProposal ? `Part ${n} — ${base}` : `${n}. ${base}`);
 
   const rows = [
     { step: '01', label: `Reservation & Contract Down Payment (${dpPct}%)`, timing: 'On Signing', pct: `${dpPct}%`, amt: formatMoney(dpEGP, currency) },
@@ -102,7 +165,7 @@ export function openJarUnitDocument(params: {
 
   const html = `<!doctype html><html><head><meta charset="utf-8" /><title>${esc(docType)} — ${esc(unit.unitNo)}</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-    <style>${baseCss()}</style></head><body>
+    <style>${baseCss()}${isProposal ? OVERVIEW_CSS : ''}</style></head><body>
     <section class="sheet">
       <div>
         ${coBrandedHeader(project, docType, refNo)}
@@ -111,7 +174,8 @@ export function openJarUnitDocument(params: {
             ? `<div class="field" style="margin-bottom:8px;background:#FAF7F2;border-color:#DFD1BE;"><div class="lbl">Prepared Exclusively For</div><div class="val">${esc(params.clientName)}</div></div>`
             : ''
         }
-        <div class="sec">1. Curated Community &amp; Unit Summary</div>
+        ${isProposal ? overviewBoxesHtml(project) : ''}
+        <div class="sec">${esc(partLabel(1, 'Unit Summary'))}</div>
         <div class="grid-4">
           <div class="field"><div class="lbl">Community</div><div class="val">${esc(project.name)}</div></div>
           <div class="field"><div class="lbl">Developer</div><div class="val">${esc(project.developer)}</div></div>
@@ -123,7 +187,7 @@ export function openJarUnitDocument(params: {
           <div class="field" style="background:#FAF3EB;border-color:#C17D47;"><div class="lbl">Total Price</div><div class="val mono" style="color:#8F5B30;">${esc(formatMoney(unit.priceEGP, currency))}</div></div>
         </div>
 
-        <div class="sec">2. Payment Plan Breakdown (${dpPct}% Down · ${years} Years)</div>
+        <div class="sec">${esc(partLabel(2, `Payment Plan Breakdown (${dpPct}% Down · ${years} Years)`))}</div>
         <table>
           <thead><tr><th>#</th><th>Installment Description</th><th>Timing</th><th class="r">%</th><th class="r">Amount (${esc(currency)})</th></tr></thead>
           <tbody>
@@ -136,7 +200,7 @@ export function openJarUnitDocument(params: {
           </tbody>
         </table>
 
-        <div class="sec">3. Community Highlights &amp; Finishing Standards</div>
+        <div class="sec">${esc(partLabel(3, 'Community Highlights & Finishing Standards'))}</div>
         <div class="grid-2">
           <div class="field">
             <div class="lbl">Master Plan Highlights</div>
