@@ -44,9 +44,26 @@ export function openHtmlInSameWindow(title: string, html: string) {
   printBtn.textContent = 'Print / Save PDF';
   printBtn.style.cssText =
     'background:#C17D47;color:#fff;border:0;padding:8px 15px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;';
+  // Opens the browser's native print dialog (Print or "Save as PDF" destination) for the document.
   printBtn.onclick = () => {
-    iframe.contentWindow?.focus();
-    iframe.contentWindow?.print();
+    const win = iframe.contentWindow;
+    if (!win) return;
+    const runPrint = () => {
+      try {
+        win.focus();
+        win.print();
+      } catch {
+        // Fallback: print the whole page with only the document visible.
+        window.print();
+      }
+    };
+    // Make sure fonts/images inside the document finished loading before the dialog opens.
+    const fonts = (win.document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+    if (fonts?.ready) {
+      fonts.ready.then(runPrint, runPrint);
+    } else {
+      runPrint();
+    }
   };
 
   const closeBtn = document.createElement('button');

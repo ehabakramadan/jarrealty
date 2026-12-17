@@ -36,6 +36,7 @@ import {
   JarRoiView,
 } from './components/JarBrokerageTools';
 import { JarCrmOffersView, JarVisualShowcase } from './components/JarShowcaseAndCrm';
+import { JarProjectPage, JarProjectsGrid } from './components/JarProjectsHome';
 
 type NavId =
   | 'dashboard'
@@ -53,7 +54,7 @@ type NavId =
   | 'benchmark';
 
 const NAV_ITEMS: Array<{ id: NavId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'dashboard', label: 'Command', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Projects', icon: LayoutDashboard },
   { id: 'inventory', label: 'Live Inventory', icon: Building2 },
   { id: 'masterplan', label: 'Master Plans', icon: Map },
   { id: 'floorplans', label: 'Floor Plans', icon: Layers },
@@ -73,7 +74,8 @@ export default function App() {
   const [nav, setNav] = useState<NavId>('dashboard');
   const [currency, setCurrency] = useState<CurrencyCode>('EGP');
   const [isDark, setIsDark] = useState(false);
-  const [clientName, setClientName] = useState('');
+  const [clientName] = useState('');
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null);
 
   const project = JAR_PROJECTS.find((p) => p.id === projectId) || JAR_PROJECTS[0];
   const [selectedUnitNo, setSelectedUnitNo] = useState(project.units[0].unitNo);
@@ -105,7 +107,10 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => setNav('dashboard')}
+                onClick={() => {
+                  setNav('dashboard');
+                  setOpenProjectId(null);
+                }}
                 className="text-left cursor-pointer shrink-0 py-0.5"
               >
                 <div className="inline-flex items-baseline gap-1.5 leading-none">
@@ -136,29 +141,6 @@ export default function App() {
                 </div>
               </button>
 
-              {/* Multi-Project Switcher */}
-              <select
-                aria-label="Select Project"
-                value={projectId}
-                onChange={(e) => {
-                  const next = JAR_PROJECTS.find((p) => p.id === e.target.value) || JAR_PROJECTS[0];
-                  setProjectId(next.id);
-                  setSelectedUnitNo(next.units[0].unitNo);
-                  setDpPct(next.units[0].downPaymentPct);
-                  setYears(next.units[0].installmentYears);
-                }}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${
-                  isDark
-                    ? 'bg-[#1B2A38] border-[#C17D47]/40 text-white'
-                    : 'bg-[#FAF7F2] border-[#DFD1BE] text-[#1B2A38]'
-                }`}
-              >
-                {JAR_PROJECTS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} — {p.developer}
-                  </option>
-                ))}
-              </select>
             </div>
 
             {/* Right Executive Actions: Currency + Theme Toggle only */}
@@ -209,7 +191,10 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setNav(item.id)}
+                  onClick={() => {
+                    setNav(item.id);
+                    if (item.id === 'dashboard') setOpenProjectId(null);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     active
                       ? 'bg-[#C17D47]/15 text-[#C17D47] border border-[#C17D47]/35'
@@ -228,224 +213,29 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {nav === 'dashboard' && (
-          <>
-            {/* Hero Banner with Rich Full-Color Dynamic Project Image */}
-            <section className="relative rounded-3xl overflow-hidden border border-[#1B2A38]/20 bg-[#0F1B26] text-white shadow-lg">
-              <img
-                src={project.heroImage}
-                alt={project.name}
-                className="absolute inset-0 w-full h-full object-cover opacity-100 transition-all duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F1B26]/82 via-[#0F1B26]/45 to-[#0F1B26]/12" />
-              <div className="relative p-6 sm:p-8 min-h-[296px] sm:min-h-[320px] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-2xl space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F1B26]/85 backdrop-blur-sm border border-[#C17D47]/70 text-[#F5DEC9] text-[11px] font-bold uppercase tracking-widest shadow-sm">
-                  <span>{project.developer} · {project.region}</span>
-                </div>
-                <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
-                  {project.name}
-                  <span className="block text-lg sm:text-2xl font-sans font-semibold text-[#E8B886] mt-1.5">
-                    Jar Realty Multi-Project Sales Operating System
-                  </span>
-                </h1>
-                <p className="text-sm sm:text-[15px] font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs line-clamp-3">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setNav('inventory')}
-                    className="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm bg-[#C17D47] hover:bg-[#a96937] text-white"
-                  >
-                    <span>Live Inventory</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openJarUnitDocument({
-                        project,
-                        unit: selectedUnit,
-                        currency,
-                        docType: 'Unit Proposal & Offer',
-                        clientName,
-                        downPaymentPct: dpPct,
-                        years,
-                      })
-                    }
-                    className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
-                  >
-                    Unit Proposal
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openJarUnitDocument({
-                        project,
-                        unit: selectedUnit,
-                        currency,
-                        docType: 'Official Payment Plan',
-                        clientName,
-                        downPaymentPct: dpPct,
-                        years,
-                      })
-                    }
-                    className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
-                  >
-                    Payment Schedule
-                  </button>
-                </div>
-              </div>
-
-              {/* Active Featured Unit Glass Card (Unified Sobha Realty Pattern) */}
-              <div
-                className={`backdrop-blur-md border rounded-2xl p-4 sm:p-5 min-w-[270px] max-w-sm shrink-0 ${
-                  isDark
-                    ? 'bg-white/10 border-white/15 text-white'
-                    : 'bg-white/90 border-[#E7DEC8] text-[#1B2A38] shadow-sm'
-                }`}
-              >
-                <div
-                  className={`flex items-center justify-between text-[11px] uppercase tracking-widest font-semibold ${
-                    isDark ? 'text-[#E8B886]' : 'text-[#9E6435]'
-                  }`}
-                >
-                  <span>Active Featured Unit</span>
-                  <span
-                    className={`px-2 py-0.5 rounded-full border text-[10px] ${
-                      isDark
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
-                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    }`}
-                  >
-                    {selectedUnit.status}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-3">
-                  <span
-                    className={`font-mono-num text-xl font-bold whitespace-nowrap ${
-                      isDark ? 'text-white' : 'text-[#1B2A38]'
-                    }`}
-                  >
-                    {selectedUnit.unitNo}
-                  </span>
-                  <span
-                    className={`font-mono-num text-base font-bold whitespace-nowrap ${
-                      isDark ? 'text-[#E8B886]' : 'text-[#C17D47]'
-                    }`}
-                  >
-                    {formatMoney(selectedUnit.priceEGP, currency)}
-                  </span>
-                </div>
-                <div className={`mt-1 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                  {selectedUnit.building} · {selectedUnit.unitType} · {selectedUnit.buaSqm} m²
-                </div>
-                <div
-                  className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] ${
-                    isDark ? 'border-white/10 text-slate-300' : 'border-[#EAE2D3] text-slate-600'
-                  }`}
-                >
-                  <span>
-                    Plan:{' '}
-                    <strong className={isDark ? 'text-white' : 'text-[#1B2A38]'}>
-                      {dpPct}% DP · {years} Yrs
-                    </strong>
-                  </span>
-                  <span>
-                    Delivery:{' '}
-                    <strong className={isDark ? 'text-white' : 'text-[#1B2A38]'}>
-                      {selectedUnit.delivery}
-                    </strong>
-                  </span>
-                </div>
-              </div>
-              </div>
-            </section>
-
-            {/* Active Developer Bio & Project Facts Strip */}
-            <section
-              className={`rounded-2xl border p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors ${
-                isDark
-                  ? 'bg-[#162230] border-[#C17D47]/30 text-slate-100'
-                  : 'bg-white border-[#E7DEC8] text-[#1B2A38]'
-              }`}
-            >
-              <div className="space-y-1.5 max-w-3xl">
-                <div
-                  className={`flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest ${
-                    isDark ? 'text-[#E8B886]' : 'text-[#C17D47]'
-                  }`}
-                >
-                  <span>About the Developer · {project.developer}</span>
-                  <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>•</span>
-                  <span
-                    className={`font-semibold normal-case tracking-normal ${
-                      isDark ? 'text-slate-300' : 'text-slate-500'
-                    }`}
-                  >
-                    {project.developerFounded}
-                  </span>
-                </div>
-                <p
-                  className={`text-sm leading-relaxed ${
-                    isDark ? 'text-slate-100' : 'text-slate-700'
-                  }`}
-                >
-                  {project.developerBio}
-                </p>
-              </div>
-              <div
-                className={`flex flex-wrap lg:flex-col items-start lg:items-end gap-1.5 shrink-0 border-t lg:border-t-0 lg:border-l pt-3 lg:pt-0 lg:pl-5 ${
-                  isDark ? 'border-white/15' : 'border-[#EFE8DA]'
-                }`}
-              >
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-widest ${
-                    isDark ? 'text-slate-400' : 'text-slate-400'
-                  }`}
-                >
-                  Master Plan Footprint
-                </span>
-                <span
-                  className={`font-mono-num text-sm font-bold ${
-                    isDark ? 'text-white' : 'text-[#1B2A38]'
-                  }`}
-                >
-                  {project.landArea}
-                </span>
-                <span className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
-                  {project.location}
-                </span>
-              </div>
-            </section>
-
-            {/* Portfolio Overview Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {JAR_PROJECTS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setProjectId(p.id);
-                    setSelectedUnitNo(p.units[0].unitNo);
-                  }}
-                  className={`rounded-2xl bg-white border p-4 text-left cursor-pointer transition-all ${
-                    p.id === project.id ? 'border-[#C17D47] ring-2 ring-[#C17D47]/20' : 'border-[#E7DEC8]'
-                  }`}
-                >
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#C17D47]">
-                    {p.developer}
-                  </div>
-                  <div className="text-base font-bold text-[#1B2A38] mt-1">{p.name}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">{p.location}</div>
-                  <div className="text-[11px] font-mono-num font-bold text-[#1B2A38] mt-2">
-                    {p.units.length} Curated Units · {p.region}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </>
+        {nav === 'dashboard' && !openProjectId && (
+          <JarProjectsGrid
+            isDark={isDark}
+            currency={currency}
+            onOpen={(id) => {
+              const next = JAR_PROJECTS.find((p) => p.id === id) || JAR_PROJECTS[0];
+              setProjectId(next.id);
+              setSelectedUnitNo(next.units[0].unitNo);
+              setDpPct(next.units[0].downPaymentPct);
+              setYears(next.units[0].installmentYears);
+              setOpenProjectId(next.id);
+              window.scrollTo({ top: 0 });
+            }}
+          />
+        )}
+        {nav === 'dashboard' && openProjectId && (
+          <JarProjectPage
+            project={project}
+            isDark={isDark}
+            currency={currency}
+            clientName={clientName}
+            onBack={() => setOpenProjectId(null)}
+          />
         )}
 
         {nav === 'inventory' && (
