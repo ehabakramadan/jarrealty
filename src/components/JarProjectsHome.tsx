@@ -111,6 +111,7 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
   const [country, setCountry] = useState('All');
   const [city, setCity] = useState('All');
   const [area, setArea] = useState('All');
+  const [developerFilter, setDeveloperFilter] = useState('All');
   const [projectFilter, setProjectFilter] = useState('All');
   const [unitCategory, setUnitCategory] = useState<'All' | JarUnitCategory>('All');
   const [bedrooms, setBedrooms] = useState('All');
@@ -148,11 +149,12 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
       return true;
     });
 
-  const matches = (p: JarProject, skip?: 'country' | 'city' | 'area' | 'project'): boolean =>
+  const matches = (p: JarProject, skip?: 'country' | 'city' | 'area' | 'developer' | 'project'): boolean =>
     (typeFilter === 'All' || p.propertyTypes.includes(typeFilter)) &&
     (skip === 'country' || country === 'All' || p.country === country) &&
     (skip === 'city' || city === 'All' || p.city === city) &&
     (skip === 'area' || area === 'All' || p.area === area) &&
+    (skip === 'developer' || developerFilter === 'All' || p.developer === developerFilter) &&
     (skip === 'project' || projectFilter === 'All' || p.id === projectFilter) &&
     unitMatches(p);
 
@@ -160,6 +162,7 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
   const countries = uniq(JAR_PROJECTS.filter((p) => matches(p, 'country')).map((p) => p.country));
   const cities = uniq(JAR_PROJECTS.filter((p) => matches(p, 'city')).map((p) => p.city));
   const areas = uniq(JAR_PROJECTS.filter((p) => matches(p, 'area')).map((p) => p.area));
+  const developers = uniq(JAR_PROJECTS.filter((p) => matches(p, 'developer')).map((p) => p.developer));
   const projectOptions = JAR_PROJECTS.filter((p) => matches(p, 'project'));
   const visible = JAR_PROJECTS.filter((p) => matches(p));
   const filtersActive =
@@ -167,6 +170,7 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
     country !== 'All' ||
     city !== 'All' ||
     area !== 'All' ||
+    developerFilter !== 'All' ||
     projectFilter !== 'All' ||
     unitFiltersActive;
 
@@ -189,6 +193,7 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
     setCountry('All');
     setCity('All');
     setArea('All');
+    setDeveloperFilter('All');
     setProjectFilter('All');
     setUnitCategory('All');
     setBedrooms('All');
@@ -202,6 +207,7 @@ export const JarProjectsGrid: React.FC<ThemeProps & { onOpen: (id: string) => vo
     ['Country', 'All countries', country, setCountry, countries.map((c) => [c, c])],
     ['City', 'All cities', city, setCity, cities.map((c) => [c, c])],
     ['Area', 'All areas', area, setArea, areas.map((c) => [c, c])],
+    ['Developer', 'All developers', developerFilter, setDeveloperFilter, developers.map((d) => [d, d])],
     ['Project', 'All projects', projectFilter, setProjectFilter, projectOptions.map((p) => [p.id, p.name])],
   ];
 

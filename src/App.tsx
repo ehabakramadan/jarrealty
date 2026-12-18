@@ -101,8 +101,8 @@ export default function App() {
             : 'bg-white/95 backdrop-blur-md text-[#1B2A38] border-[#E7DEC8]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
+          <div className="min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
             {/* Final Locked JAR REALTY Wordmark */}
             <div className="flex flex-wrap items-center gap-4">
               <button
